@@ -23,7 +23,7 @@
 | **Strongest base** | OOP and problem solving — real projects in C++ and Python, not just tutorials |
 | **Current focus** | Flutter, Clean Architecture, REST APIs, Firebase — industry-ready mobile development |
 | **Best built project** | Personal Finance Manager — abstract classes, polymorphism, reports, 116 commits |
-| **Next level** | Hisaab Kitaab v7.14, SafeRide Campus v0.2.1, LearnLoop AI v0.2.1 and NASA Explorer v0.1.0 in progress, one future project below — each with an AI, offline, or predictive feature |
+| **Next level** | Hisaab Kitaab v7.14, SafeRide Campus v0.2.1, LearnLoop AI v0.2.1, NASA Explorer v0.1.0 and CV Analyzer v0.1.0 in progress, one future project below — each with an AI, offline, or predictive feature |
 | **Contact** | Portfolio and LinkedIn above |
 
 Focus: uncommon projects, or common projects with a future feature that makes them different.
@@ -51,10 +51,10 @@ Focus: uncommon projects, or common projects with a future feature that makes th
 
 | | |
 |---|---|
-| **Public repositories** | 9 |
-| **Contributions (last year)** | 722 — as of 30 Nov 2026 |
+| **Public repositories** | 10 |
+| **Contributions (last year)** | 771 — as of 1 Dec 2026 |
 | **Main languages** | C++, Python, CSS |
-| **Built projects** | Hisaab Kitaab, SafeRide Campus, LearnLoop AI, NASA Explorer, Personal Finance Manager, Bus Ticket Reservation, Quiz Quest, Apex Dash, Portfolio Website |
+| **Built projects** | Hisaab Kitaab, SafeRide Campus, LearnLoop AI, NASA Explorer, CV Analyzer, Personal Finance Manager, Bus Ticket Reservation, Quiz Quest, Apex Dash, Portfolio Website |
 
 ---
 
@@ -78,6 +78,7 @@ Focus: uncommon projects, or common projects with a future feature that makes th
 | **SafeRide Campus** | University bus safety — AI delay predictor, parent safe-arrival alerts, offline QR ticket, for Pakistani universities | Flutter · Dart | v0.2.1 — Android platform support, custom launcher icon + web icons, live GPS tracking, delay prediction from recorded trips, QR scan + validation, parent alerts via local notifications — [Repo](https://github.com/malikaliiraza/SafeRide-Campus) |
 | **LearnLoop AI** | Quizzes from your own notes — AI tutor re-explains wrong answers in simple Urdu or English, spaced repetition (SM-2) | Flutter · Dart | v0.2.1 — Android platform support, custom launcher icon + web icons, real PDF/.txt import, fill-in-the-blank questions, tutor names your wrong pick, SM-2 schedule saved on device — [Repo](https://github.com/malikaliiraza/LearnLoop-AI) |
 | **NASA Explorer** | Daily space picture (APOD), Mars rover photos and asteroid tracker — NASA Open APIs, Clean Architecture, dark space theme, 77 tests | Flutter · Dart | v0.1.0 — [Repo](https://github.com/malikaliiraza/nasa-explorer) |
+| **CV Analyzer** | Paste or import a CV — ATS-style score, Pakistan-first role fits (Flutter Intern, Junior Web Developer and more), concrete fixes, real PDF text-layer reading, offline and private | Flutter · Dart | v0.1.0 — [Repo](https://github.com/malikaliiraza/CV-Analyzer) |
 | **Personal Finance Manager** | OOP finance app — balance, categories, reminders, reports | C++ | Complete — [Repo](https://github.com/malikaliiraza/Personal-Finance-Manager-System) |
 | **Bus Ticket Reservation** | Admin + booking, live seat map, role-based discounts | C++ | Complete — [Repo](https://github.com/malikaliiraza/Bus-Ticket-Reservation-System-) |
 | **Quiz Quest** | Terminal trivia — 16 questions, 3 rounds, lifelines | Python | Complete — [Repo](https://github.com/malikaliiraza/Quiz-Quest) |
