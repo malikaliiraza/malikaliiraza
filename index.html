@@ -44,9 +44,22 @@
     margin-top: 0.85rem;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
   }
-  /* Hero with photo (Dec 2026): larger two-column hero, gold-framed portrait, centred across the full content width. */
-  .hero .hero__inner {
+  /* Hero with photo (Dec 2026): larger two-column hero, gold-framed portrait,
+     centred as one balanced block across the full content width.
+     The theme stylesheets cap the hero wrapper at a narrow width, which
+     squeezed the text column and clipped the name, so the hero, its inner
+     wrapper and the grid are all forced to full width here, with no clipping. */
+  .hero {
     width: 100%;
+    max-width: none;
+    overflow: visible;
+  }
+  main .hero .hero__inner {
+    display: block;
+    width: min(1320px, 94vw);
+    max-width: none;
+    margin: 0 auto;
+    overflow: visible;
   }
   .hero-split {
     display: grid;
@@ -54,9 +67,10 @@
     gap: 4rem;
     align-items: center;
     width: 100%;
-    max-width: 1240px;
+    max-width: none;
     margin: 0 auto 1rem;
     text-align: left;
+    overflow: visible;
   }
   .hero-photo { margin: 0; }
   .hero-photo img {
@@ -81,10 +95,11 @@
     color: var(--gold-light);
     text-align: center;
   }
-  .hero-copy { min-width: 0; }
+  .hero-copy { min-width: 0; overflow: visible; }
   .hero-copy .hero__title {
     font-size: clamp(2.6rem, 4.2vw, 3.9rem);
     white-space: nowrap;
+    overflow: visible;
   }
   .hero__meta {
     margin: 0 0 1.25rem;
@@ -92,6 +107,7 @@
     line-height: 1.6;
     color: #e6dcc2;
   }
+  .hero .door { margin-left: auto; margin-right: auto; }
   /* Hero buttons: one shared style for both, so they match exactly. */
   .hero__cta {
     display: flex;
