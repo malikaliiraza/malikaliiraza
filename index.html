@@ -11,38 +11,129 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home-polish.css">
   <style>
-  /* Door interior (index.html): a single centred Welcome while the door swings open. */
+  /* Door interior (index.html): a single centred Welcome while the door swings open —
+     a warm golden room, not a flat dark box. */
   .door__interior {
     display: flex;
     align-items: center;
     justify-content: center;
+    background:
+      repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 240, 190, 0.05) 0deg 6deg, transparent 6deg 18deg),
+      radial-gradient(130% 95% at 50% 42%, #ffe9a3 0%, #f0c04a 22%, #c98f2e 42%, #7a5216 62%, #3a2408 82%, #160e03 100%);
+    box-shadow:
+      inset 0 0 0 2px rgba(245, 214, 123, 0.85),
+      inset 0 0 0 6px rgba(20, 12, 4, 0.55),
+      inset 0 0 0 7px rgba(212, 175, 55, 0.45),
+      inset 0 0 54px rgba(0, 0, 0, 0.7);
   }
   .door__welcome {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 1rem;
+    padding: 0.75rem;
+    border-radius: 12px;
+    background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(10, 6, 2, 0.55) 0%, rgba(10, 6, 2, 0.28) 55%, transparent 78%);
   }
   .door__welcome-word {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-size: clamp(2.75rem, 6vw, 4rem);
     line-height: 1.05;
     letter-spacing: 0.02em;
     color: var(--gold);
-    background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-deep));
+    background: linear-gradient(135deg, #fff6cd 0%, var(--gold-light) 35%, var(--gold) 60%, #a5811f 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.45));
   }
   .door__welcome-divider {
+    position: relative;
     display: block;
-    width: min(140px, 50%);
+    width: min(160px, 60%);
+    height: 9px;
+    margin-top: 1rem;
+  }
+  .door__welcome-divider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4px;
     height: 1px;
-    margin-top: 0.85rem;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .door__welcome-divider::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+  }
+  @keyframes door-welcome-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .door[data-open="true"] .door__welcome { animation: door-welcome-in 700ms ease-out both; }
+  /* Richer door (Dec 2026): deeper walnut, stronger gold trim, brighter
+     brass with a soft glow, and a warm glow behind the frame. CSS only —
+     the leaf's swing (transform/transition) is untouched. */
+  .door { position: relative; z-index: 0; }
+  .hero .door::before {
+    content: "";
+    position: absolute;
+    inset: -32px -40px;
+    z-index: -1;
+    background: radial-gradient(ellipse 58% 48% at 50% 50%, rgba(212, 175, 55, 0.28) 0%, rgba(212, 175, 55, 0.10) 55%, transparent 75%);
+    pointer-events: none;
+  }
+  .door__frame {
+    width: min(340px, 82vw);
+    border: 2px solid var(--gold);
+    background: linear-gradient(160deg, #2e2113 0%, #1d1308 55%, #100a04 100%);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(245, 214, 123, 0.35), 0 0 44px rgba(212, 175, 55, 0.22);
+  }
+  .door__leaf {
+    background:
+      radial-gradient(120% 60% at 28% 12%, rgba(255, 205, 120, 0.22) 0%, rgba(255, 205, 120, 0) 55%),
+      repeating-linear-gradient(91deg, rgba(0, 0, 0, 0) 0 18px, rgba(0, 0, 0, 0.16) 18px 19px, rgba(255, 220, 150, 0.05) 19px 20px),
+      repeating-linear-gradient(89deg, rgba(0, 0, 0, 0) 0 44px, rgba(0, 0, 0, 0.10) 44px 45px),
+      linear-gradient(115deg, #6b3f22 0%, #542e15 30%, #42250f 58%, #5c3317 80%, #2e1808 100%);
+    box-shadow: 10px 0 24px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(245, 214, 123, 0.28), inset 8px 0 18px rgba(0, 0, 0, 0.35), 0 0 28px rgba(212, 175, 55, 0.14);
+  }
+  .door__panel {
+    min-height: 30px;
+    border: 1px solid rgba(212, 175, 55, 0.75);
+    background: linear-gradient(135deg, #5f3a1c 0%, #472712 55%, #33200d 100%);
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.5), inset 0 3px 8px rgba(0, 0, 0, 0.55), inset 0 -3px 6px rgba(255, 214, 140, 0.14), 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+  .door__hinge {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 10px rgba(212, 175, 55, 0.35);
+  }
+  .door__keyhole {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 14px rgba(212, 175, 55, 0.45);
+  }
+  .door__text {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    color: var(--gold-light);
+    background: linear-gradient(180deg, #2a1a09 0%, #140c04 100%);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 5px 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 214, 123, 0.35);
+  }
+  .door__knob {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 -2px 4px rgba(0, 0, 0, 0.45), 0 0 14px rgba(212, 175, 55, 0.4);
   }
   /* Hero with photo (Dec 2026): larger two-column hero, gold-framed portrait,
      centred as one balanced block across the full width of the screen.
@@ -62,109 +153,115 @@
     display: block;
     width: min(1320px, 94vw) !important;
     max-width: none !important;
-    margin: 0 auto;
-    overflow: visible;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: clamp(20px, 3vw, 40px);
+    padding-right: clamp(20px, 3vw, 40px);
   }
   .hero-split {
     display: grid;
-    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
-    gap: 4rem;
+    grid-template-columns: minmax(300px, 440px) minmax(0, 1fr);
+    gap: clamp(3rem, 5vw, 5rem);
     align-items: center;
-    width: 100%;
-    max-width: none;
-    margin: 0 auto 1rem;
-    text-align: left;
-    overflow: visible;
+    margin: 1.5rem auto 2.5rem;
   }
-  .hero-photo { margin: 0; }
+  .hero-photo {
+    position: relative;
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+  }
   .hero-photo img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border: 3px solid var(--gold);
-    outline: 1px solid rgba(212, 175, 55, 0.45);
-    outline-offset: 8px;
-    border-radius: 18px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(212, 175, 55, 0.12);
-    background: #14100a;
+    border-radius: 4px;
   }
   .hero-photo figcaption {
-    margin-top: 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold-light);
     text-align: center;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 0.75rem;
   }
-  .hero-copy { min-width: 0; overflow: visible; }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
   .hero-copy .hero__title {
-    font-size: clamp(2.6rem, 4.2vw, 3.9rem);
+    margin-top: 0.25rem;
     white-space: nowrap;
-    overflow: visible;
+    text-align: left;
   }
   .hero__meta {
-    margin: 0 0 1.25rem;
-    font-size: 1rem;
-    line-height: 1.6;
-    color: #e6dcc2;
+    margin-top: 0.5rem;
+    color: var(--muted);
   }
-  .hero .door { margin-left: auto; margin-right: auto; }
-  /* Hero buttons: one shared style for both, so they match exactly. */
+  .hero .door {
+    margin-top: 0;
+  }
   .hero__cta {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 0.85rem;
+    align-items: center;
     margin-top: 1.5rem;
   }
   .hero-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.55rem;
     min-width: 200px;
     padding: 1rem 1.75rem;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 0.8rem;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     text-decoration: none;
-    color: var(--gold-light);
+    color: var(--gold);
     background: transparent;
     border: 1px solid var(--gold);
-    border-radius: 4px;
-    box-shadow: none;
+    border-radius: 2px;
     cursor: pointer;
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   }
   .hero-btn:hover,
   .hero-btn:focus-visible {
-    background: rgba(212, 175, 55, 0.14);
+    background: rgba(212, 175, 55, 0.12);
     color: #f5e9c8;
     border-color: var(--gold-light);
-    box-shadow: 0 0 26px rgba(212, 175, 55, 0.5), 0 0 8px rgba(212, 175, 55, 0.35);
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
     outline: none;
   }
   @media (max-width: 900px) {
-    .hero-split { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
-    .hero-photo { max-width: 300px; margin: 0 auto; }
-    .hero-copy .hero__divider { margin-left: auto; margin-right: auto; }
-    .hero-copy .hero__title { white-space: normal; }
-    .hero__cta { flex-wrap: wrap; flex-direction: column; align-items: center; }
-    .hero-btn { width: 100%; max-width: 320px; }
+    .hero-split {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      text-align: center;
+    }
+    .hero-photo { max-width: 280px; margin: 0.5rem auto; }
+    .hero-copy { margin: 0 auto; text-align: center; }
+    .hero-copy .hero__title { text-align: center; }
+    .hero__cta { justify-content: center; }
+    .hero-btn { width: 100%; max-width: 340px; }
   }
-  /* Photo reveal (Dec 2026): the portrait starts behind a dark
-     gold-trimmed veil. Pull the gold cord hanging beside the frame
-     (click it, drag it down, or use the keyboard) and the veil lifts
-     away in 700ms to reveal the photo; the cord then fades out.
-     Only the photo is covered — never the name, title, badge or
-     hero buttons. Once revealed, the photo stays revealed. */
-  .photo-reveal { position: relative; border-radius: 18px; }
+  /* Photo reveal with pull string (Dec 2026): the portrait starts
+     covered by a dark gold-trimmed veil. Pulling the gold cord (click,
+     drag down, or keyboard) lifts the veil and reveals the photo. */
+  .photo-reveal {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+  }
   .photo-veil {
     position: absolute;
-    inset: 3px;
+    inset: 0;
     z-index: 2;
     display: flex;
     flex-direction: column;
@@ -172,74 +269,74 @@
     justify-content: center;
     gap: 0.9rem;
     padding: 1.25rem 1rem;
-    border: 1px solid var(--gold);
-    border-radius: 15px;
+    text-align: center;
+    color: var(--gold);
     background:
-      radial-gradient(120% 90% at 50% 0%, rgba(212, 175, 55, 0.10) 0%, rgba(212, 175, 55, 0.03) 45%, transparent 70%),
+      radial-gradient(120% 90% at 50% 30%, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0) 55%),
       repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0 1px, transparent 1px 14px),
-      radial-gradient(120% 90% at 50% 0%, #2a2010 0%, #171208 55%, #0d0a06 100%);
-    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35), inset 0 0 40px rgba(0, 0, 0, 0.6);
+      linear-gradient(160deg, #241a10 0%, #171007 55%, #0d0804 100%);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.45), inset 0 0 0 4px rgba(212, 175, 55, 0.22);
+    transform: translateY(0);
+    transform-origin: top center;
+    transition: transform 700ms cubic-bezier(0.22, 0.61, 0.21, 1), opacity 700ms ease;
     pointer-events: none;
-    transition: transform 700ms ease, opacity 700ms ease;
   }
-  /* Veil ornament (Dec 2026): a gold keyhole emblem ringed by a thin
-     gold circle, a short divider with a diamond above it, and the
-     words “Pull to reveal” below it. No letter or monogram. */
+  .photo-reveal[data-revealed="true"] .photo-veil {
+    transform: translateY(-102%);
+    opacity: 0.35;
+  }
   .photo-veil__divider {
-    position: relative;
-    flex: none;
-    width: min(96px, 40%);
-    height: 9px;
-  }
-  .photo-veil__divider::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 4px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  }
-  .photo-veil__divider::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 7px;
-    height: 7px;
-    transform: translate(-50%, -50%) rotate(45deg);
-    background: var(--gold);
-    box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
-  }
-  .photo-veil__emblem {
-    flex: none;
-    width: clamp(64px, 16vw, 88px);
-    height: clamp(64px, 16vw, 88px);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--gold);
-    border: 1px solid rgba(212, 175, 55, 0.75);
+    width: 100%;
+    max-width: 170px;
+  }
+  .photo-veil__divider::before,
+  .photo-veil__divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .photo-veil__divider::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .photo-veil__divider span {
+    width: 7px;
+    height: 7px;
+    margin: 0 10px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+  }
+  .photo-veil__emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(64px, 16vw, 88px);
+    height: clamp(64px, 16vw, 88px);
+    border: 1px solid rgba(212, 175, 55, 0.65);
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.03) 65%, transparent);
-    box-shadow: 0 0 24px rgba(212, 175, 55, 0.18), inset 0 0 18px rgba(212, 175, 55, 0.08);
+    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.4), 0 0 18px rgba(212, 175, 55, 0.25);
   }
   .photo-veil__keyhole {
-    display: block;
-    width: 58%;
-    height: 58%;
+    width: 55%;
+    height: 55%;
+    color: var(--gold);
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.45));
   }
   .photo-veil__text {
+    margin: 0;
     font-family: var(--font-display);
     font-style: italic;
-    font-weight: 500;
+    font-weight: 600;
     font-size: clamp(0.95rem, 2.4vw, 1.15rem);
-    letter-spacing: 0.06em;
-    line-height: 1.2;
-    text-align: center;
-    color: var(--gold-light);
+    letter-spacing: 0.04em;
+    color: var(--gold);
   }
-  .photo-reveal.is-revealed .photo-veil { transform: translateY(-102%); opacity: 0; }
   .photo-pull {
     position: absolute;
     top: 0;
@@ -249,53 +346,72 @@
     flex-direction: column;
     align-items: center;
     width: 44px;
-    height: 78%;
+    height: 92px;
     padding: 0;
     background: transparent;
     border: 0;
-    cursor: pointer;
+    cursor: grab;
     touch-action: none;
-    transition: opacity 700ms ease;
+    transition: opacity 400ms ease, visibility 400ms ease;
   }
+  .photo-pull:active { cursor: grabbing; }
   .photo-pull__cord {
     width: 2px;
-    height: 110px;
-    background: linear-gradient(var(--gold-light), var(--gold));
-    box-shadow: 0 0 6px rgba(212, 175, 55, 0.45);
+    height: 56px;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold) 60%, var(--gold-deep));
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
   }
   .photo-pull__handle {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     margin-top: -1px;
-    border: 2px solid var(--gold-light);
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #f5d67b, #d4af37 55%, #8f6f1d);
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
-    transition: box-shadow 0.25s ease;
+    background: radial-gradient(circle at 35% 30%, #f6e27a 0%, var(--gold) 45%, var(--gold-deep) 100%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6), 0 0 10px rgba(212, 175, 55, 0.55);
   }
-  .photo-pull__word {
-    margin-top: 8px;
+  .photo-pull__label {
+    margin-top: 4px;
     font-family: var(--font-mono);
     font-size: 9px;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold-light);
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
   }
-  .photo-pull:hover .photo-pull__handle,
-  .photo-pull:focus-visible .photo-pull__handle { box-shadow: 0 0 20px rgba(212, 175, 55, 0.85); }
-  .photo-pull:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; border-radius: 4px; }
-  .photo-reveal.is-revealed .photo-pull { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 700ms ease, visibility 0s linear 700ms; }
-  /* Home intro (Dec 2026): centre the block like the hero, door and
-     footer, and give its buttons the same shared .hero-btn style. */
-  .home-intro { padding: 4.5rem clamp(20px, 5vw, 64px) 4rem; }
-  .home-intro__inner { max-width: 1080px; margin: 0 auto; text-align: center; }
-  .home-intro__rule { margin-left: auto; margin-right: auto; }
-  .home-intro__links { display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center; margin-top: 1.5rem; }
+  .photo-reveal[data-revealed="true"] .photo-pull {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .photo-pull:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* Lower home row (Dec 2026): the door and the "A portfolio built
+     like a good app." intro sit together in one balanced row — door
+     on one side, intro text and buttons on the other. On narrow
+     screens they stack, door first, then the text, centred. */
+  .home-lower {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+    max-width: 1080px;
+    margin: 2.5rem auto 0;
+  }
+  .home-lower .door { margin-top: 0; }
+  .home-intro { padding: 0; }
+  .home-intro__inner { max-width: 560px; margin: 0; text-align: left; }
+  .home-intro__rule { margin-left: 0; margin-right: auto; }
+  .home-intro__links { display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: flex-start; margin-top: 1.5rem; }
   @media (max-width: 900px) {
     .photo-pull { right: 6px; }
     .photo-veil { gap: 0.7rem; padding: 1rem 0.75rem; }
-    .home-intro__links { flex-direction: column; align-items: center; }
+    .home-lower { grid-template-columns: 1fr; justify-items: center; }
+    .home-intro__inner { margin: 0 auto; text-align: center; }
+    .home-intro__rule { margin-left: auto; margin-right: auto; }
+    .home-intro__links { flex-direction: column; align-items: center; justify-content: center; }
   }
   @media (prefers-reduced-motion: reduce) {
     .photo-veil, .photo-pull { transition: none; }
@@ -303,13 +419,13 @@
   </style>
 </head>
 <body class="page-home">
-  <div class="gridfield"></div>
-  <nav class="nav" id="nav">
+  <div class="gridfield" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <nav class="nav">
     <a href="index.html" class="nav__home" aria-current="page">Home</a>
-    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav__links" id="navLinks">
+    <button class="nav__toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <ul class="nav__links">
       <li><a href="about.html" data-transition>About</a></li>
       <li><a href="skills.html" data-transition>Skills</a></li>
       <li><a href="projects.html" data-transition>Projects</a></li>
@@ -323,19 +439,19 @@
       <div class="hero__inner">
         <div class="hero-split">
           <figure class="hero-photo">
-            <div class="photo-reveal" id="photoReveal">
-              <img src="assets/profile.jpg" alt="Portrait of Malik Ali Raza" width="460" height="460">
-              <div class="photo-veil" id="photoVeil" aria-hidden="true">
-                <span class="photo-veil__divider" aria-hidden="true"></span>
+            <div class="photo-reveal" data-revealed="false">
+              <img src="assets/profile.jpg" alt="Portrait of Malik Ali Raza" width="460" height="460" fetchpriority="high">
+              <div class="photo-veil" aria-hidden="true">
+                <span class="photo-veil__divider" aria-hidden="true"><span></span></span>
                 <span class="photo-veil__emblem" aria-hidden="true">
                   <svg class="photo-veil__keyhole" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="17" r="8" fill="currentColor"/><path d="M21 23h6l3 17H18l3-17z" fill="currentColor"/></svg>
                 </span>
-                <span class="photo-veil__text" aria-hidden="true">Pull to reveal</span>
+                <p class="photo-veil__text">Pull to reveal</p>
               </div>
-              <button class="photo-pull" id="photoPull" type="button" aria-label="Reveal photo" aria-expanded="false" aria-controls="photoVeil" title="Pull to reveal photo">
+              <button class="photo-pull" type="button" aria-label="Reveal photo" title="Pull to reveal the photo">
                 <span class="photo-pull__cord" aria-hidden="true"></span>
                 <span class="photo-pull__handle" aria-hidden="true"></span>
-                <span class="photo-pull__word" aria-hidden="true">Pull</span>
+                <span class="photo-pull__label" aria-hidden="true">PULL</span>
               </button>
             </div>
             <figcaption>Malik Ali Raza — Sahiwal, Pakistan</figcaption>
@@ -349,110 +465,108 @@
             <p class="hero__meta">Based in Sahiwal, Pakistan · B.S. Software Engineering, Riphah International University</p>
             <p class="hero__badge">Open to internships &amp; freelance</p>
             <div class="hero__cta">
-              <a class="hero-btn" href="projects.html">View projects</a>
-              <a class="hero-btn" href="contact.html">Get in touch</a>
+              <a class="hero-btn" href="projects.html">View Projects</a>
+              <a class="hero-btn" href="contact.html">Get in Touch</a>
             </div>
           </div>
         </div>
-        <div class="door" id="door" data-door data-open="false" data-transition-target="menu.html" role="group" aria-label="Portfolio door. Press Enter to open.">
-          <div class="door__frame">
-            <div class="door__frame-label">THE ROYAL DOOR</div>
-            <div class="door__interior" data-door-interior aria-hidden="true">
-              <div class="door__welcome">
-                <p class="door__welcome-word">Welcome</p>
-                <span class="door__welcome-divider"></span>
+        <div class="home-lower">
+          <div class="door" id="door" data-door data-open="false" data-transition-target="menu.html" role="group" aria-label="Portfolio door. Press Enter to open.">
+            <div class="door__frame">
+              <div class="door__frame-label">THE ROYAL DOOR</div>
+              <div class="door__interior" data-door-interior aria-hidden="true">
+                <div class="door__welcome">
+                  <p class="door__welcome-word">Welcome</p>
+                  <span class="door__welcome-divider"></span>
+                </div>
+                <button class="door__close-top" type="button">✕ Close</button>
               </div>
-              <button class="door__close-top" type="button">✕ Close</button>
+              <div class="door__leaf" data-door-leaf>
+                <div class="door__panel door__panel--outer"></div>
+                <div class="door__panel door__panel--inner"></div>
+                <span class="door__handle" data-door-handle>
+                  <span class="door__text" data-door-text>Enter</span>
+                  <span class="door__knob" aria-hidden="true"></span>
+                </span>
+                <span class="door__keyhole" aria-hidden="true"></span>
+                <span class="door__hinge door__hinge--top" aria-hidden="true"></span>
+                <span class="door__hinge door__hinge--bottom" aria-hidden="true"></span>
+              </div>
+              <div class="door__threshold"></div>
             </div>
-            <div class="door__leaf" data-door-leaf>
-              <div class="door__panel door__panel--outer">
-                <span class="door__panel-inner">M</span>
-              </div>
-              <div class="door__panel door__panel--inner">
-                <span class="door__panel-inner">R</span>
-              </div>
-              <span class="door__handle" data-door-handle>
-                <span class="door__text" data-door-text>Enter</span>
-              </span>
-              <span class="door__hinge door__hinge--top" aria-hidden="true"></span>
-              <span class="door__hinge door__hinge--bottom" aria-hidden="true"></span>
-            </div>
-            <div class="door__threshold"></div>
+            <p class="door__hint">Click the door — or press <kbd>Enter</kbd></p>
           </div>
-          <p class="door__hint">Click the door — or press <kbd>Enter</kbd></p>
-        </div>
-      </div>
-    </section>
-    <section class="home-intro" aria-labelledby="homeIntroTitle">
-      <div class="home-intro__inner">
-        <div class="home-intro__rule"></div>
-        <h2 id="homeIntroTitle">A portfolio built like a good app.</h2>
-        <p>Every project here is a working product — designed to be used, not just shown. Flutter apps, clean architecture and web experiences, made with care in Sahiwal, Pakistan.</p>
-        <div class="home-intro__links">
-          <a class="hero-btn" href="projects.html">View Projects</a>
-          <a class="hero-btn" href="about.html">About Me</a>
+          <section class="home-intro" aria-labelledby="homeIntroTitle">
+            <div class="home-intro__inner">
+              <div class="home-intro__rule"></div>
+              <h2 id="homeIntroTitle">A portfolio built like a good app.</h2>
+              <p>Every project here is a working product — designed to be used, not just shown. Flutter apps, clean architecture and web experiences, made with care in Sahiwal, Pakistan.</p>
+              <div class="home-intro__links">
+                <a class="hero-btn" href="projects.html">View Projects</a>
+                <a class="hero-btn" href="about.html">About Me</a>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </section>
   </main>
   <footer class="footer">
     <div class="footer__inner">
-      <p class="footer__credit">© 2026 Malik Ali Raza</p>
       <p class="footer__social">
         <a href="https://www.linkedin.com/in/malikaliraza/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/malikaliiraza" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </p>
+      <p class="footer__credit">© 2026 Malik Ali Raza</p>
     </div>
   </footer>
-  <div class="transition" id="transition" aria-hidden="true"></div>
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
   <script>
-  /* Photo reveal (Dec 2026): click the pull string — or drag it down,
-     or focus it and press Enter/Space — and the veil lifts away to
-     reveal the photo. Once revealed it stays revealed. */
-  (function () {
-    var reveal = document.getElementById('photoReveal');
-    var veil = document.getElementById('photoVeil');
-    var pull = document.getElementById('photoPull');
-    if (!reveal || !veil || !pull) return;
-    function show() {
-      if (reveal.classList.contains('is-revealed')) return;
-      veil.style.transform = '';
-      reveal.classList.add('is-revealed');
-      pull.setAttribute('aria-expanded', 'true');
-    }
-    pull.addEventListener('click', show);
-    var startY = null;
-    var dragging = false;
-    pull.addEventListener('pointerdown', function (e) {
-      if (reveal.classList.contains('is-revealed')) return;
-      dragging = true;
-      startY = e.clientY;
-      try { pull.setPointerCapture(e.pointerId); } catch (err) {}
-    });
-    pull.addEventListener('pointermove', function (e) {
-      if (!dragging || startY === null) return;
-      var dy = Math.max(0, e.clientY - startY);
-      var h = reveal.offsetHeight || 1;
-      veil.style.transition = 'none';
-      veil.style.transform = 'translateY(' + (-Math.min(dy, h) * 0.9) + 'px)';
-    });
-    function endDrag(e) {
-      if (!dragging) return;
-      dragging = false;
-      var dy = startY === null ? 0 : Math.max(0, e.clientY - startY);
-      veil.style.transition = '';
-      if (dy > 60) { show(); } else { veil.style.transform = ''; }
-      startY = null;
-    }
-    pull.addEventListener('pointerup', endDrag);
-    pull.addEventListener('pointercancel', function () {
-      dragging = false;
-      startY = null;
-      veil.style.transition = '';
-      veil.style.transform = '';
-    });
-  })();
+    // Photo reveal with pull string (Dec 2026): the veil lifts away when
+    // the cord is clicked or dragged down, then fades out with the cord.
+    (function () {
+      var reveal = document.querySelector('.photo-reveal');
+      var pull = document.querySelector('.photo-pull');
+      if (!reveal || !pull) return;
+      var dragging = false;
+      var startY = 0;
+      var startOffset = 0;
+      var offset = 0;
+      var veil = reveal.querySelector('.photo-veil');
+      var MAX_DRAG = 220;
+      function setDrag(y) {
+        offset = Math.max(0, Math.min(MAX_DRAG, y));
+        if (veil) veil.style.transform = 'translateY(' + (-offset) + 'px)';
+      }
+      function show() {
+        reveal.setAttribute('data-revealed', 'true');
+        if (veil) veil.style.transform = '';
+      }
+      function onPointerDown(e) {
+        if (reveal.getAttribute('data-revealed') === 'true') return;
+        dragging = true;
+        startY = e.clientY;
+        startOffset = offset;
+        pull.setPointerCapture(e.pointerId);
+      }
+      function onPointerMove(e) {
+        if (!dragging) return;
+        setDrag(startOffset + (e.clientY - startY));
+      }
+      function onPointerUp(e) {
+        if (!dragging) return;
+        dragging = false;
+        if (offset > 48) show();
+        else setDrag(0);
+      }
+      pull.addEventListener('pointerdown', onPointerDown);
+      pull.addEventListener('pointermove', onPointerMove);
+      pull.addEventListener('pointerup', onPointerUp);
+      pull.addEventListener('pointercancel', function () { dragging = false; setDrag(0); });
+      pull.addEventListener('click', function () {
+        if (reveal.getAttribute('data-revealed') !== 'true') show();
+      });
+    })();
   </script>
 </body>
 </html>
