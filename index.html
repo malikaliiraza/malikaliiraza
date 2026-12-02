@@ -155,6 +155,101 @@
     .hero__cta { flex-wrap: wrap; flex-direction: column; align-items: center; }
     .hero-btn { width: 100%; max-width: 320px; }
   }
+  /* Photo reveal (Dec 2026): the portrait starts behind a dark
+     gold-trimmed veil. Pull the gold cord hanging beside the frame
+     (click it, drag it down, or use the keyboard) and the veil lifts
+     away in 700ms to reveal the photo; the cord then fades out.
+     Only the photo is covered — never the name, title, badge or
+     hero buttons. Once revealed, the photo stays revealed. */
+  .photo-reveal { position: relative; border-radius: 18px; }
+  .photo-veil {
+    position: absolute;
+    inset: 3px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 1px solid var(--gold);
+    border-radius: 15px;
+    background: radial-gradient(120% 90% at 50% 0%, #2a2010 0%, #171208 55%, #0d0a06 100%);
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35), inset 0 0 40px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    transition: transform 700ms ease, opacity 700ms ease;
+  }
+  .photo-veil__mark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(3rem, 7vw, 4.25rem);
+    line-height: 1;
+    color: var(--gold);
+  }
+  .photo-veil__rule {
+    display: block;
+    width: 72px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .photo-reveal.is-revealed .photo-veil { transform: translateY(-102%); opacity: 0; }
+  .photo-pull {
+    position: absolute;
+    top: 0;
+    right: -10px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 44px;
+    height: 78%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    touch-action: none;
+    transition: opacity 700ms ease;
+  }
+  .photo-pull__cord {
+    width: 2px;
+    height: 110px;
+    background: linear-gradient(var(--gold-light), var(--gold));
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.45);
+  }
+  .photo-pull__handle {
+    width: 18px;
+    height: 18px;
+    margin-top: -1px;
+    border: 2px solid var(--gold-light);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f5d67b, #d4af37 55%, #8f6f1d);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+    transition: box-shadow 0.25s ease;
+  }
+  .photo-pull__word {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .photo-pull:hover .photo-pull__handle,
+  .photo-pull:focus-visible .photo-pull__handle { box-shadow: 0 0 20px rgba(212, 175, 55, 0.85); }
+  .photo-pull:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; border-radius: 4px; }
+  .photo-reveal.is-revealed .photo-pull { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 700ms ease, visibility 0s linear 700ms; }
+  /* Home intro (Dec 2026): centre the block like the hero, door and
+     footer, and give its buttons the same shared .hero-btn style. */
+  .home-intro { padding: 4.5rem clamp(20px, 5vw, 64px) 4rem; }
+  .home-intro__inner { max-width: 1080px; margin: 0 auto; text-align: center; }
+  .home-intro__rule { margin-left: auto; margin-right: auto; }
+  .home-intro__links { display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center; margin-top: 1.5rem; }
+  @media (max-width: 900px) {
+    .photo-pull { right: 6px; }
+    .home-intro__links { flex-direction: column; align-items: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo-veil, .photo-pull { transition: none; }
+  }
   </style>
 </head>
 <body class="page-home">
@@ -178,11 +273,22 @@
       <div class="hero__inner">
         <div class="hero-split">
           <figure class="hero-photo">
-            <img src="assets/profile.jpg" alt="Portrait of Malik Ali Raza" width="460" height="460">
+            <div class="photo-reveal" id="photoReveal">
+              <img src="assets/profile.jpg" alt="Portrait of Malik Ali Raza" width="460" height="460">
+              <div class="photo-veil" id="photoVeil" aria-hidden="true">
+                <span class="photo-veil__mark" aria-hidden="true">M</span>
+                <span class="photo-veil__rule" aria-hidden="true"></span>
+              </div>
+              <button class="photo-pull" id="photoPull" type="button" aria-label="Reveal photo" aria-expanded="false" aria-controls="photoVeil" title="Pull to reveal photo">
+                <span class="photo-pull__cord" aria-hidden="true"></span>
+                <span class="photo-pull__handle" aria-hidden="true"></span>
+                <span class="photo-pull__word" aria-hidden="true">Pull</span>
+              </button>
+            </div>
             <figcaption>Malik Ali Raza — Sahiwal, Pakistan</figcaption>
           </figure>
           <div class="hero-copy">
-            <p class="hero__eyebrow">Portfolio · Royal Luxury</p>
+            <p class="hero__eyebrow">Portfolio</p>
             <div class="hero__divider"></div>
             <h1 class="hero__title" id="heroTitle">Malik Ali Raza</h1>
             <p class="hero__role">Flutter &amp; Web Developer</p>
@@ -230,8 +336,8 @@
         <h2 id="homeIntroTitle">A portfolio built like a good app.</h2>
         <p>Every project here is a working product — designed to be used, not just shown. Flutter apps, clean architecture and web experiences, made with care in Sahiwal, Pakistan.</p>
         <div class="home-intro__links">
-          <a class="btn btn--gold" href="projects.html">View Projects</a>
-          <a class="btn btn--ghost" href="about.html">About Me</a>
+          <a class="hero-btn" href="projects.html">View Projects</a>
+          <a class="hero-btn" href="about.html">About Me</a>
         </div>
       </div>
     </section>
@@ -239,15 +345,61 @@
   <footer class="footer">
     <div class="footer__inner">
       <p class="footer__credit">© 2026 Malik Ali Raza</p>
-      <p class="footer__note">Portfolio · Royal Luxury</p>
       <p class="footer__social">
-        <a href="https://www.linkedin.com/in/malikaliraza/" target="_blank" rel="noopener">LinkedIn</a>
-        <span class="footer__divider" aria-hidden="true">·</span>
-        <a href="https://github.com/malikaliiraza" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/malikaliraza/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/malikaliiraza" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </p>
     </div>
   </footer>
   <div class="transition" id="transition" aria-hidden="true"></div>
   <script src="script.js"></script>
+  <script>
+  /* Photo reveal (Dec 2026): click the pull string — or drag it down,
+     or focus it and press Enter/Space — and the veil lifts away to
+     reveal the photo. Once revealed it stays revealed. */
+  (function () {
+    var reveal = document.getElementById('photoReveal');
+    var veil = document.getElementById('photoVeil');
+    var pull = document.getElementById('photoPull');
+    if (!reveal || !veil || !pull) return;
+    function show() {
+      if (reveal.classList.contains('is-revealed')) return;
+      veil.style.transform = '';
+      reveal.classList.add('is-revealed');
+      pull.setAttribute('aria-expanded', 'true');
+    }
+    pull.addEventListener('click', show);
+    var startY = null;
+    var dragging = false;
+    pull.addEventListener('pointerdown', function (e) {
+      if (reveal.classList.contains('is-revealed')) return;
+      dragging = true;
+      startY = e.clientY;
+      try { pull.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    pull.addEventListener('pointermove', function (e) {
+      if (!dragging || startY === null) return;
+      var dy = Math.max(0, e.clientY - startY);
+      var h = reveal.offsetHeight || 1;
+      veil.style.transition = 'none';
+      veil.style.transform = 'translateY(' + (-Math.min(dy, h) * 0.9) + 'px)';
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      var dy = startY === null ? 0 : Math.max(0, e.clientY - startY);
+      veil.style.transition = '';
+      if (dy > 60) { show(); } else { veil.style.transform = ''; }
+      startY = null;
+    }
+    pull.addEventListener('pointerup', endDrag);
+    pull.addEventListener('pointercancel', function () {
+      dragging = false;
+      startY = null;
+      veil.style.transition = '';
+      veil.style.transform = '';
+    });
+  })();
+  </script>
 </body>
 </html>
