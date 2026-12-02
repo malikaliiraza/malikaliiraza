@@ -9,6 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* Warm menu background (Dec 2026): the same warm golden glow as the
+     door interior, subtle so the six cards stay readable. */
+  body.page-menu {
+    background:
+      radial-gradient(110% 55% at 50% -10%, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0) 60%),
+      radial-gradient(110% 55% at 50% 110%, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0) 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+</style>
 </head>
 <body class="page-menu">
 
@@ -41,94 +52,37 @@
     </div>
 
     <div class="menu-grid" data-menu-grid>
-      <button type="button" class="menu-card" data-menu-card="about" aria-expanded="false" aria-controls="menu-detail-about">
+      <a class="menu-card" href="about.html" data-transition>
         <span class="menu-card__title">About</span>
         <span class="menu-card__desc">Flutter &amp; Web Developer with a Clean Architecture focus.</span>
         <span class="menu-card__arrow" aria-hidden="true">&rarr;</span>
-      </button>
-      <button type="button" class="menu-card" data-menu-card="skills" aria-expanded="false" aria-controls="menu-detail-skills">
+      </a>
+      <a class="menu-card" href="skills.html" data-transition>
         <span class="menu-card__title">Skills</span>
         <span class="menu-card__desc">Flutter, Dart, Clean Architecture, C++, Python, Django and more.</span>
         <span class="menu-card__arrow" aria-hidden="true">&rarr;</span>
-      </button>
-      <button type="button" class="menu-card" data-menu-card="projects" aria-expanded="false" aria-controls="menu-detail-projects">
+      </a>
+      <a class="menu-card" href="projects.html" data-transition>
         <span class="menu-card__title">Projects</span>
         <span class="menu-card__desc">Four built projects, from finance to games.</span>
         <span class="menu-card__arrow" aria-hidden="true">&rarr;</span>
-      </button>
-      <button type="button" class="menu-card" data-menu-card="experience" aria-expanded="false" aria-controls="menu-detail-experience">
+      </a>
+      <a class="menu-card" href="experience.html" data-transition>
         <span class="menu-card__title">Experience</span>
         <span class="menu-card__desc">Front Office internship and B.S. Software Engineering in progress.</span>
         <span class="menu-card__arrow" aria-hidden="true">&rarr;</span>
-      </button>
-      <button type="button" class="menu-card" data-menu-card="certifications" aria-expanded="false" aria-controls="menu-detail-certifications">
+      </a>
+      <a class="menu-card" href="certifications.html" data-transition>
         <span class="menu-card__title">Certifications</span>
         <span class="menu-card__desc">Tech Connect 2026 Certificate of Participation.</span>
         <span class="menu-card__arrow" aria-hidden="true">&rarr;</span>
-      </button>
-      <button type="button" class="menu-card" data-menu-card="contact" aria-expanded="false" aria-controls="menu-detail-contact">
+      </a>
+      <a class="menu-card" href="contact.html" data-transition>
         <span class="menu-card__title">Contact</span>
         <span class="menu-card__desc">Email, LinkedIn and GitHub.</span>
         <span class="menu-card__arrow" aria-hidden="true">&rarr;</span>
-      </button>
+      </a>
     </div>
-
-    <section class="menu-detail" id="menuDetail" hidden aria-live="polite">
-      <button type="button" class="door__back" data-menu-back>&larr; Back to menu</button>
-
-      <section class="menu-detail__view" id="menu-detail-about" data-menu-detail="about" hidden>
-        <h3 class="door__preview-title">About</h3>
-        <p class="door__preview-text">Flutter &amp; Web Developer with a Clean Architecture focus &mdash; building real apps people actually use. B.S. Software Engineering student at Riphah, based in Sahiwal, Pakistan.</p>
-        <a class="door__full" href="about.html">Open full page &rarr;</a>
-      </section>
-
-      <section class="menu-detail__view" id="menu-detail-skills" data-menu-detail="skills" hidden>
-        <h3 class="door__preview-title">Skills</h3>
-        <div class="door__chip-groups">
-          <div class="door__chip-group"><span class="door__chip-label">Mobile</span><span class="door__chip">Flutter</span><span class="door__chip">Dart</span><span class="door__chip">Clean Architecture</span></div>
-          <div class="door__chip-group"><span class="door__chip-label">Languages</span><span class="door__chip">C++</span><span class="door__chip">Python</span></div>
-          <div class="door__chip-group"><span class="door__chip-label">Web</span><span class="door__chip">Django</span><span class="door__chip">HTML &amp; CSS</span></div>
-          <div class="door__chip-group"><span class="door__chip-label">Databases</span><span class="door__chip">MySQL</span><span class="door__chip">SQL</span></div>
-        </div>
-        <a class="door__full" href="skills.html">Open full Skills page &rarr;</a>
-      </section>
-
-      <section class="menu-detail__view" id="menu-detail-projects" data-menu-detail="projects" hidden>
-        <h3 class="door__preview-title">Projects</h3>
-        <ul class="door__list">
-          <li><strong>Personal Finance Manager</strong><span>OOP finance tracker &mdash; C++</span></li>
-          <li><strong>Bus Ticket Reservation System</strong><span>Booking &amp; live seat map &mdash; C++</span></li>
-          <li><strong>Quiz Quest</strong><span>Terminal trivia, 16 questions &mdash; Python</span></li>
-          <li><strong>Apex Dash</strong><span>Rhythm obstacle game &mdash; Scratch 3.0</span></li>
-        </ul>
-        <a class="door__full" href="projects.html">Open full page &rarr;</a>
-      </section>
-
-      <section class="menu-detail__view" id="menu-detail-experience" data-menu-detail="experience" hidden>
-        <h3 class="door__preview-title">Experience</h3>
-        <ul class="door__list">
-          <li><strong>Front Office Intern</strong><span>3-month internship &mdash; Hotel One by Pearl Continental, Sahiwal</span></li>
-          <li><strong>B.S. Software Engineering</strong><span>In progress, expected 2028 &mdash; Riphah International University, Sahiwal</span></li>
-        </ul>
-        <a class="door__full" href="experience.html">Open full page &rarr;</a>
-      </section>
-
-      <section class="menu-detail__view" id="menu-detail-certifications" data-menu-detail="certifications" hidden>
-        <h3 class="door__preview-title">Certifications</h3>
-        <p class="door__preview-text"><strong>Tech Connect 2026</strong> &mdash; Certificate of Participation, organised by GDG Live Pakistan with Riphah International University, Sahiwal &middot; 2 October 2026.</p>
-        <a class="door__full" href="certifications.html">Open full page &rarr;</a>
-      </section>
-
-      <section class="menu-detail__view" id="menu-detail-contact" data-menu-detail="contact" hidden>
-        <h3 class="door__preview-title">Contact</h3>
-        <div class="door__mini-links">
-          <a href="mailto:melicaliyraza5@gmail.com">Email</a>
-          <a href="https://www.linkedin.com/in/malikaliraza/">linkedin.com/in/malikaliraza</a>
-          <a href="https://github.com/malikaliiraza">github.com/malikaliiraza</a>
-        </div>
-        <a class="door__full" href="contact.html">Open full page &rarr;</a>
-      </section>
-    </section>
   </section>
 </main>
 
