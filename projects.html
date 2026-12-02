@@ -12,7 +12,6 @@
 </head>
 <body>
   <div class="gridfield" aria-hidden="true"></div>
-
   <nav class="nav" id="nav">
     <a href="index.html" class="nav__home">Home</a>
     <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
@@ -27,18 +26,51 @@
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
-
   <main>
     <section class="page-head">
       <h1>Projects</h1>
       <p class="page-head__lede">A selection of my work – from C++ console applications and Python games to database systems and full-stack web platforms.</p>
     </section>
-
     <!-- ON GITHUB -->
     <section class="section">
       <h2 class="proj-sec-title">Built &amp; on GitHub</h2>
       <p class="proj-sec-lede">Finished work with public source — every card links straight to its repository.</p>
-      <div class="projects" style="margin-top: 28px;">
+      <div class="projects" style="margin-top:28px;">
+        <article class="spec-card">
+          <div class="spec-card__head"><span class="tag">FLUTTER APP</span><span class="spec-card__year">2026</span></div>
+          <h3>Hisaab Kitaab</h3>
+          <p>Personal finance app in Flutter — offline expense tracking with budgets and alerts; latest v7.15 with CSV expense import.</p>
+          <div class="stack"><span>Flutter</span><span>Offline-first</span></div>
+          <div class="spec-card__links"><a class="repo-link" href="https://github.com/malikaliiraza/Hisaab-Kitaab" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-card__head"><span class="tag">FLUTTER APP</span><span class="spec-card__year">2026</span></div>
+          <h3>SafeRide Campus</h3>
+          <p>Campus bus tracking app with live GPS trips, QR tickets and parent safe-arrival alerts; being built to professional university-grade level.</p>
+          <div class="stack"><span>Flutter</span><span>Live GPS</span></div>
+          <div class="spec-card__links"><a class="repo-link" href="https://github.com/malikaliiraza/SafeRide-Campus" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-card__head"><span class="tag">FLUTTER APP</span><span class="spec-card__year">2026</span></div>
+          <h3>LearnLoop AI</h3>
+          <p>Study app that turns notes into questions with a tutor and spaced-repetition reviews.</p>
+          <div class="stack"><span>Flutter</span><span>AI tutor</span></div>
+          <div class="spec-card__links"><a class="repo-link" href="https://github.com/malikaliiraza/LearnLoop-AI" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-card__head"><span class="tag">FLUTTER APP</span><span class="spec-card__year">2026</span></div>
+          <h3>NASA Explorer</h3>
+          <p>Flutter app using NASA open data: Astronomy Picture of the Day, Mars rover photos, asteroid tracking.</p>
+          <div class="stack"><span>Flutter</span><span>NASA open data</span></div>
+          <div class="spec-card__links"><a class="repo-link" href="https://github.com/malikaliiraza/nasa-explorer" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-card__head"><span class="tag">FLUTTER APP</span><span class="spec-card__year">2026</span></div>
+          <h3>CV Analyzer</h3>
+          <p>Offline rule-based CV checker: ATS score, missing skills, role-fit and suggestions.</p>
+          <div class="stack"><span>Flutter</span><span>Offline</span></div>
+          <div class="spec-card__links"><a class="repo-link" href="https://github.com/malikaliiraza/CV-Analyzer" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a></div>
+        </article>
         <article class="spec-card" data-detail="project-personal-finance.html">
           <div class="spec-card__head">
             <span class="tag">C++ APPLICATION</span>
@@ -51,7 +83,7 @@
             <span>OOP</span>
           </div>
           <div class="spec-card__links">
-            <a class="repo-link" href="https://github.com/malikaliiraza/Personal-Finance-Manager-System" target="_blank" rel="noopener">GitHub repo <span aria-hidden="true">↗</span></a>
+            <a class="repo-link" href="https://github.com/malikaliiraza/Personal-Finance-Manager-System" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
             <a class="view-detail" href="project-personal-finance.html" data-transition>View Detail <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -64,88 +96,109 @@
           <p>Menu-driven bus reservation system with separate Admin and Booking interfaces.</p>
           <div class="stack">
             <span>C++</span>
-            <span>Structures</span>
+            <span>File Handling</span>
           </div>
           <div class="spec-card__links">
-            <a class="repo-link" href="https://github.com/malikaliiraza/Bus-Ticket-Reservation-System" target="_blank" rel="noopener">GitHub repo <span aria-hidden="true">↗</span></a>
+            <a class="repo-link" href="https://github.com/malikaliiraza/Bus-Ticket-Reservation-System" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
             <a class="view-detail" href="project-bus-ticket.html" data-transition>View Detail <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="spec-card" data-detail="project-quiz-quest.html">
           <div class="spec-card__head">
             <span class="tag">PYTHON GAME</span>
+            <span class="spec-card__year">2025</span>
           </div>
           <h3>Quiz Quest</h3>
-          <p>Terminal trivia – 16 questions, 3 rounds, lifelines, up to Rs. 150,000.</p>
+          <p>Quiz game with 30 questions, three lives, lifelines and a points system.</p>
           <div class="stack">
             <span>Python</span>
+            <span>Game Logic</span>
           </div>
           <div class="spec-card__links">
-            <a class="repo-link" href="https://github.com/malikaliiraza/Quiz-Quest" target="_blank" rel="noopener">GitHub repo <span aria-hidden="true">↗</span></a>
+            <a class="repo-link" href="https://github.com/malikaliiraza/Quiz-Quest" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
             <a class="view-detail" href="project-quiz-quest.html" data-transition>View Detail <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="spec-card" data-detail="project-apex-dash.html">
           <div class="spec-card__head">
-            <span class="tag">SCRATCH GAME</span>
+            <span class="tag">WEB PLATFORM</span>
+            <span class="spec-card__year">2025</span>
           </div>
           <h3>Apex Dash</h3>
-          <p>Rhythm-based obstacle dodger in Scratch 3.0 – auto-scrolling play, real-time collision.</p>
+          <p>Admin dashboard for inventory and operations — login, staff and product workflows.</p>
           <div class="stack">
-            <span>Scratch 3.0</span>
-            <span>Block-Based Programming</span>
+            <span>PHP</span>
+            <span>MySQL</span>
           </div>
           <div class="spec-card__links">
-            <a class="repo-link" href="https://github.com/malikaliiraza/Apex-Dash" target="_blank" rel="noopener">GitHub repo <span aria-hidden="true">↗</span></a>
+            <a class="repo-link" href="https://github.com/malikaliiraza/Apex-Dash" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
             <a class="view-detail" href="project-apex-dash.html" data-transition>View Detail <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
     </section>
-
     <!-- IN DEVELOPMENT -->
-    <section class="section proj-sec--dev">
+    <section class="section">
       <h2 class="proj-sec-title">In Development</h2>
-      <p class="proj-sec-lede">Currently being built — repositories will be public when they are ready.</p>
-      <div class="projects" style="margin-top: 28px;">
+      <p class="proj-sec-lede">Work currently being refined — the ideas below are taking shape and will be published when ready.</p>
+      <div class="projects" style="margin-top:28px;">
         <article class="spec-card spec-card--dev" data-detail="project-repair-recycle.html">
           <div class="spec-card__head">
-            <span class="tag">WEB PLATFORM</span>
-            <span class="spec-card__year">2025</span>
+            <span class="tag">WEB PLATFORM · IN DEVELOPMENT</span>
+            <span class="spec-card__year">2026</span>
           </div>
           <h3>Repair-or-Recycle Hub</h3>
-          <p>Full-stack marketplace connecting customers with verified technicians and recycling dealers.</p>
+          <p>A community platform to repair, reuse or responsibly recycle electronics.</p>
           <div class="stack">
-            <span>Python</span>
-            <span>Django</span>
-            <span>PostgreSQL</span>
+            <span>Concept</span>
+            <span>Web</span>
           </div>
-          <p class="status"><span class="in-dev">In Development</span> — repo coming soon</p>
-          <a class="view-detail" href="project-repair-recycle.html" data-transition>View Detail <span aria-hidden="true">→</span></a>
+          <div class="spec-card__links">
+            <a class="view-detail" href="project-repair-recycle.html" data-transition>View Detail <span aria-hidden="true">→</span></a>
+          </div>
         </article>
         <article class="spec-card spec-card--dev" data-detail="project-ev-volttrack.html">
           <div class="spec-card__head">
-            <span class="tag">DATABASE SYSTEM</span>
-            <span class="spec-card__year">2025</span>
+            <span class="tag">WEB PLATFORM · IN DEVELOPMENT</span>
+            <span class="spec-card__year">2026</span>
           </div>
           <h3>EV VoltTrack</h3>
-          <p>Normalized 10-table MySQL schema managing EV charging operations end-to-end.</p>
+          <p>EV charging tracker with station discovery and trip planning.</p>
           <div class="stack">
-            <span>MySQL</span>
-            <span>Triggers</span>
-            <span>Stored Procedures</span>
+            <span>Concept</span>
+            <span>Web</span>
           </div>
-          <p class="status"><span class="in-dev">In Development</span> — repo coming soon</p>
-          <a class="view-detail" href="project-ev-volttrack.html" data-transition>View Detail <span aria-hidden="true">→</span></a>
+          <div class="spec-card__links">
+            <a class="view-detail" href="project-ev-volttrack.html" data-transition>View Detail <span aria-hidden="true">→</span></a>
+          </div>
         </article>
       </div>
     </section>
+    <!-- CATEGORIES -->
+    <section class="section">
+      <h2 class="proj-sec-title">Browse by Category</h2>
+      <div class="category-row">
+        <a class="category-card" href="category-flutter.html"><span>Flutter</span></a>
+        <a class="category-card" href="category-web.html"><span>Web</span></a>
+        <a class="category-card" href="category-cpp.html"><span>C++</span></a>
+        <a class="category-card" href="category-python.html"><span>Python</span></a>
+        <a class="category-card" href="category-game.html"><span>Games</span></a>
+        <a class="category-card" href="category-database.html"><span>Database</span></a>
+      </div>
+    </section>
   </main>
-
   <footer class="footer">
-    <p>Designed & built by Malik Ali Raza · <span id="year"></span></p>
+    <div class="footer__inner">
+      <p class="footer__credit">© 2026 Malik Ali Raza</p>
+      <p class="footer__note">Portfolio · Royal Luxury</p>
+      <p class="footer__social">
+        <a href="https://www.linkedin.com/in/malikaliraza/" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="footer__divider" aria-hidden="true">·</span>
+        <a href="https://github.com/malikaliiraza" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </div>
   </footer>
-
+  <div class="transition" id="transition" aria-hidden="true"></div>
   <script src="script.js"></script>
 </body>
 </html>
