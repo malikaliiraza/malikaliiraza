@@ -46,11 +46,12 @@
   }
   /* Hero with photo (Dec 2026): larger two-column hero, gold-framed portrait,
      centred as one balanced block across the full width of the screen.
-     The theme stylesheets cap the hero wrapper at a narrow width, which
-     squeezed the text column and clipped the name, so the hero section
-     spans the whole viewport and its inner wrapper is forced to full
-     width here, with no clipping. */
+     The theme makes .hero a two-column grid (1.1fr 1fr), which put the
+     hero in the left column and left the right column empty black space.
+     So the hero is a single-column block here, spanning the whole
+     viewport, with its inner wrapper centred and nothing clipped. */
   .hero {
+    display: block !important;
     width: 100vw !important;
     max-width: none !important;
     margin-left: 0;
