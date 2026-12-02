@@ -2330,3 +2330,50 @@ a.cat-card:hover, .proj-mini:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5),
   text-decoration: none;
 }
 .footer__credit { margin-top: 0.85rem; margin-bottom: 0; }
+
+/* ============================================================
+   BACK BUTTON + UNCLIPPED PAGE TITLES — Dec 2026
+   One consistent gold-outlined "← Back" button, top-left just
+   below the fixed nav, on every page (injected by script.js as
+   .back-bar > .back-btn-top). And every page's main title sits
+   fully below the nav, on desktop and on mobile.
+   ============================================================ */
+.back-bar {
+  position: absolute;
+  top: 84px;
+  left: 0;
+  right: 0;
+  padding: 0 clamp(20px, 5vw, 24px);
+  pointer-events: none;
+  z-index: 5;
+}
+.back-bar .back-btn-top {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.back-bar .back-btn-top:hover,
+.back-bar .back-btn-top:focus-visible {
+  background: rgba(212, 175, 55, 0.12);
+  color: #f5e9c8;
+  border-color: var(--gold-light);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+  outline: none;
+}
+/* Titles: clear space above every page's main heading. */
+.page-head { padding-top: 150px; }
+body.page-contact .page-head { padding-top: 150px; }
+.section.detail-hero { padding-top: 150px; }
+main > .section:first-child { padding-top: 150px; }
