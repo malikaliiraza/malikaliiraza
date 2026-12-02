@@ -9,64 +9,122 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.about-photo { margin: 0; }
+.about-photo img { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: 3px solid var(--gold); outline: 1px solid rgba(212, 175, 55, 0.45); outline-offset: 8px; border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); background: #14100a; }
+.about-photo figcaption { margin-top: 1.25rem; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); }
+.about__grid { align-items: start; }
+.about-block { margin-top: 3rem; }
+.about-block h2 { font-family: var(--font-display); font-size: 1.75rem; color: var(--gold-light); margin: 0 0 1rem; }
+.about-block p { max-width: 70ch; line-height: 1.7; color: #e6dcc2; }
+.what-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 0; padding: 0; }
+.what-list li { border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 1.25rem; background: rgba(212, 175, 55, 0.05); }
+.what-list strong { display: block; font-family: var(--font-display); font-size: 1.15rem; color: var(--gold-light); margin-bottom: 0.4rem; }
+.what-list span { font-size: 0.95rem; line-height: 1.6; color: #e6dcc2; }
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 1px solid rgba(212, 175, 55, 0.45); }
+.timeline li { position: relative; padding: 0 0 1.5rem 1.75rem; }
+.timeline li::before { content: ""; position: absolute; left: -6px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2); }
+.timeline strong { display: block; font-family: var(--font-display); font-size: 1.2rem; color: var(--gold-light); }
+.timeline span { display: block; margin-top: 0.25rem; line-height: 1.6; color: #e6dcc2; }
+@media (max-width: 900px) { .about-photo img { max-width: 280px; margin: 0 auto; } }
+</style>
 </head>
 <body>
-
 <div class="gridfield" aria-hidden="true"></div>
-
 <nav class="nav" id="nav">
-  <a href="index.html" class="nav__home">Home</a>
-  <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-  <ul class="nav__links" id="navLinks">
-    <li><a href="about.html" aria-current="page">About</a></li>
-    <li><a href="skills.html">Skills</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="experience.html">Experience</a></li>
-    <li><a href="certifications.html">Certifications</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
+<a href="index.html" class="nav__home">Home</a>
+<button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+<span></span><span></span><span></span>
+</button>
+<ul class="nav__links" id="navLinks">
+<li><a href="about.html" aria-current="page">About</a></li>
+<li><a href="skills.html">Skills</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="experience.html">Experience</a></li>
+<li><a href="certifications.html">Certifications</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
 </nav>
-
 <main>
-  <section class="page-head">
-    <h1>About</h1>
-  </section>
-
-  <section class="section">
-    <div class="about__grid">
-      <p class="about__text">I'm a B.S. Software Engineering student and a Flutter & Web Developer with a Clean Architecture focus – building real apps people actually use with Flutter, Dart, Python, Django, MySQL, and modern web technologies. I bring communication and teamwork experience from a Front Office internship at Hotel One, and apply that same user-first, detail-oriented approach to every project I build. Open to internships and freelance.</p>
-      <dl class="about__facts">
-        <div>
-          <dt>Studying</dt>
-          <dd>B.S. Software Engineering</dd>
-        </div>
-        <div>
-          <dt>Based in</dt>
-          <dd>Sahiwal, Pakistan</dd>
-        </div>
-        <div>
-          <dt>Languages</dt>
-          <dd>English, Urdu, Punjabi</dd>
-        </div>
-        <div>
-          <dt>Focused on</dt>
-          <dd>Flutter &amp; Clean Architecture</dd>
-        </div>
-      </dl>
-    </div>
-    <div class="page-cta">
-      <a href="projects.html" class="btn btn--primary">View projects</a>
-      <a href="contact.html" class="btn btn--ghost">Get in touch</a>
-    </div>
-  </section>
+<section class="page-head">
+<h1>About</h1>
+</section>
+<section class="section">
+<div class="about__grid">
+<figure class="about-photo">
+<img src="assets/profile.jpg" alt="Portrait of Malik Ali Raza" width="460" height="460">
+<figcaption>Malik Ali Raza — Sahiwal, Pakistan</figcaption>
+</figure>
+<div>
+<p class="about__text">I'm a B.S. Software Engineering student and a Flutter &amp; Web Developer with a Clean Architecture mindset. I build real, usable apps — the kind people open every day — and I care as much about how they work offline and how they feel to use as about how they look.</p>
+<p class="about__text">I study at Riphah International University in Sahiwal, where I am building a portfolio of working Flutter apps: a personal finance app, a campus bus tracker, a study app, a NASA data explorer and an offline CV checker.</p>
+<dl class="about__facts">
+<div>
+<dt>Studying</dt>
+<dd>B.S. Software Engineering, Riphah International University, Sahiwal — Oct 2024 – Jul 2028 (CGPA 3.17)</dd>
+</div>
+<div>
+<dt>Based in</dt>
+<dd>Sahiwal, Pakistan</dd>
+</div>
+<div>
+<dt>Languages</dt>
+<dd>English, Urdu, Punjabi</dd>
+</div>
+<div>
+<dt>Focused on</dt>
+<dd>Flutter &amp; Clean Architecture</dd>
+</div>
+<div>
+<dt>Experience</dt>
+<dd>Front Office Intern — 3-month internship at Hotel One by Pearl Continental, Sahiwal</dd>
+</div>
+<div>
+<dt>Certificate</dt>
+<dd>Tech Connect 2026 — Certificate of Participation (GDG Live Pakistan with Riphah, 2 October 2026)</dd>
+</div>
+<div>
+<dt>Open to</dt>
+<dd>Internships &amp; freelance</dd>
+</div>
+</dl>
+</div>
+</div>
+<div class="about-block">
+<h2>What I do</h2>
+<ul class="what-list">
+<li><strong>Flutter apps</strong><span>Real, working mobile apps — finance, campus transport, study tools and more — built with Flutter.</span></li>
+<li><strong>Web</strong><span>Clean, responsive web pages and portfolios, like this one, in the Royal Luxury style.</span></li>
+<li><strong>Clean Architecture</strong><span>Apps structured so features stay separate, testable and easy to keep building on.</span></li>
+<li><strong>Offline-first</strong><span>Apps that keep working without a connection, with data stored on the device.</span></li>
+</ul>
+</div>
+<div class="about-block">
+<h2>Journey</h2>
+<ol class="timeline">
+<li><strong>2024</strong><span>Started B.S. Software Engineering at Riphah International University, Sahiwal.</span></li>
+<li><strong>2025</strong><span>First C++ / Python projects — the foundations behind the apps that followed.</span></li>
+<li><strong>2026</strong><span>Flutter apps — Hisaab Kitaab, SafeRide Campus, LearnLoop AI, NASA Explorer and CV Analyzer.</span></li>
+</ol>
+</div>
+<div class="page-cta">
+<a href="projects.html" class="btn btn--primary">View projects</a>
+<a href="contact.html" class="btn btn--ghost">Get in touch</a>
+</div>
+</section>
 </main>
-
 <footer class="footer">
-  <p>Designed &amp; built by Malik Ali Raza · <span id="year"></span></p>
+<div class="footer__inner">
+<p class="footer__credit">© 2026 Malik Ali Raza</p>
+<p class="footer__note">Portfolio · Royal Luxury</p>
+<p class="footer__social">
+<a href="https://www.linkedin.com/in/malikaliraza/" target="_blank" rel="noopener">LinkedIn</a>
+<span class="footer__divider" aria-hidden="true">·</span>
+<a href="https://github.com/malikaliiraza" target="_blank" rel="noopener">GitHub</a>
+</p>
+</div>
 </footer>
-
+<div class="transition" id="transition" aria-hidden="true"></div>
 <script src="script.js"></script>
 </body>
 </html>
