@@ -2315,3 +2315,18 @@ a.cat-card:hover, .proj-mini:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5),
 .door__mini-links a { text-decoration: underline; text-underline-offset: 3px; }
 .door__mini-links a[href^="https://"]::after { content: " ↗"; }
 .door__mini-links a:hover, .door__mini-links a:focus-visible { color: #f5e9c8; }
+
+/* ============================================================
+   FOOTER ORDER + MATCHING BUTTON PAIRS — Dec 2026
+   The LinkedIn/GitHub buttons come first, in one line, and share
+   the hero buttons' size, padding, border and hover glow, so every
+   button pair on the home page looks identical. The copyright is
+   the very last line on the page.
+   ============================================================ */
+.footer__social { gap: 0.85rem; margin-top: 0; }
+.footer__social a {
+  min-width: 200px;
+  padding: 1rem 1.75rem;
+  text-decoration: none;
+}
+.footer__credit { margin-top: 0.85rem; margin-bottom: 0; }
