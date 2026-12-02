@@ -23,7 +23,7 @@
 | **Strongest base** | OOP and problem solving — real projects in C++ and Python, not just tutorials |
 | **Current focus** | Flutter, Clean Architecture, REST APIs, Firebase — industry-ready mobile development |
 | **Best built project** | Personal Finance Manager — abstract classes, polymorphism, reports, 116 commits |
-| **Next level** | Hisaab Kitaab v7.15,SafeRide Campus v0.2.1, LearnLoop AI v0.2.1, NASA Explorer v0.1.0 and CV Analyzer v0.1.0 in progress, one future project 
+| **Next level** | Hisaab Kitaab v7.15, SafeRide Campus v0.2.1, LearnLoop AI v0.2.1, NASA Explorer v0.1.0 and CV Analyzer v0.1.0 in progress, one future project
 | **Contact** | Portfolio and LinkedIn above |
 
 Focus: uncommon projects, or common projects with a future feature that makes them different.
