@@ -11,39 +11,120 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home-polish.css">
   <style>
-    /* Door interior (index.html): a single centred Welcome while the door swings open. */
-    .door__interior {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .door__welcome {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 1rem;
-    }
-    .door__welcome-word {
-      margin: 0;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.05;
-      letter-spacing: 0.02em;
-      color: var(--gold);
-      background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-deep));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .door__welcome-divider {
-      display: block;
-      width: min(140px, 50%);
-      height: 1px;
-      margin-top: 0.85rem;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
+  /* Door interior (index.html): a single centred Welcome while the door swings open. */
+  .door__interior {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .door__welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+  }
+  .door__welcome-word {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: var(--gold);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .door__welcome-divider {
+    display: block;
+    width: min(140px, 50%);
+    height: 1px;
+    margin-top: 0.85rem;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  /* Hero with photo (Dec 2026): larger two-column hero, gold-framed portrait, verified GitHub stats. */
+  .hero-split {
+    display: grid;
+    grid-template-columns: minmax(240px, 340px) 1fr;
+    gap: 3.5rem;
+    align-items: center;
+    max-width: 1080px;
+    margin: 0 auto 1rem;
+    text-align: left;
+  }
+  .hero-photo { margin: 0; }
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+    outline: 1px solid rgba(212, 175, 55, 0.45);
+    outline-offset: 8px;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(212, 175, 55, 0.12);
+    background: #14100a;
+  }
+  .hero-photo figcaption {
+    margin-top: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-align: center;
+  }
+  .hero-copy .hero__title { font-size: clamp(2.75rem, 6vw, 4.5rem); }
+  .hero__meta {
+    margin: 0 0 1.25rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #e6dcc2;
+  }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.5rem; }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem;
+    max-width: 1080px;
+    margin: 2rem auto 0;
+    padding: 1.5rem 1rem 0;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    line-height: 1.1;
+    color: var(--gold-light);
+  }
+  .hero-stat span {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #cbbf9e;
+  }
+  .hero-stats__note {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.8rem;
+    color: #9a8f74;
+    text-align: center;
+  }
+  @media (max-width: 900px) {
+    .hero-split { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+    .hero-photo { max-width: 300px; margin: 0 auto; }
+    .hero-copy .hero__divider { margin-left: auto; margin-right: auto; }
+    .hero__cta { justify-content: center; }
+  }
   </style>
 </head>
 <body class="page-home">
@@ -63,54 +144,87 @@
     </ul>
   </nav>
   <main>
-    <!-- HERO -->
-    <section class="hero" id="top">
+    <section class="hero" aria-labelledby="heroTitle">
       <div class="hero__inner">
-        <p class="eyebrow">FLUTTER & WEB DEVELOPER — SAHIWAL, PAKISTAN</p>
-        <h1 class="hero__title">Malik&nbsp;Ali&nbsp;Raza</h1>
-        <div class="hero__divider" aria-hidden="true"></div>
-                <p class="hero__badge">Open to internships &amp; freelance</p>
-        <p class="hero__sub">Flutter & Web Developer building real apps people actually use — with Clean Architecture and a B.S. in Software Engineering from Riphah. Based in Sahiwal, open to internships & freelance.</p>
-        <div class="hero__actions">
-          <a href="projects.html" class="btn btn--primary">View projects</a>
-          <a href="contact.html" class="btn btn--ghost">Get in touch</a>
+        <div class="hero-split">
+          <figure class="hero-photo">
+            <img src="assets/profile.jpg" alt="Portrait of Malik Ali Raza" width="460" height="460">
+            <figcaption>Malik Ali Raza — Sahiwal, Pakistan</figcaption>
+          </figure>
+          <div class="hero-copy">
+            <p class="hero__eyebrow">Portfolio · Royal Luxury</p>
+            <div class="hero__divider"></div>
+            <h1 class="hero__title" id="heroTitle">Malik Ali Raza</h1>
+            <p class="hero__role">Flutter &amp; Web Developer</p>
+            <p class="hero__sub">building real apps people actually use — with Clean Architecture</p>
+            <p class="hero__meta">Based in Sahiwal, Pakistan · B.S. Software Engineering, Riphah International University</p>
+            <p class="hero__badge">Open to internships &amp; freelance</p>
+            <div class="hero__cta">
+              <a class="btn btn--gold" href="projects.html">View projects</a>
+              <a class="btn btn--ghost" href="contact.html">Get in touch</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="GitHub statistics">
+          <div class="hero-stat"><strong>10</strong><span>Public repositories</span></div>
+          <div class="hero-stat"><strong>772</strong><span>Contributions in the last year</span></div>
+          <p class="hero-stats__note">GitHub figures verified 2 December 2026</p>
+        </div>
+        <div class="door" id="door" data-open="false" data-transition-target="menu.html" role="group" aria-label="Portfolio door. Press Enter to open.">
+          <div class="door__frame">
+            <div class="door__frame-label">THE ROYAL DOOR</div>
+            <button class="door__enter" id="doorEnter" type="button" aria-label="Enter the portfolio">
+              <span class="door__enter-title">ENTER</span>
+              <span class="door__enter-sub">Click the door · Press Enter</span>
+            </button>
+            <div class="door__interior" aria-hidden="true">
+              <div class="door__welcome">
+                <p class="door__welcome-word">Welcome</p>
+                <span class="door__welcome-divider"></span>
+              </div>
+              <button class="door__close-top" type="button">✕ Close</button>
+            </div>
+            <div class="door__leaf">
+              <div class="door__panel door__panel--outer">
+                <span class="door__panel-inner">M</span>
+              </div>
+              <div class="door__panel door__panel--inner">
+                <span class="door__panel-inner">R</span>
+              </div>
+              <span class="door__knob" aria-hidden="true"></span>
+              <span class="door__hinge door__hinge--top" aria-hidden="true"></span>
+              <span class="door__hinge door__hinge--bottom" aria-hidden="true"></span>
+            </div>
+            <div class="door__threshold"></div>
+          </div>
+          <p class="door__hint">Click the door — or press <kbd>Enter</kbd></p>
         </div>
       </div>
-      <!-- Interactive door: a real walnut-and-brass door. The handle swings it open in 3D to reveal a warm Welcome inside the doorway. -->
-      <div class="door" data-door data-open="false">
-        <div class="door__frame">
-          <div class="door__interior" data-door-interior inert aria-hidden="true">
-            <div class="door__welcome">
-              <p class="door__welcome-word">Welcome</p>
-              <span class="door__welcome-divider" aria-hidden="true"></span>
-            </div>
-          </div>
-          <div class="door__leaf" data-door-leaf>
-            <div class="door__wood">
-              <span class="door__panel" aria-hidden="true"></span>
-              <span class="door__panel" aria-hidden="true"></span>
-              <span class="door__panel" aria-hidden="true"></span>
-              <span class="door__panel" aria-hidden="true"></span>
-              <span class="door__panel" aria-hidden="true"></span>
-              <span class="door__panel" aria-hidden="true"></span>
-            </div>
-            <span class="door__hinge door__hinge--top" aria-hidden="true"></span>
-            <span class="door__hinge door__hinge--bottom" aria-hidden="true"></span>
-            <span class="door__keyhole" aria-hidden="true"></span>
-            <button type="button" class="door__handle" data-door-handle aria-label="Open the door and enter the portfolio">
-              <span class="door__plate">ENTER</span>
-              <span class="door__knob" aria-hidden="true"></span>
-            </button>
-          </div>
+    </section>
+    <section class="home-intro" aria-labelledby="homeIntroTitle">
+      <div class="home-intro__inner">
+        <div class="home-intro__rule"></div>
+        <h2 id="homeIntroTitle">A portfolio built like a good app.</h2>
+        <p>Every project here is a working product — designed to be used, not just shown. Flutter apps, clean architecture and web experiences, made with care in Sahiwal, Pakistan.</p>
+        <div class="home-intro__links">
+          <a class="btn btn--gold" href="projects.html">View Projects</a>
+          <a class="btn btn--ghost" href="about.html">About Me</a>
         </div>
-        <div class="door__step" aria-hidden="true"></div>
-        <p class="door__hint">Click to enter</p>
       </div>
     </section>
   </main>
   <footer class="footer">
-    <p>Designed & built by Malik Ali Raza · <span id="year"></span></p>
+    <div class="footer__inner">
+      <p class="footer__credit">© 2026 Malik Ali Raza</p>
+      <p class="footer__note">Portfolio · Royal Luxury</p>
+      <p class="footer__social">
+        <a href="https://www.linkedin.com/in/malikaliraza/" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="footer__divider" aria-hidden="true">·</span>
+        <a href="https://github.com/malikaliiraza" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </div>
   </footer>
+  <div class="transition" id="transition" aria-hidden="true"></div>
   <script src="script.js"></script>
 </body>
 </html>
