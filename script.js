@@ -276,3 +276,52 @@ document.querySelectorAll('.back-btn').forEach(btn => {
   const initial = (window.location.hash || '').replace('#', '');
   if (initial && grid.querySelector('[data-menu-card="' + initial + '"]')) show(initial, false);
 })();
+
+// TOP BACK BUTTON ON EVERY PAGE — Dec 2026
+// One consistent gold-outlined "← Back" button, top-left just below
+// the fixed nav, on every page. Injected here (this script loads at
+// the end of <body>, so the DOM is ready) so every page gets it from
+// this one shared file. It carries the same history-aware behaviour
+// as the other back buttons: go back when the previous page is a
+// usable same-origin page, otherwise fall to data-fallback (menu.html,
+// or index.html for menu.html) — never a blank page. The old bottom
+// Back buttons (detail pages) and the menu page's "Back to Home"
+// button are removed, so there is exactly one Back button per page.
+(function () {
+  var main = document.querySelector('main');
+  if (!main || document.querySelector('.back-bar')) return;
+  var isMenu = (window.location.pathname || '').endsWith('menu.html');
+  var bar = document.createElement('div');
+  bar.className = 'back-bar';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'back-btn back-btn-top';
+  btn.setAttribute('data-fallback', isMenu ? 'index.html' : 'menu.html');
+  btn.textContent = '← Back';
+  btn.addEventListener('click', function () {
+    var fallback = btn.getAttribute('data-fallback') || 'menu.html';
+    var wentBack = false;
+    function markHidden() { wentBack = true; }
+    try {
+      var ref = document.referrer;
+      var sameOrigin = ref && new URL(ref, window.location.href).origin === window.location.origin;
+      if (sameOrigin && window.history.length > 1) {
+        window.addEventListener('pagehide', markHidden, { once: true });
+        window.history.back();
+        window.setTimeout(function () {
+          window.removeEventListener('pagehide', markHidden);
+          if (!wentBack) window.location.href = fallback;
+        }, 800);
+        return;
+      }
+    } catch (err) { /* fall through to the fallback */ }
+    window.location.href = fallback;
+  });
+  bar.appendChild(btn);
+  main.insertBefore(bar, main.firstChild);
+  document.querySelectorAll('.back-wrap .back-btn, .menu-actions .back-btn').forEach(function (old) {
+    old.remove();
+  });
+  var actions = document.querySelector('.menu-actions');
+  if (actions && !actions.children.length) actions.remove();
+})();
