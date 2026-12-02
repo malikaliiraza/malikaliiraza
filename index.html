@@ -45,19 +45,22 @@
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
   }
   /* Hero with photo (Dec 2026): larger two-column hero, gold-framed portrait,
-     centred as one balanced block across the full content width.
+     centred as one balanced block across the full width of the screen.
      The theme stylesheets cap the hero wrapper at a narrow width, which
-     squeezed the text column and clipped the name, so the hero, its inner
-     wrapper and the grid are all forced to full width here, with no clipping. */
+     squeezed the text column and clipped the name, so the hero section
+     spans the whole viewport and its inner wrapper is forced to full
+     width here, with no clipping. */
   .hero {
-    width: 100%;
-    max-width: none;
+    width: 100vw !important;
+    max-width: none !important;
+    margin-left: 0;
+    margin-right: 0;
     overflow: visible;
   }
   main .hero .hero__inner {
     display: block;
-    width: min(1320px, 94vw);
-    max-width: none;
+    width: min(1320px, 94vw) !important;
+    max-width: none !important;
     margin: 0 auto;
     overflow: visible;
   }
