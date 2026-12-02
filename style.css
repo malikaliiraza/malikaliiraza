@@ -2292,3 +2292,26 @@ a.cat-card:hover, .proj-mini:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5),
 .menu-detail { position: relative; }
 .menu-detail .door__back { position: static; display: inline-block; margin-bottom: 18px; }
 .menu-detail .door__chip-group, .menu-detail .door__mini-links { justify-content: flex-start; }
+
+/* ============================================================
+   FOOTER SOCIAL BUTTONS + CLICKABLE PROFILE LINKS — Dec 2026
+   LinkedIn and GitHub must read as buttons, not plain text:
+   gold outline, underline, external arrow, gold glow on hover.
+   Same treatment for the contact cards and the menu's contact
+   preview links. Appended last so it wins the cascade.
+   ============================================================ */
+.footer__social { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; align-items: center; margin-top: 0.75rem; }
+.footer__social a { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-width: 150px; padding: 0.6rem 1.1rem; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); background: transparent; border: 1px solid var(--gold); border-radius: 4px; text-decoration: underline; text-underline-offset: 3px; box-shadow: none; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.footer__social a:hover, .footer__social a:focus-visible { background: rgba(212, 175, 55, 0.14); color: #f5e9c8; border-color: var(--gold-light); box-shadow: 0 0 26px rgba(212, 175, 55, 0.5), 0 0 8px rgba(212, 175, 55, 0.35); outline: none; }
+.footer__social .footer__divider { display: none; }
+
+/* Contact cards: underline the handle, add the external arrow to the
+   profile links, and strengthen the hover glow. */
+.contact__link .contact__value { text-decoration: underline; text-underline-offset: 3px; }
+.contact__link[href^="https://"] .contact__value::after { content: " ↗"; }
+.contact__link:hover, .contact__link:focus-visible { border-color: var(--gold-light); box-shadow: 0 0 26px rgba(212, 175, 55, 0.45), 0 0 8px rgba(212, 175, 55, 0.35); outline: none; }
+
+/* Menu contact preview links: underline + arrow so they read as links. */
+.door__mini-links a { text-decoration: underline; text-underline-offset: 3px; }
+.door__mini-links a[href^="https://"]::after { content: " ↗"; }
+.door__mini-links a:hover, .door__mini-links a:focus-visible { color: #f5e9c8; }
