@@ -1,0 +1,225 @@
+/* Luxury double door + soft interior glow + go-inside transition.
+   Loaded after style.css so these rules win. No text or names added. */
+
+/* ---- 1. Soft, calm interior glow (tone the gold right down) ---- */
+.door__interior,
+.door_interior {
+  background: linear-gradient(180deg, #171208 0%, #100d06 55%, #0a0805 100%) !important;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(212, 175, 55, 0.06) !important;
+}
+.door__interior::before,
+.door__interior::after,
+.door_interior::before,
+.door_interior::after {
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  opacity: 0.22 !important;
+  animation: none !important;
+}
+.door__frame::before,
+.door__frame::after {
+  box-shadow: none !important;
+  opacity: 0.35 !important;
+}
+/* Keep the ornate thin gold frame inside the doorway and its welcome divider. */
+.door__interior .door__welcome,
+.door__welcome { opacity: 0.92; }
+
+/* No Close button anywhere on the entry flow. */
+.door__close,
+.welcome-close {
+  display: none !important;
+}
+
+/* ---- 2. Grand double door (two leaves, arched top) ---- */
+.door__leaf {
+  display: flex !important;
+  flex-direction: row !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+.door[data-open="true"] .door__leaf {
+  transform: none !important;
+  box-shadow: none !important;
+}
+.lux-leaf {
+  position: relative;
+  flex: 1 1 50%;
+  height: 100%;
+  background:
+    linear-gradient(155deg, #4a2f18 0%, #2e1c0c 42%, #1c1106 78%, #120a03 100%);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 26px rgba(0, 0, 0, 0.55),
+    inset 0 2px 0 rgba(246, 226, 122, 0.18);
+  transition: transform 1.05s cubic-bezier(0.55, 0.06, 0.35, 1);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+.lux-leaf--left {
+  border-radius: 150px 0 0 0;
+  border-right-width: 1px;
+  transform-origin: left center;
+}
+.lux-leaf--right {
+  border-radius: 0 150px 0 0;
+  border-left-width: 1px;
+  transform-origin: right center;
+}
+.door[data-open="true"] .lux-leaf--left {
+  transform: perspective(1100px) rotateY(-104deg);
+}
+.door[data-open="true"] .lux-leaf--right {
+  transform: perspective(1100px) rotateY(104deg);
+}
+/* Fine gold inlay outline on each leaf. */
+.lux-inlay {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  pointer-events: none;
+}
+.lux-leaf--left .lux-inlay { border-radius: 143px 0 0 0; }
+.lux-leaf--right .lux-inlay { border-radius: 0 143px 0 0; }
+/* Refined recessed panels with gold trim. */
+.lux-panel {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    inset 0 0 14px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(246, 226, 122, 0.14);
+  background: linear-gradient(160deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.28));
+}
+.lux-panel--top { top: 9%; height: 37%; border-radius: 78px 78px 5px 5px; }
+.lux-panel--bottom { top: 54%; height: 33%; border-radius: 5px; }
+/* Polished brass handles, keyhole and hinges. */
+.lux-knob {
+  position: absolute;
+  top: 52%;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f9ecb8 0%, #d4af37 42%, #8a6d1f 72%, #5c4608 100%);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+.lux-leaf--left .lux-knob { right: 9px; }
+.lux-leaf--right .lux-knob { left: 9px; }
+.lux-keyhole {
+  position: absolute;
+  top: 61%;
+  left: 9px;
+  width: 9px;
+  height: 15px;
+  border-radius: 5px 5px 2px 2px;
+  background: radial-gradient(circle at 50% 28%, #f6e27a 0 3px, #0a0602 4px);
+  border: 1px solid rgba(212, 175, 55, 0.8);
+}
+.lux-hinge {
+  position: absolute;
+  width: 5px;
+  height: 34px;
+  background: linear-gradient(90deg, #8a6d1f, #e9c767, #8a6d1f);
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.lux-leaf--left .lux-hinge { left: 3px; }
+.lux-leaf--right .lux-hinge { right: 3px; }
+.lux-hinge--top { top: 18%; }
+.lux-hinge--bottom { bottom: 18%; }
+/* ENTER plate, centred on the meeting stile. */
+.lux-plate {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  padding: 9px 13px 8px;
+  background: linear-gradient(180deg, #241a08, #0d0a04);
+  border: 1px solid rgba(212, 175, 55, 0.85);
+  border-radius: 3px;
+  color: #e9c767;
+  font-family: "Cinzel", "Playfair Display", serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(212, 175, 55, 0.14);
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.door[data-open="true"] .lux-plate { opacity: 0; }
+
+/* ---- 3. Go-inside transition: doorway grows to fill the screen ---- */
+body.lux-entering { overflow: hidden; background: #0e0b06; }
+.door.lux-zoom {
+  position: relative;
+  z-index: 60;
+  transform: scale(4.4);
+  transition: transform 1.15s ease-in-out;
+  will-change: transform;
+}
+.door { will-change: transform; }
+
+/* ---- 4. Full-screen Welcome (only the word Welcome) ---- */
+.lux-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1a1409 0%, #100d06 58%, #080604 100%);
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  pointer-events: none;
+}
+.lux-welcome.lux-show { opacity: 1; transform: scale(1); }
+.lux-welcome h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #f9ecb8 0%, #d4af37 42%, #a67c00 62%, #f6e27a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 26px rgba(212, 175, 55, 0.16);
+}
+.lux-welcome-divider {
+  width: 190px;
+  height: 1px;
+  margin-top: 30px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  position: relative;
+}
+.lux-welcome-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  background: #d4af37;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+@media (max-width: 640px) {
+  .door.lux-zoom { transform: scale(3.1); }
+  .lux-plate { font-size: 0.6rem; padding: 7px 9px 6px; }
+}
