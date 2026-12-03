@@ -9,7 +9,7 @@
 
   var MENU_URL = 'menu.html';
   var opened = false;
-  var navigated = false;
+  var navigated = false;    /* Back to home: a page restored from the back-forward cache keeps      the in-memory flags and the open / zoom / Welcome state, so reset      the door to its closed resting state on every pageshow. */   function resetDoor() {     opened = false;     navigated = false;     var door = document.querySelector('[data-door]');     if (door) {       door.setAttribute('data-open', 'false');       door.classList.remove('lux-zoom');       door.style.transform = '';       var plate = door.querySelector('[data-door-text]');       if (plate) plate.textContent = 'ENTER';     }     document.body.classList.remove('lux-entering', 'page-leave', 'page-enter');     document.querySelectorAll('.lux-welcome').forEach(function (el) { el.remove(); });   }   window.addEventListener('pageshow', resetDoor);
 
   function goToMenu() {
     if (navigated) return;
@@ -76,8 +76,8 @@
     window.setTimeout(goToMenu, 9000);
 
     try {
-      var text = door.querySelector('[data-door-text]');
-      if (text) text.textContent = 'Opening\u2026';
+      
+      
       door.scrollIntoView({ behavior: 'smooth', block: 'center' });
       /* (a) Both leaves swing open. */
       door.setAttribute('data-open', 'true');
