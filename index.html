@@ -479,7 +479,7 @@
                   <p class="door__welcome-word">Welcome</p>
                   <span class="door__welcome-divider"></span>
                 </div>
-                <button class="door__close-top" type="button">✕ Close</button>
+                <!-- Interior control removed. -->
               </div>
               <div class="door__leaf" data-door-leaf>
                 <div class="door__panel door__panel--outer"></div>
@@ -536,11 +536,11 @@
       var MAX_DRAG = 220;
       function setDrag(y) {
         offset = Math.max(0, Math.min(MAX_DRAG, y));
-        if (veil) veil.style.transform = 'translateY(' + (-offset) + 'px)';
+        if (veil) veil.style.transform = 'translateY(' + offset + 'px)'; pull.style.transform = 'translateY(' + offset + 'px)';
       }
       function show() {
         reveal.setAttribute('data-revealed', 'true');
-        if (veil) veil.style.transform = '';
+        if (veil) veil.style.transform = ''; pull.style.transform = '';
       }
       function onPointerDown(e) {
         if (reveal.getAttribute('data-revealed') === 'true') return;
