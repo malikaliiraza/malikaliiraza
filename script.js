@@ -277,7 +277,7 @@ document.querySelectorAll('.back-btn').forEach(btn => {
   if (initial && grid.querySelector('[data-menu-card="' + initial + '"]')) show(initial, false);
 })();
 
-// TOP BACK BUTTON ON EVERY PAGE — Dec 2026
+// TOP BACK BUTTON — Dec 2026 (every page except the home page)
 // One consistent gold-outlined "← Back" button, top-left just below
 // the fixed nav, on every page. Injected here (this script loads at
 // the end of <body>, so the DOM is ready) so every page gets it from
@@ -289,7 +289,7 @@ document.querySelectorAll('.back-btn').forEach(btn => {
 // button are removed, so there is exactly one Back button per page.
 (function () {
   var main = document.querySelector('main');
-  if (!main || document.querySelector('.back-bar')) return;
+  if (!main || document.querySelector('.back-bar')) return; var hp = (window.location.pathname || '').replace(/\/+$/, ''); if (hp === '' || hp === '/malikaliiraza' || /\/index\.html$/.test(hp)) return;
   var isMenu = (window.location.pathname || '').endsWith('menu.html');
   var bar = document.createElement('div');
   bar.className = 'back-bar';
