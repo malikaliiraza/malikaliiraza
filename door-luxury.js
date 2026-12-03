@@ -9,7 +9,7 @@
 
   var MENU_URL = 'menu.html';
   var opened = false;
-  var navigated = false;    /* Back to home: a page restored from the back-forward cache keeps      the in-memory flags and the open / zoom / Welcome state, so reset      the door to its closed resting state on every pageshow. */   function resetDoor() {     opened = false;     navigated = false;     var door = document.querySelector('[data-door]');     if (door) {       door.setAttribute('data-open', 'false');       door.classList.remove('lux-zoom');       door.style.transform = '';       var plate = door.querySelector('[data-door-text]');       if (plate) plate.textContent = 'ENTER';     }     document.body.classList.remove('lux-entering', 'page-leave', 'page-enter');     document.querySelectorAll('.lux-welcome').forEach(function (el) { el.remove(); });   }   window.addEventListener('pageshow', resetDoor);
+  var navigated = false; var pendingTimers = []; function later(fn, ms) { var id = window.setTimeout(fn, ms); pendingTimers.push(id); return id; } function clearPendingTimers() { pendingTimers.forEach(function (id) { window.clearTimeout(id); }); pendingTimers = []; }    /* Back to home: a page restored from the back-forward cache keeps      the in-memory flags and the open / zoom / Welcome state, so reset      the door to its closed resting state on every pageshow. */   function resetDoor() {     opened = false;     navigated = false;     var door = document.querySelector('[data-door]');     if (door) {       door.setAttribute('data-open', 'false');       door.classList.remove('lux-zoom');       door.style.transform = '';       var plate = door.querySelector('[data-door-text]');       if (plate) plate.textContent = 'ENTER';     }     document.body.classList.remove('lux-entering', 'page-leave', 'page-enter');     document.querySelectorAll('.lux-welcome').forEach(function (el) { el.remove(); });   }   window.addEventListener('pageshow', resetDoor);
 
   function goToMenu() {
     if (navigated) return;
@@ -73,7 +73,7 @@
     if (!door) { goToMenu(); return; }
 
     /* Safety net: whatever happens below, menu.html is reached. */
-    window.setTimeout(goToMenu, 9000);
+    later(goToMenu, 9000);
 
     try {
       
@@ -84,23 +84,23 @@
       document.body.classList.add('lux-entering');
 
       /* (b) Step inside: the doorway grows to fill the screen. */
-      window.setTimeout(function () {
+      later(function () {
         door.classList.add('lux-zoom');
       }, 1000);
 
       /* (c) Full-screen Welcome, only the word Welcome. */
       var welcome = null;
-      window.setTimeout(function () {
+      later(function () {
         welcome = showWelcome();
       }, 2300);
 
       /* (d) Welcome fades away on its own after about 2.5 seconds. */
-      window.setTimeout(function () {
+      later(function () {
         if (welcome) welcome.classList.remove('lux-show');
       }, 4900);
 
       /* (e) Then menu.html appears. */
-      window.setTimeout(goToMenu, 5700);
+      later(goToMenu, 5700);
     } catch (err) {
       goToMenu();
     }
