@@ -144,3 +144,18 @@
     buildDoubleDoor();
   });
 })();
+
+/* Centre the doorway on screen while it zooms (the door sits left of centre). */
+(function () {
+  var door = document.querySelector('[data-door]');
+  if (!door || !window.MutationObserver) return;
+  var observer = new MutationObserver(function () {
+    if (!door.classList.contains('lux-zoom') || door.style.transform) return;
+    var rect = door.getBoundingClientRect();
+    var dx = Math.round(window.innerWidth / 2 - (rect.left + rect.width / 2));
+    var dy = Math.round(window.innerHeight / 2 - (rect.top + rect.height / 2));
+    var scale = Math.max(window.innerWidth / rect.width, window.innerHeight / rect.height) * 1.12;
+    door.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale.toFixed(2) + ')';
+  });
+  observer.observe(door, { attributes: true, attributeFilter: ['class'] });
+})();
