@@ -289,47 +289,12 @@
     transform: translateY(102%);
     opacity: 0;
   }
-  .photo-veil__divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    max-width: 170px;
-  }
-  .photo-veil__divider::before,
-  .photo-veil__divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold));
-  }
-  .photo-veil__divider::after {
-    background: linear-gradient(90deg, var(--gold), transparent);
-  }
-  .photo-veil__divider span {
-    width: 7px;
-    height: 7px;
-    margin: 0 10px;
-    background: var(--gold);
-    transform: rotate(45deg);
-    box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
-  }
-  .photo-veil__emblem {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: clamp(64px, 16vw, 88px);
-    height: clamp(64px, 16vw, 88px);
-    border: 1px solid rgba(212, 175, 55, 0.65);
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.4), 0 0 18px rgba(212, 175, 55, 0.25);
-  }
-  .photo-veil__medallion { display: grid; place-items: center; background: radial-gradient(circle at 50% 50%, #f5e9c8 0 16%, transparent 17%), linear-gradient(135deg, #f5d67b, #d4af37 55%, #8f6f1d); clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%); filter: drop-shadow(0 0 8px rgba(212,175,55,0.6));
-    width: 46%;
-    aspect-ratio: 1;
-    color: var(--gold);
-    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.45));
-  }
+  
+  
+  
+  
+  
+  
   .photo-veil__text {
     margin: 0;
     font-family: var(--font-display);
@@ -371,15 +336,7 @@
     background: radial-gradient(circle at 35% 30%, #f6e27a 0%, var(--gold) 45%, var(--gold-deep) 100%);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6), 0 0 10px rgba(212, 175, 55, 0.55);
   }
-  .photo-pull__label {
-    margin-top: 4px;
-    font-family: var(--font-mono);
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
-  }
+  
   .photo-reveal[data-revealed="true"] .photo-pull {
     opacity: 0;
     visibility: hidden;
@@ -444,16 +401,14 @@
             <div class="photo-reveal" data-revealed="false">
               <img src="assets/profile.jpg" alt="Portrait of Malik Ali Raza" width="460" height="460" fetchpriority="high">
               <div class="photo-veil" aria-hidden="true">
-                <span class="photo-veil__divider" aria-hidden="true"><span></span></span>
-                <span class="photo-veil__emblem" aria-hidden="true">
-                  <span class="photo-veil__medallion" aria-hidden="true"></span>
-                </span>
+                
+                
                 <p class="photo-veil__text">Pull to reveal</p>
               </div>
               <button class="photo-pull" type="button" aria-label="Reveal photo" title="Pull to reveal the photo">
                 <span class="photo-pull__cord" aria-hidden="true"></span>
                 <span class="photo-pull__handle" aria-hidden="true"></span>
-                <span class="photo-pull__label" aria-hidden="true">PULL</span>
+                
               </button>
             </div>
             <figcaption>Malik Ali Raza — Sahiwal, Pakistan</figcaption>
@@ -475,7 +430,7 @@
         <div class="home-lower">
           <div class="door" id="door" data-door data-open="false" data-transition-target="menu.html" role="group" aria-label="Portfolio door. Press Enter to open.">
             <div class="door__frame">
-              <div class="door__frame-label">THE ROYAL DOOR</div>
+              
               <div class="door__interior" data-door-interior aria-hidden="true">
                 <div class="door__welcome">
                   <p class="door__welcome-word">Welcome</p>
