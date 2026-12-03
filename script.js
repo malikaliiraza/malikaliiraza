@@ -90,7 +90,7 @@ if (!prefersReducedMotion) {
 // can restore a faded-out page from its back-forward cache, which would
 // leave it invisible (blank). Always clear them when the page is shown.
 window.addEventListener('pageshow', () => {
-  document.body.classList.remove('page-leave', 'page-enter');
+  document.body.classList.remove('page-leave', 'page-enter', 'lux-entering'); var _door = document.querySelector('[data-door]'); if (_door) { _door.setAttribute('data-open', 'false'); _door.classList.remove('lux-zoom'); _door.style.transform = ''; var _plate = _door.querySelector('[data-door-text]'); if (_plate) _plate.textContent = 'ENTER'; } document.querySelectorAll('.lux-welcome').forEach(function (el) { el.remove(); });
 });
 
 // History-aware Back buttons: return to the exact previous screen when it
