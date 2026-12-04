@@ -2488,3 +2488,22 @@ main > .section:first-child { padding-top: 176px; }
 [class*="grid"], .spec-grid { gap: 2rem !important; }
 /* Keep card text readable on the near-page background. */
 .spec-card h3, .spec-card p, [class*="card"] h3, [class*="card"] p { text-shadow: none !important; }
+
+/* Addendum 2: doorway glow, ambient wash, and remaining hover shadows. */
+.doorway__glow, .door-glow, .doorway__frame::after { background: none !important; opacity: 0 !important; box-shadow: none !important; filter: none !important; }
+.doorway__frame, .doorway { border: 1px solid rgba(212, 175, 55, 0.45) !important; box-shadow: none !important; }
+.doorway__panel::after, .door__interior, .door__leaf::after { box-shadow: none !important; }
+.gridfield { background: none !important; }
+.contact__link, .proj-mini, .detail-shot, .cta-band, .skillnet, .menu-detail,
+.stack__layer, .table-wrap, .footer__social a, a:hover, .repo-link, .back-bar .back-btn-top {
+  box-shadow: none !important; text-shadow: none !important;
+}
+.contact__link, .proj-mini, .detail-shot, .cta-band, .skillnet, .menu-detail, .table-wrap {
+  background: #0a0a09 !important; background-image: none !important;
+  border: 1px solid rgba(212, 175, 55, 0.16) !important; border-radius: 3px !important;
+}
+.contact__link:hover, .proj-mini:hover, .detail-shot:hover, .cta-band:hover,
+.skillnet:hover, .menu-detail:hover, .footer__social a:hover, .repo-link:hover {
+  transform: none !important; box-shadow: none !important;
+  border-color: rgba(212, 175, 55, 0.32) !important;
+}
