@@ -2941,3 +2941,26 @@ hr,.divider,.hero__divider{background:#c49a6c!important;border-color:#c49a6c!imp
 [class*="veil"],[class*="curtain"]{background:#3a2a1a!important;background-image:none!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.35)!important;}
 [class*="veil"] p,[class*="veil"] span,[class*="curtain"] p,[class*="curtain"] span{color:#f4ede0!important;}
 .card,.btn,.nav,.section,.page-head,.hero,.menu-card,.spec-card{text-shadow:none!important;box-shadow:none!important;}
+
+/* DARK THEME FIX 2 - higher-specificity overrides (2026-12-04).
+   The first dark block applies to body, but a few light section
+   and card-label rules were still winning; these selectors outrank
+   them so every page section and category card is dark with
+   cream text. Flat, hairline light borders, no shadows, no glow. */
+html body main{background:#261a0f!important;background-image:none!important;}
+html body main section.section{background:#261a0f!important;background-image:none!important;color:#f4ede0!important;}
+html body main section.section--alt{background:#2b1d12!important;background-image:none!important;color:#f4ede0!important;}
+html body main section.section h2.proj-sec-title{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;background:none!important;}
+html body main section.section h2{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;background:none!important;}
+html body main section.section p.proj-sec-lede{color:#d8c3a5!important;}
+html body main section.section p{color:#f4ede0!important;}
+html body .category-row{background:transparent!important;background-image:none!important;}
+html body a.category-card{background:#3a2a1a!important;background-image:none!important;border:1px solid rgba(244,237,224,0.30)!important;box-shadow:none!important;}
+html body a.category-card span{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+html body a.category-card:hover{background:#453223!important;}
+html body .back-btn{background:transparent!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.35)!important;}
+html body article.spec-card{background:#3a2a1a!important;background-image:none!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.30)!important;box-shadow:none!important;}
+html body article.spec-card h3{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+html body article.spec-card p{color:#f4ede0!important;}
+html body article.spec-card .tag{color:#f4ede0!important;}
+html body article.spec-card .spec-card__year{color:#d8c3a5!important;}
