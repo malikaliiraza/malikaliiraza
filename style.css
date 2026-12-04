@@ -2671,3 +2671,21 @@ code, .spec-card code, .in-dev {
   text-shadow: 0 0 22px rgba(166, 124, 82, 0.30) !important; filter: none !important;
 }
 .door__welcome { background: transparent !important; }
+
+/* Addendum — warm theme, part 3: inner card parts are plain, by name.
+   (The earlier generic card selector also matched these inner parts.) */
+.spec-card__head, .spec-card__body, .spec-card__shot, .spec-card__meta,
+.spec-card__links, .spec-card__foot, .spec-card__title, .spec-card__desc,
+.menu-card__title, .menu-card__desc, .menu-card__arrow, .menu-card__media,
+.cert-card__head, .cert-card__body, .skill-card__body, .exp-card__body {
+  background: transparent !important; background-image: none !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 0 !important; backdrop-filter: none !important;
+}
+.spec-card .spec-card__head {
+  border-bottom: 1px solid rgba(166, 124, 82, 0.30) !important; padding-bottom: 1rem !important;
+}
+.spec-card .spec-card__links {
+  border-top: 1px solid rgba(166, 124, 82, 0.30) !important; padding-top: 1rem !important;
+}
+.spec-card .spec-card__meta { padding: 0 !important; }
