@@ -2395,3 +2395,96 @@ main > .section:first-child { padding-top: 176px; }
 .door__leaf .door__keyhole { width: 15px; height: 22px; box-shadow: 0 1px 3px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(0,0,0,0.4), 0 0 20px rgba(212,175,55,0.65); }
 .door__handle .door__knob { width: 30px; height: 30px; box-shadow: 0 2px 6px rgba(0,0,0,0.7), inset 0 -2px 4px rgba(0,0,0,0.45), 0 0 22px rgba(212,175,55,0.65); }
 .door__close-top { display: none !important; }
+
+
+/* ============================================================
+   CALM LUXURY POLISH — Dec 2026
+   No extra glow; flat panels that sit INTO the page.
+   Black + gold kept. No wording, order, image or link changed.
+   The single soft glow kept is .welcome-word only.
+   ============================================================ */
+
+/* 1. REMOVE EXTRA GLOW — site-wide, including hover states. */
+.btn, .btn-gold, .btn-outline, .enter-btn, .door__frame, .door, .door__leaf,
+.photo-frame, .lux-frame, .frame, .card, .project-card, .cert-card, .menu-card,
+.skill-card, .exp-card, .category-card, .detail-card, .contact-card,
+.back-bar .back-btn-top, .nav a, .site-nav a, input, textarea, select, a, h1, h2, h3, h4, p, span, li {
+  text-shadow: none !important;
+}
+.btn, .btn-gold, .btn-outline, .enter-btn, .door__frame, .door, .door__leaf,
+.photo-frame, .lux-frame, .frame, .card, .project-card, .cert-card, .menu-card,
+.skill-card, .exp-card, .category-card, .detail-card, .contact-card,
+.back-bar .back-btn-top, .nav a, .site-nav a, input, textarea, select,
+.btn:hover, .btn-gold:hover, .btn-outline:hover, .enter-btn:hover,
+.card:hover, .project-card:hover, .cert-card:hover, .menu-card:hover,
+.skill-card:hover, .exp-card:hover, .category-card:hover,
+.back-bar .back-btn-top:hover, .back-bar .back-btn-top:focus-visible,
+.photo-frame:hover, .lux-frame:hover, .door__frame:hover {
+  box-shadow: none !important;
+  filter: none !important;
+}
+/* Keep the one permitted soft glow, on the full-screen Welcome word only. */
+.welcome-word { text-shadow: 0 0 24px rgba(212, 175, 55, 0.28) !important; }
+/* Door frame: hairline gold only, no bloom. */
+.door__frame, .door-frame { border: 1px solid rgba(212, 175, 55, 0.45) !important; box-shadow: none !important; }
+.door__leaf .door__keyhole, .door__handle .door__knob { box-shadow: none !important; }
+/* Photo frame / veil: no glow or bloom; veil stays as a plain dark layer. */
+.photo-frame, .lux-frame, .photo-frame::after, .lux-frame::after, .veil, .photo-veil { box-shadow: none !important; filter: none !important; }
+/* Buttons: flat gold / outline, hover is a quiet colour change only. */
+.btn:hover, .btn-gold:hover, .enter-btn:hover { background: #c9a227 !important; transform: none !important; }
+.btn-outline:hover { background: rgba(212, 175, 55, 0.10) !important; transform: none !important; }
+
+/* 2. FLAT CARDS THAT SIT INTO THE PAGE — hairline border, near-page background. */
+.card, .project-card, .cert-card, .menu-card, .skill-card, .exp-card,
+.category-card, .detail-card, .contact-card, .cert-feature, .feature-card {
+  background: #0a0a09 !important;
+  background-image: none !important;
+  border: 1px solid rgba(212, 175, 55, 0.16) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 2rem !important;
+}
+.card:hover, .project-card:hover, .cert-card:hover, .menu-card:hover,
+.skill-card:hover, .exp-card:hover, .category-card:hover, .detail-card:hover,
+.contact-card:hover, .cert-feature:hover, .feature-card:hover {
+  transform: none !important;
+  border-color: rgba(212, 175, 55, 0.32) !important;
+  background: #0d0d0c !important;
+  box-shadow: none !important;
+}
+/* Generous, even space between cards. */
+.projects-grid, .cert-grid, .menu-grid, .skills-grid, .exp-grid, .cards-grid, .grid {
+  gap: 2rem !important;
+}
+
+/* 3. CALM, EVEN SPACING AND TYPE — airy, deliberate rhythm. */
+.section { padding: 6rem 0 !important; }
+.page-head { padding-top: 176px !important; padding-bottom: 3rem !important; }
+.section h2, .section-title { margin-bottom: 1.25rem !important; }
+.section p, .card p, .project-card p, .cert-card p { line-height: 1.75 !important; }
+
+/* Addendum: catch every card class actually used (e.g. .spec-card on Projects /
+   Certifications), plus any other *-card panel, without touching markup. */
+.spec-card, [class*="card"], [class*="Card"] {
+  background: #0a0a09 !important;
+  background-image: none !important;
+  border: 1px solid rgba(212, 175, 55, 0.16) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+.spec-card:hover, [class*="card"]:hover, [class*="Card"]:hover {
+  transform: none !important;
+  border-color: rgba(212, 175, 55, 0.32) !important;
+  background: #0d0d0c !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.spec-card .spec-card__media img, [class*="card"] img { filter: none !important; }
+[class*="grid"], .spec-grid { gap: 2rem !important; }
+/* Keep card text readable on the near-page background. */
+.spec-card h3, .spec-card p, [class*="card"] h3, [class*="card"] p { text-shadow: none !important; }
