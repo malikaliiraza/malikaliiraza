@@ -2689,3 +2689,154 @@ code, .spec-card code, .in-dev {
   border-top: 1px solid rgba(166, 124, 82, 0.30) !important; padding-top: 1rem !important;
 }
 .spec-card .spec-card__meta { padding: 0 !important; }
+
+/* ============================================================
+   RICH BROWN PALETTE — many warm browns, not one pale cream.
+   Espresso #2b1d12 / #3a2a1a (nav, footer, page heads)
+   Caramel #8a5a33 / milk chocolate #6b4423 (buttons, accents)
+   Tan / camel #c49a6c / #b98a5a (bands, borders, hovers)
+   Warm beige #e8dcc8 (cards) / soft cream #f4ede0 (page)
+   Text #2a2118 on light surfaces, cream #f4ede0 on dark bands.
+   Flat cards, hairline bronze borders, no shadows, no glow
+   (except the single soft glow already kept on .door__welcome-word).
+   ============================================================ */
+:root {
+  --bg: #f4ede0;
+  --bg-deep: #e8dcc8;
+  --bg-alt: #e3d3b8;
+  --espresso: #2b1d12;
+  --chocolate: #3a2a1a;
+  --caramel: #8a5a33;
+  --milk-chocolate: #6b4423;
+  --tan: #c49a6c;
+  --camel: #b98a5a;
+  --beige: #e8dcc8;
+  --cream: #f4ede0;
+  --gold: #8a5a33;
+  --gold-light: #c49a6c;
+  --gold-deep: #6b4423;
+  --gold-glow: rgba(138, 90, 51, 0.10);
+  --gold-line: rgba(138, 90, 51, 0.38);
+  --gold-faint: rgba(196, 154, 108, 0.16);
+  --text-primary: #2a2118;
+  --text-secondary: #5d4632;
+  --text-dim: #7a6248;
+  --border: rgba(107, 68, 35, 0.38);
+}
+body { background: #f4ede0 !important; color: #2a2118 !important; }
+body.page-menu { background: #f4ede0 !important; }
+h1, h2, h3, h4, h5, h6 { color: #2a2118 !important; }
+p, li, dd, dt, figcaption { color: #2a2118; }
+a { color: #6b4423 !important; }
+a:hover, a:focus { color: #8a5a33 !important; }
+/* Deep espresso nav bar — cream text, tan hover, caramel active underline. */
+.nav.nav, .site-nav, nav.nav {
+  background: #2b1d12 !important;
+  background-image: none !important;
+  border-bottom: 3px solid #8a5a33 !important;
+  box-shadow: none !important;
+}
+.nav__home, .nav__home.nav__home, .brand-text, .site-nav a, .nav a { color: #f4ede0 !important; }
+.nav__links, .nav__links.nav__links, .nav-links {
+  background: #2b1d12 !important;
+  background-image: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+.nav__links a, .nav__links a.nav__links a, .nav-links a, .site-nav .nav-links a {
+  color: #f4ede0 !important;
+  background: transparent !important;
+}
+.nav__links a:hover, .nav-links a:hover { color: #c49a6c !important; background: rgba(196, 154, 108, 0.16) !important; }
+.nav__links a[aria-current="page"], .nav-links a[aria-current="page"] { color: #e8dcc8 !important; border-bottom: 2px solid #c49a6c !important; }
+.nav__toggle span { background: #e8dcc8 !important; }
+/* Deep espresso footer — cream text, tan links. */
+.site-footer, footer.site-footer, footer, .footer {
+  background: #2b1d12 !important;
+  background-image: none !important;
+  color: #f4ede0 !important;
+  border-top: 3px solid #8a5a33 !important;
+  box-shadow: none !important;
+}
+.site-footer a, footer a, .footer a { color: #c49a6c !important; }
+.site-footer p, footer p, .footer p, .site-footer small, footer small { color: #e8dcc8 !important; }
+/* Page heads / section headers: deep-brown band with cream text. */
+.page-head, .page-hero, .hero--inner, .section-head {
+  background: #3a2a1a !important;
+  background-image: none !important;
+  color: #f4ede0 !important;
+  border-bottom: 3px solid #c49a6c !important;
+  box-shadow: none !important;
+}
+.page-head h1, .page-hero h1, .page-head__title, .page-hero__title, .page-head p, .page-hero p, .page-head__lede, .page-hero__lede { color: #f4ede0 !important; }
+.page-head .eyebrow, .page-hero .eyebrow { color: #c49a6c !important; }
+/* Home hero stays soft cream; inner sections alternate tan / beige bands. */
+.hero { background: #f4ede0 !important; background-image: none !important; box-shadow: none !important; }
+.hero::before, .hero .door::before { background: none !important; background-image: none !important; box-shadow: none !important; }
+.section { background: transparent !important; box-shadow: none !important; }
+.section--alt, section:nth-of-type(even), .band-tan, .proj-sec, .cert-sec {
+  background: #e3d3b8 !important;
+  background-image: none !important;
+  border-top: 1px solid #b98a5a !important;
+  border-bottom: 1px solid #b98a5a !important;
+  box-shadow: none !important;
+}
+.eyebrow, .section__eyebrow, .proj-sec-title, .section-title { color: #6b4423 !important; }
+/* Beige cards, flat, hairline bronze border, no shadow, no glass. */
+.spec-card.spec-card, .menu-card.menu-card, .cert-card.cert-card, .skill-card.skill-card, .exp-card.exp-card, .project-card.project-card, .card.card {
+  background: #e8dcc8 !important;
+  background-image: none !important;
+  border: 1px solid #b98a5a !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 1.5rem !important;
+}
+.spec-card.spec-card:hover, .menu-card.menu-card:hover, .cert-card.cert-card:hover, .skill-card.skill-card:hover, .exp-card.exp-card:hover {
+  background: #e3d3b8 !important;
+  border-color: #8a5a33 !important;
+  box-shadow: none !important;
+}
+.spec-card h3, .menu-card h3, .cert-card h3, .skill-card h3, .exp-card h3 { color: #2a2118 !important; }
+.spec-card p, .menu-card p, .cert-card p, .skill-card p, .exp-card p { color: #2a2118 !important; }
+/* Tags, chips, skill bars: tan track, caramel fill, chocolate text. */
+.tag, .chip, .stack span, .spec-card__tag {
+  background: rgba(196, 154, 108, 0.22) !important;
+  border: 1px solid #b98a5a !important;
+  color: #3a2a1a !important;
+}
+.skill-bar, .bar, .meter { background: #d9c5a5 !important; border: 1px solid #b98a5a !important; }
+.skill-bar__fill, .bar__fill, .skill-fill { background: #8a5a33 !important; background-image: none !important; }
+/* Buttons: rich caramel, cream label; ghost: chocolate outline. */
+.btn, .btn-primary, a.btn-primary {
+  background: #8a5a33 !important;
+  background-image: none !important;
+  color: #f4ede0 !important;
+  border: 1px solid #6b4423 !important;
+  box-shadow: none !important;
+}
+.btn:hover, .btn-primary:hover { background: #6b4423 !important; color: #f4ede0 !important; box-shadow: none !important; }
+.btn-ghost, a.btn-ghost {
+  background: transparent !important;
+  color: #6b4423 !important;
+  border: 1px solid #6b4423 !important;
+  box-shadow: none !important;
+}
+.btn-ghost:hover { background: #e8dcc8 !important; color: #2a2118 !important; }
+.repo-link, .card-link, .menu-card__arrow { color: #6b4423 !important; }
+/* Menu page: beige card, tan hover rows, chocolate text. */
+.menu-card__row:hover, .menu-row:hover { background: #d9bd93 !important; }
+.menu-card__row a, .menu-row a { color: #2a2118 !important; }
+/* Forms: beige fields, caramel focus, chocolate labels. */
+input, textarea, select { background: #e8dcc8 !important; color: #2a2118 !important; border: 1px solid #b98a5a !important; box-shadow: none !important; }
+input:focus, textarea:focus, select:focus { border-color: #8a5a33 !important; outline: 2px solid #c49a6c !important; }
+label { color: #2a2118 !important; }
+/* Timeline / dividers / rules in tan and caramel. */
+hr, .divider, .hero__divider { background: #c49a6c !important; border-color: #b98a5a !important; }
+.timeline::before, .exp-card::before { background: #c49a6c !important; }
+/* No glow anywhere else. */
+.card, .btn, .nav, .section, .page-head, .hero, .menu-card, .spec-card { text-shadow: none !important; }
+
+/* Contrast fix: every link / button inside a dark band stays cream. */
+.page-head a, .page-hero a, .page-head .btn-ghost, .page-hero .btn-ghost { color: #f4ede0 !important; border-color: #c49a6c !important; background: transparent !important; }
+.page-head a:hover, .page-hero a:hover { color: #c49a6c !important; }
