@@ -2999,3 +2999,12 @@ html body .menu-card.menu-card p,html body .cert-card.cert-card p,html body .ski
 html body a.category-card.category-card{background:#3a2a1a!important;background-image:none!important;border:1px solid rgba(244,237,224,0.30)!important;box-shadow:none!important;}
 html body a.category-card.category-card span{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
 html body .hero.hero{background:#261a0f!important;background-image:none!important;color:#f4ede0!important;}
+
+/* DARK THEME FIX 5 - hover states stay dark (2026-12-04).
+   The older theme blocks turn cards light tan on hover; a hovered
+   card must stay dark (it darkens only, no glow, no light fill). */
+html body article.spec-card.spec-card:hover{background:#2b1d12!important;background-image:none!important;border-color:rgba(244,237,224,0.35)!important;box-shadow:none!important;}
+html body .menu-card.menu-card:hover,html body .cert-card.cert-card:hover,html body .skill-card.skill-card:hover,html body .exp-card.exp-card:hover,html body .project-card.project-card:hover,html body .card.card:hover{background:#2b1d12!important;background-image:none!important;border-color:rgba(244,237,224,0.35)!important;box-shadow:none!important;}
+html body a.proj-mini.proj-mini:hover{background:#2b1d12!important;background-image:none!important;border-color:rgba(244,237,224,0.35)!important;box-shadow:none!important;}
+html body a.repo-link:hover{background:rgba(244,237,224,0.12)!important;color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+html body .back-bar .back-btn-top:hover{background:rgba(244,237,224,0.12)!important;color:#f4ede0!important;border-color:#f4ede0!important;}
