@@ -2507,3 +2507,9 @@ main > .section:first-child { padding-top: 176px; }
   transform: none !important; box-shadow: none !important;
   border-color: rgba(212, 175, 55, 0.32) !important;
 }
+
+/* Addendum 3: keep section side padding; only the doorway FRAME gets a hairline,
+   not the whole doorway container; stop the doorway glow animation entirely. */
+.section { padding: 6rem clamp(20px, 5vw, 64px) !important; }
+.doorway { border: 0 !important; box-shadow: none !important; }
+.doorway__glow { animation: none !important; }
