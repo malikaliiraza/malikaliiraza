@@ -86,21 +86,21 @@
       /* (b) Step inside: the doorway grows to fill the screen. */
       later(function () {
         door.classList.add('lux-zoom');
-      }, 1000);
+      }, 450);
 
       /* (c) Full-screen Welcome, only the word Welcome. */
       var welcome = null;
       later(function () {
         welcome = showWelcome();
-      }, 2300);
+      }, 1000);
 
-      /* (d) Welcome fades away on its own after about 2.5 seconds. */
+      /* (d) Welcome fades away on its own after about 1 second. */
       later(function () {
         if (welcome) welcome.classList.remove('lux-show');
-      }, 4900);
+      }, 2000);
 
       /* (e) Then menu.html appears. */
-      later(goToMenu, 5700);
+      later(goToMenu, 2350);
     } catch (err) {
       goToMenu();
     }
