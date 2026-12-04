@@ -2964,3 +2964,15 @@ html body article.spec-card h3{color:#f4ede0!important;-webkit-text-fill-color:#
 html body article.spec-card p{color:#f4ede0!important;}
 html body article.spec-card .tag{color:#f4ede0!important;}
 html body article.spec-card .spec-card__year{color:#d8c3a5!important;}
+
+/* DARK THEME FIX 3 - final overrides (2026-12-04).
+   A pre-existing section:nth-of-type(even) rule paints every even
+   section pale tan, and .back-bar / .footer keep cream fills.
+   These selectors outrank them. Same dark palette, flat, no glow. */
+html body main section:nth-of-type(even){background:#261a0f!important;background-image:none!important;color:#f4ede0!important;}
+html body main:not([hidden]){background:#261a0f!important;background-image:none!important;}
+html body .back-bar{background:transparent!important;background-image:none!important;}
+html body .back-bar .back-btn-top{background:transparent!important;color:#f4ede0!important;border:1px solid #c49a6c!important;box-shadow:none!important;}
+html body footer.footer,html body .footer{background:#1d140c!important;background-image:none!important;color:#f4ede0!important;border-top:1px solid rgba(244,237,224,0.30)!important;}
+html body footer.footer p,html body .footer p{color:#d8c3a5!important;}
+html body footer.footer a,html body .footer a{color:#c49a6c!important;}
