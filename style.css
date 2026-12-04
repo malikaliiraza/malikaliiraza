@@ -2513,3 +2513,115 @@ main > .section:first-child { padding-top: 176px; }
 .section { padding: 6rem clamp(20px, 5vw, 64px) !important; }
 .doorway { border: 0 !important; box-shadow: none !important; }
 .doorway__glow { animation: none !important; }
+
+
+/* ============================================================
+   WARM CREAM THEME — Dec 2026 (replaces black + gold)
+   Palette: page #f4ede0 warm cream, surfaces #ece1cd / #efe7d6
+   warm beige, text #2a2118 dark warm brown, muted #5c4f3e,
+   accent bronze #a67c52 / #7d5a33. No glow. No content, text,
+   image or link changed. The walnut door leaves are NOT
+   recoloured — they stay rich warm wood against the cream.
+   ============================================================ */
+:root {
+  --bg: #f4ede0 !important;
+  --bg-deep: #e9ddc7 !important;
+  --bg-alt: #ece1cd !important;
+  --gold: #a67c52 !important;
+  --gold-light: #c19a6b !important;
+  --gold-deep: #7d5a33 !important;
+  --gold-glow: rgba(166, 124, 82, 0.08) !important;
+  --gold-line: rgba(166, 124, 82, 0.38) !important;
+  --gold-faint: rgba(166, 124, 82, 0.08) !important;
+  --text-primary: #2a2118 !important;
+  --text-secondary: #5c4f3e !important;
+  --text-dim: #7a6c58 !important;
+  --border: rgba(166, 124, 82, 0.30) !important;
+}
+html, body { background: #f4ede0 !important; color: #2a2118 !important; }
+body { background: #f4ede0 !important; }
+.hero, main, .section, .page-head, .detail-hero, .menu-hero, .contact-hero,
+.about-hero, .footer, .back-bar, .welcome-screen, .door-stage, .doorway,
+.menu, .content, .page, .detail, .category { background: #f4ede0 !important; color: #2a2118 !important; }
+.section:nth-child(even), .section--alt, .band, .strip { background: #ece1cd !important; }
+.nav, .topbar, .site-nav { background: rgba(244, 237, 224, 0.94) !important; color: #2a2118 !important; border-bottom: 1px solid rgba(166, 124, 82, 0.30) !important; box-shadow: none !important; backdrop-filter: none !important; }
+.nav a, .topbar a, .site-nav a, .nav__home { color: #2a2118 !important; text-shadow: none !important; box-shadow: none !important; }
+.footer { background: #ece1cd !important; color: #5c4f3e !important; border-top: 1px solid rgba(166, 124, 82, 0.30) !important; }
+.footer p, .footer span, .footer a { color: #5c4f3e !important; }
+/* Headings: dark warm brown, Playfair kept, no gold gradient, no glow. */
+h1, h2, h3, h4, .hero__title, .page-head h1, .section h2, .section-title,
+.detail-hero h1, .menu-hero h1, .spec-card h3, [class*="card"] h3 {
+  color: #221a12 !important; background-image: none !important;
+  -webkit-text-fill-color: #221a12 !important; text-shadow: none !important;
+}
+p, li, span, dd, dt, .card p, .spec-card p, [class*="card"] p { color: #2a2118 !important; }
+.text-secondary, .muted, .section p, .lead { color: #5c4f3e !important; }
+.hero__kicker, .eyebrow, .label, .kicker, small, .small-label {
+  color: #8a6a42 !important; letter-spacing: 0.28em !important; text-shadow: none !important;
+}
+a { color: #7a5a33 !important; }
+a:hover { color: #5a4527 !important; }
+hr, .divider, .rule { border-color: rgba(166, 124, 82, 0.35) !important; }
+/* Cards: flat warm beige, very close to the page, hairline bronze. */
+.card, .project-card, .cert-card, .menu-card, .skill-card, .exp-card,
+.category-card, .detail-card, .contact-card, .cert-feature, .feature-card,
+.spec-card, [class*="card"], [class*="Card"] {
+  background: #efe7d6 !important; background-image: none !important;
+  border: 1px solid rgba(166, 124, 82, 0.32) !important;
+  border-radius: 3px !important; box-shadow: none !important;
+  color: #2a2118 !important; backdrop-filter: none !important;
+}
+.card:hover, .project-card:hover, .cert-card:hover, .menu-card:hover,
+.skill-card:hover, .exp-card:hover, .category-card:hover, .detail-card:hover,
+.contact-card:hover, .spec-card:hover, [class*="card"]:hover {
+  transform: none !important; background: #ece0cb !important;
+  border-color: rgba(166, 124, 82, 0.55) !important; box-shadow: none !important;
+}
+.contact__link, .proj-mini, .detail-shot, .cta-band, .skillnet, .menu-detail,
+.stack__layer, .table-wrap {
+  background: #efe7d6 !important; background-image: none !important;
+  border: 1px solid rgba(166, 124, 82, 0.32) !important; border-radius: 3px !important;
+  box-shadow: none !important; color: #2a2118 !important;
+}
+.contact__link:hover, .proj-mini:hover, .detail-shot:hover, .cta-band:hover,
+.skillnet:hover, .menu-detail:hover { background: #ece0cb !important; box-shadow: none !important; transform: none !important; }
+.spec-card__tag, .tag, .chip, .pill, .badge {
+  background: rgba(166, 124, 82, 0.12) !important; color: #6b4f2e !important;
+  border: 1px solid rgba(166, 124, 82, 0.35) !important; box-shadow: none !important;
+}
+/* Buttons: flat dark warm brown, or bronze outline. No glow, hover darkens only. */
+.btn, .btn-gold, .enter-btn {
+  background: #2e2418 !important; color: #f6efe2 !important;
+  border: 1px solid #2e2418 !important; box-shadow: none !important; text-shadow: none !important;
+}
+.btn:hover, .btn-gold:hover, .enter-btn:hover { background: #1f1810 !important; color: #f6efe2 !important; box-shadow: none !important; transform: none !important; }
+.btn-outline, .back-bar .back-btn-top, .repo-link, .footer__social a {
+  background: transparent !important; color: #6b4f2e !important;
+  border: 1px solid #a67c52 !important; box-shadow: none !important; text-shadow: none !important;
+}
+.btn-outline:hover, .back-bar .back-btn-top:hover, .repo-link:hover, .footer__social a:hover {
+  background: rgba(166, 124, 82, 0.12) !important; color: #4a3520 !important; box-shadow: none !important; transform: none !important;
+}
+/* Door surroundings: cream page, soft bronze trim, no glow. Wood leaves untouched. */
+.doorway, .door-stage, .hero__door, .door-wrap { background: #f4ede0 !important; }
+.doorway__frame, .door__frame, .door-frame {
+  border: 1px solid rgba(166, 124, 82, 0.55) !important; box-shadow: none !important;
+}
+.doorway__glow { background: none !important; opacity: 0 !important; animation: none !important; }
+.door__hint, .door-hint, .hero__hint { color: #6b4f2e !important; text-shadow: none !important; letter-spacing: 0.28em !important; }
+/* Welcome: cream screen, dark word, one soft warm glow only, toned down. */
+.welcome-screen, .welcome { background: #f4ede0 !important; }
+.welcome-word { color: #2a2118 !important; text-shadow: 0 0 22px rgba(166, 124, 82, 0.30) !important; }
+/* Photo veil: warm cream/beige curtain, bronze italic hint reads clearly on it. */
+.veil, .photo-veil, .photo-frame .veil, .lux-frame .veil {
+  background: linear-gradient(180deg, #efe6d3, #e0d0b4) !important;
+  color: #5a4527 !important; box-shadow: none !important; filter: none !important;
+}
+.veil p, .veil span, .photo-veil p, .photo-frame .veil p, .veil .pull, .pull-to-reveal {
+  color: #6b4f2e !important; text-shadow: none !important;
+}
+.photo-frame, .lux-frame { border: 1px solid rgba(166, 124, 82, 0.45) !important; box-shadow: none !important; }
+/* Forms on cream. */
+input, textarea, select { background: #fbf7ee !important; color: #2a2118 !important; border: 1px solid rgba(166, 124, 82, 0.45) !important; box-shadow: none !important; }
+input::placeholder, textarea::placeholder { color: #7a6c58 !important; }
+.gridfield { background: none !important; }
