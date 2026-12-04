@@ -3030,3 +3030,9 @@ html body figure.detail-shot.detail-shot figcaption{background:#2b1d12!important
 html body nav.crumbs.crumbs{color:#d8c3a5!important;}
 html body nav.crumbs.crumbs [aria-current="page"]{color:#d8c3a5!important;}
 html body nav.crumbs.crumbs .crumbs__sep{color:#c49a6c!important;}
+
+/* DARK THEME FIX 7 - headings stay solid cream (2026-12-04).
+   An older rule paints headings with a clipped gradient and a
+   transparent fill, which made the home H1 invisible on the dark
+   theme. These selectors force solid cream text on every title. */
+html body .hero__title.hero__title,html body .hero-title.hero-title,html body .page-title.page-title,html body .section-title.section-title,html body .menu-title.menu-title,html body .card-title.card-title,html body .spec-card__title.spec-card__title,html body .cat-card__label.cat-card__label,html body .cat-card__title.cat-card__title,html body .menu-card__title.menu-card__title,html body .skill-card__title.skill-card__title,html body .cert-card__title.cert-card__title,html body .exp-card__title.exp-card__title,html body .about__title.about__title,html body .detail-title.detail-title,html body .contact__title.contact__title,html body .cert-sec__title.cert-sec__title{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;}
