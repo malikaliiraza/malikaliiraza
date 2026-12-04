@@ -208,16 +208,6 @@ body.lux-entering { overflow: hidden; background: #0e0b06; }
   background: linear-gradient(90deg, transparent, #d4af37, transparent);
   position: relative;
 }
-.lux-welcome-divider::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  background: #d4af37;
-  transform: translate(-50%, -50%) rotate(45deg);
-}
 
 @media (max-width: 640px) {
   .door.lux-zoom { transform: scale(3.1); }
