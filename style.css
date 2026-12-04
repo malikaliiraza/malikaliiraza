@@ -2840,3 +2840,48 @@ hr, .divider, .hero__divider { background: #c49a6c !important; border-color: #b9
 /* Contrast fix: every link / button inside a dark band stays cream. */
 .page-head a, .page-hero a, .page-head .btn-ghost, .page-hero .btn-ghost { color: #f4ede0 !important; border-color: #c49a6c !important; background: transparent !important; }
 .page-head a:hover, .page-hero a:hover { color: #c49a6c !important; }
+
+/* RICH BROWN PALETTE — live-verification fixes (2026-12-04).
+   The base theme paints headings with a clipped gradient, so a plain
+   color rule leaves dark-band titles dark-on-dark. Strip the gradient
+   and set the fill colour explicitly. Hero buttons are .hero-btn. */
+h1, h2, h3, h4, h5, h6 {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #2a2118 !important;
+}
+.page-head h1, .page-head__title, .page-hero h1, .page-hero__title, .menu-hero h1, .menu-hero__title, .page-head h1.page-head__title {
+  color: #f4ede0 !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #f4ede0 !important;
+}
+.page-head p, .page-head__lede, .page-hero p, .page-hero__lede, .menu-hero p {
+  color: #f4ede0 !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: #f4ede0 !important;
+}
+.menu-hero {
+  background: #3a2a1a !important;
+  background-image: none !important;
+  border-bottom: 3px solid #c49a6c !important;
+}
+/* Home hero buttons: rich caramel with cream labels. */
+.hero-btn, a.hero-btn {
+  background: #8a5a33 !important;
+  background-image: none !important;
+  color: #f4ede0 !important;
+  border: 1px solid #6b4423 !important;
+  box-shadow: none !important;
+  -webkit-text-fill-color: #f4ede0 !important;
+}
+.hero-btn:hover, a.hero-btn:hover { background: #6b4423 !important; color: #f4ede0 !important; -webkit-text-fill-color: #f4ede0 !important; }
+/* The single allowed glow — the full-screen Welcome word — toned down and brown. */
+.door__welcome-word {
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 14px rgba(138, 90, 51, 0.28)) !important;
+}
