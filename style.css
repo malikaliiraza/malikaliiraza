@@ -3008,3 +3008,25 @@ html body .menu-card.menu-card:hover,html body .cert-card.cert-card:hover,html b
 html body a.proj-mini.proj-mini:hover{background:#2b1d12!important;background-image:none!important;border-color:rgba(244,237,224,0.35)!important;box-shadow:none!important;}
 html body a.repo-link:hover{background:rgba(244,237,224,0.12)!important;color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
 html body .back-bar .back-btn-top:hover{background:rgba(244,237,224,0.12)!important;color:#f4ede0!important;border-color:#f4ede0!important;}
+
+/* DARK THEME FIX 6 - mini cards and link rows (2026-12-04).
+   Category pages list projects as .proj-mini and the Contact page
+   uses .contact__link; the older cream rules still paint those
+   light while the text is already cream, so they were unreadable.
+   Same for .cta-band, .skillnet, .menu-detail, .stack__layer,
+   .table-wrap, .detail-shot and dim breadcrumbs. All dark now. */
+html body a.proj-mini.proj-mini{background:#3a2a1a!important;background-image:none!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.30)!important;box-shadow:none!important;}
+html body a.proj-mini.proj-mini h3{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+html body a.proj-mini.proj-mini p{color:#f4ede0!important;}
+html body a.proj-mini.proj-mini .proj-mini__tag{color:#c49a6c!important;}
+html body a.proj-mini.proj-mini .proj-mini__go{color:#c49a6c!important;}
+html body a.contact__link.contact__link{background:#3a2a1a!important;background-image:none!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.30)!important;box-shadow:none!important;}
+html body a.contact__link.contact__link span{color:#f4ede0!important;}
+html body a.contact__link.contact__link .contact__label{color:#c49a6c!important;}
+html body .cta-band.cta-band,html body .skillnet.skillnet,html body .menu-detail.menu-detail,html body .stack__layer.stack__layer,html body .table-wrap.table-wrap{background:#3a2a1a!important;background-image:none!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.30)!important;box-shadow:none!important;}
+html body .table-wrap.table-wrap td{color:#f4ede0!important;}
+html body figure.detail-shot.detail-shot{background:#3a2a1a!important;background-image:none!important;border:1px solid rgba(244,237,224,0.30)!important;}
+html body figure.detail-shot.detail-shot figcaption{background:#2b1d12!important;color:#d8c3a5!important;border-top:1px solid rgba(244,237,224,0.30)!important;}
+html body nav.crumbs.crumbs{color:#d8c3a5!important;}
+html body nav.crumbs.crumbs [aria-current="page"]{color:#d8c3a5!important;}
+html body nav.crumbs.crumbs .crumbs__sep{color:#c49a6c!important;}
