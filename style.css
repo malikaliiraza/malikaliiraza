@@ -2625,3 +2625,21 @@ hr, .divider, .rule { border-color: rgba(166, 124, 82, 0.35) !important; }
 input, textarea, select { background: #fbf7ee !important; color: #2a2118 !important; border: 1px solid rgba(166, 124, 82, 0.45) !important; box-shadow: none !important; }
 input::placeholder, textarea::placeholder { color: #7a6c58 !important; }
 .gridfield { background: none !important; }
+
+/* Addendum — warm theme contrast fixes: caption strip, mobile nav, code, badges. */
+.detail-shot figcaption, figcaption {
+  background: #ece0cb !important; color: #5c4f3e !important; border-top: 1px solid rgba(166, 124, 82, 0.32) !important;
+}
+.photo-frame { background: #ece1cd !important; }
+code, .spec-card code, .in-dev {
+  color: #6b4f2e !important; background: rgba(166, 124, 82, 0.12) !important;
+  border: 1px solid rgba(166, 124, 82, 0.35) !important;
+}
+.nav__toggle span { background: #7d5a33 !important; }
+@media (max-width: 720px) {
+  .nav__links {
+    background: #f4ede0 !important; border-bottom: 1px solid rgba(166, 124, 82, 0.35) !important;
+    box-shadow: none !important;
+  }
+  .nav__links a { color: #2a2118 !important; }
+}
