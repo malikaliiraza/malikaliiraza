@@ -2976,3 +2976,26 @@ html body .back-bar .back-btn-top{background:transparent!important;color:#f4ede0
 html body footer.footer,html body .footer{background:#1d140c!important;background-image:none!important;color:#f4ede0!important;border-top:1px solid rgba(244,237,224,0.30)!important;}
 html body footer.footer p,html body .footer p{color:#d8c3a5!important;}
 html body footer.footer a,html body .footer a{color:#c49a6c!important;}
+
+/* DARK THEME FIX 4 - doubled-class specificity (2026-12-04).
+   The older theme blocks use doubled classes such as
+   .spec-card.spec-card and .nav.nav, so single-class overrides
+   lose to them. These doubled selectors outrank those rules.
+   Same dark palette: page #261a0f, cards #3a2a1a, cream text,
+   light hairline borders, flat, no shadows, no glow. */
+html body main:not([hidden]):not([hidden]){background:#261a0f!important;background-image:none!important;}
+html body main section.section.section{background:#261a0f!important;background-image:none!important;color:#f4ede0!important;}
+html body main section.section.section:nth-of-type(even){background:#2b1d12!important;background-image:none!important;color:#f4ede0!important;}
+html body main section.section.section h2{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;background:none!important;background-image:none!important;}
+html body main section.section.section h3{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+html body main section.section.section p{color:#f4ede0!important;}
+html body article.spec-card.spec-card{background:#3a2a1a!important;background-image:none!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.30)!important;box-shadow:none!important;}
+html body article.spec-card.spec-card h3{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+html body article.spec-card.spec-card p{color:#f4ede0!important;}
+html body article.spec-card.spec-card .tag{color:#f4ede0!important;}
+html body .menu-card.menu-card,html body .cert-card.cert-card,html body .skill-card.skill-card,html body .exp-card.exp-card,html body .project-card.project-card,html body .card.card{background:#3a2a1a!important;background-image:none!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.30)!important;box-shadow:none!important;}
+html body .menu-card.menu-card h3,html body .cert-card.cert-card h3,html body .skill-card.skill-card h3,html body .exp-card.exp-card h3,html body .project-card.project-card h3,html body .card.card h3{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+html body .menu-card.menu-card p,html body .cert-card.cert-card p,html body .skill-card.skill-card p,html body .exp-card.exp-card p,html body .project-card.project-card p,html body .card.card p{color:#f4ede0!important;}
+html body a.category-card.category-card{background:#3a2a1a!important;background-image:none!important;border:1px solid rgba(244,237,224,0.30)!important;box-shadow:none!important;}
+html body a.category-card.category-card span{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+html body .hero.hero{background:#261a0f!important;background-image:none!important;color:#f4ede0!important;}
