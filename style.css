@@ -2885,3 +2885,59 @@ h1, h2, h3, h4, h5, h6 {
 .door__welcome-word {
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 14px rgba(138, 90, 51, 0.28)) !important;
 }
+
+/* ============================================================
+   DARK MAIN THEME - deep espresso, cream text (2026-12-04)
+   Swaps the light cream main theme for a dark-first warm brown
+   theme site-wide. Flat surfaces, hairline light borders,
+   no shadows, no glow. The door, veil and Welcome stage are
+   left to their own rules; this block only recolors pages,
+   cards, text, links, buttons, nav and footer.
+   ============================================================ */
+:root{
+  --bg:#261a0f; --bg-deep:#1d140c; --bg-alt:#2b1d12;
+  --gold:#c49a6c; --gold-light:#f4ede0; --gold-deep:#8a5a33;
+  --gold-line:rgba(244,237,224,0.30); --gold-faint:rgba(196,154,108,0.14);
+  --gold-glow:rgba(196,154,108,0);
+  --text-primary:#f4ede0; --text-secondary:#d8c3a5; --text-dim:#d8c3a5;
+  --border:rgba(244,237,224,0.30);
+}
+html{background:#261a0f!important;}
+body{background:#261a0f!important;background-image:none!important;color:#f4ede0!important;}
+main,.main{background:#261a0f!important;background-image:none!important;}
+.section{background:#261a0f!important;background-image:none!important;color:#f4ede0!important;}
+.section--alt{background:#2b1d12!important;background-image:none!important;color:#f4ede0!important;}
+.hero{background:#261a0f!important;background-image:none!important;color:#f4ede0!important;}
+.page-head,.page-hero,.menu-hero{background:#1d140c!important;background-image:none!important;color:#f4ede0!important;border-bottom:1px solid rgba(244,237,224,0.30)!important;}
+.page-head h1,.page-head__title,.page-hero h1,.page-hero__title,.menu-hero h1,.menu-hero__title{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+.page-head p,.page-head__lede,.page-hero p,.page-hero__lede,.menu-hero p{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+h1,h2,h3,h4,h5,h6{color:#f4ede0!important;background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#f4ede0!important;}
+p,li,dd,dt{color:#f4ede0!important;}
+.lead,.section__lede,.section__intro,.card__text,.card p,.muted{color:#d8c3a5!important;}
+a{color:#c49a6c!important;}
+a:hover{color:#f4ede0!important;}
+.card,[class*="card"],.spec-card,.menu-card,.project-card,.cert-card,.skill-card,.contact__card,.exp-card,.timeline__item,.panel{background:#3a2a1a!important;background-image:none!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.30)!important;box-shadow:none!important;}
+.card h1,.card h2,.card h3,.card h4,[class*="card"] h1,[class*="card"] h2,[class*="card"] h3,[class*="card"] h4{color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+.card p,[class*="card"] p{color:#f4ede0!important;}
+.card .muted,[class*="card"] .muted{color:#d8c3a5!important;}
+.menu-card__row:hover,.menu-row:hover{background:#453223!important;}
+.menu-card__row a,.menu-row a{color:#f4ede0!important;}
+.repo-link,.card-link,.menu-card__arrow{color:#c49a6c!important;}
+.tag,.chip,.badge,.skill-tag{background:#453223!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.30)!important;}
+.btn,.btn--gold,.hero-btn,a.hero-btn,.btn--primary{background:#a67c52!important;background-image:none!important;color:#241a10!important;border:1px solid #8a5a33!important;box-shadow:none!important;-webkit-text-fill-color:#241a10!important;}
+.btn:hover,.btn--gold:hover,.hero-btn:hover,a.hero-btn:hover,.btn--primary:hover{background:#8a5a33!important;color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+.btn-ghost,.btn--outline{background:transparent!important;background-image:none!important;color:#f4ede0!important;border:1px solid #f4ede0!important;box-shadow:none!important;-webkit-text-fill-color:#f4ede0!important;}
+.btn-ghost:hover,.btn--outline:hover{background:rgba(244,237,224,0.12)!important;color:#f4ede0!important;-webkit-text-fill-color:#f4ede0!important;}
+.site-header,.site-footer,.nav,header.site-header,footer.site-footer,footer{background:#1d140c!important;background-image:none!important;color:#f4ede0!important;border-color:rgba(244,237,224,0.30)!important;}
+.site-header a,.site-footer a,.nav a,.nav__link{color:#f4ede0!important;}
+.nav__link--active,.nav a.active,.site-header a.active{color:#c49a6c!important;}
+input,textarea,select{background:#2b1d12!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.35)!important;}
+input::placeholder,textarea::placeholder{color:#d8c3a5!important;}
+input:focus,textarea:focus,select:focus{border-color:#c49a6c!important;outline:2px solid #c49a6c!important;}
+label{color:#f4ede0!important;}
+hr,.divider,.hero__divider{background:#c49a6c!important;border-color:#c49a6c!important;}
+.timeline::before,.exp-card::before{background:#c49a6c!important;}
+.hero__badge{background:rgba(196,154,108,0.14)!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.30)!important;}
+[class*="veil"],[class*="curtain"]{background:#3a2a1a!important;background-image:none!important;color:#f4ede0!important;border:1px solid rgba(244,237,224,0.35)!important;}
+[class*="veil"] p,[class*="veil"] span,[class*="curtain"] p,[class*="curtain"] span{color:#f4ede0!important;}
+.card,.btn,.nav,.section,.page-head,.hero,.menu-card,.spec-card{text-shadow:none!important;box-shadow:none!important;}
