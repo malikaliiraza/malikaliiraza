@@ -228,3 +228,55 @@ body.lux-entering { overflow: hidden; background: #0e0b06; }
 .door__welcome {
   background: none !important;
 }
+
+/* ============================================================
+   WARM CREAM THEME — Dec 2026 (door interior + Welcome)
+   The room behind the door and the full-screen Welcome stage
+   become warm cream, so the dark warm-brown Welcome word reads
+   clearly. Walnut leaves, ENTER plate and swing kept.
+   ============================================================ */
+.door__interior, .door_interior {
+  background: linear-gradient(180deg, #f4ede0 0%, #ece1cd 55%, #e2d3b8 100%) !important;
+  box-shadow: inset 0 0 18px rgba(166, 124, 82, 0.15) !important;
+}
+.door__interior::before, .door__interior::after, .door_interior::before, .door_interior::after {
+  opacity: 0 !important; background: none !important; box-shadow: none !important;
+}
+.door__frame::before, .door__frame::after { opacity: 0 !important; box-shadow: none !important; }
+.door__welcome { background: transparent !important; opacity: 1 !important; }
+.door__welcome-word {
+  color: #2a2118 !important; background-image: none !important;
+  -webkit-text-fill-color: #2a2118 !important;
+  text-shadow: 0 0 22px rgba(166, 124, 82, 0.30) !important; filter: none !important;
+}
+.door__welcome-title { color: #2a2118 !important; }
+.door__welcome-sub { color: #5c4f3e !important; }
+.door__preview-title { color: #2a2118 !important; }
+.door__preview-sub { color: #5c4f3e !important; }
+.door__hint { color: #6b4f2e !important; }
+.lux-leaf {
+  border: 1px solid rgba(166, 124, 82, 0.55) !important;
+  box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.55), inset 0 0 26px rgba(0, 0, 0, 0.55) !important;
+}
+.door__plate { border-color: rgba(166, 124, 82, 0.6) !important; color: #c19a6b !important; }
+.door__knob {
+  background: radial-gradient(circle at 35% 30%, #c19a6b 0%, #7d5a33 55%, #5a4527 100%) !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Full-screen Welcome overlay (fixed, class .lux-welcome): cream, dark word. */
+.lux-welcome {
+  background: radial-gradient(ellipse at center, #f4ede0 0%, #ece1cd 58%, #e2d3b8 100%) !important;
+}
+.lux-welcome h1 {
+  color: #2a2118 !important; background-image: none !important;
+  -webkit-text-fill-color: #2a2118 !important;
+  text-shadow: 0 0 22px rgba(166, 124, 82, 0.30) !important;
+}
+.lux-welcome-divider {
+  background: linear-gradient(90deg, transparent, #a67c52, transparent) !important;
+}
+.hero .door::before { background: none !important; opacity: 0 !important; }
+.door__frame {
+  box-shadow: none !important; border: 1px solid rgba(166, 124, 82, 0.55) !important;
+}
