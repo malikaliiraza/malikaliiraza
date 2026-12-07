@@ -8,14 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home-polish.css">
 <script src="script.js" defer></script>
 <style>
-/* Contrast pass: every text colour is a solid, high-contrast colour for its surface. Small text never uses the dim #c49a6c tan; it uses the bright #e8c79a on dark brown, or dark #241608 on light surfaces. No gradient-clipped text anywhere. */
+/* This page is self-contained: it does NOT load style.css or home-polish.css, whose global !important rules (dark #2a2118 for every span, light card overrides) hid text on this dark page. Every colour below is a solid, high-contrast colour for its surface. Small text never uses the dim #c49a6c tan; it uses bright #e8c79a on dark brown, or dark #241608 on light surfaces. No gradient-clipped text anywhere. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
 :root{--bg:#261a0f;--card:#3a2a1a;--cream:#f4ede0;--caramel:#a67c52;--caramel2:#8a5a33;--tan:#c49a6c;--tan-bright:#e8c79a;--gold:#d4af37;--gold-light:#f5d67b;--ink:#241608;--font-display:'Playfair Display',Georgia,serif;--font-body:'IBM Plex Sans',system-ui,sans-serif}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--cream);font-family:var(--font-body)}
+body{background:var(--bg);color:var(--cream);font-family:var(--font-body);line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+button{font:inherit}
 /* Full-screen intro (Umar-style, Malik's brown/gold theme). No door anywhere on this page. */
 .intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;background:#261a0f;cursor:pointer;transition:opacity .7s ease;animation:introAuto .8s ease 4.5s forwards}
 .intro.hide{opacity:0;pointer-events:none}
@@ -99,8 +102,11 @@ body{background:var(--bg);color:var(--cream);font-family:var(--font-body)}
 .sp-timeline h3{font-family:var(--font-display);font-size:1.3rem;margin:0 0 4px;color:var(--cream)}
 .sp-when{color:#e8c79a;font-size:.9rem;margin:0 0 8px}
 .sp-timeline p{margin:0;line-height:1.65;color:#e6dcc8}
+.sp-timeline a{color:var(--gold-light)}
+.sp-timeline a:hover{color:#f5d67b}
 .sp-contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 .sp-contact a{color:var(--gold-light)}
+.sp-contact a:hover{color:#f5d67b}
 .sp-form label{display:block;font-size:.9rem;font-weight:600;margin:12px 0 5px;color:#e8c79a}
 .sp-form input,.sp-form textarea{width:100%;box-sizing:border-box;background:#241608;border:1px solid rgba(196,154,108,.5);border-radius:10px;color:var(--cream);padding:11px 12px;font:inherit}
 .sp-form button{margin-top:16px}
