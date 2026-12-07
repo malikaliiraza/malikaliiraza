@@ -78,7 +78,7 @@ button{font:inherit}
 .sp-chips li{border:1px solid rgba(196,154,108,.5);border-radius:999px;padding:7px 13px;font-size:.92rem;color:var(--cream);background:rgba(38,26,15,.55)}
 .sp-projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .sp-proj{background:var(--card);border:1px solid rgba(196,154,108,.35);border-radius:14px;overflow:hidden;text-align:left;color:var(--cream);font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column}
-.sp-proj:hover{border-color:#f5d67b;background:#453321}
+.sp-proj{position:relative}.sp-proj::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(247,220,125,.22) 50%,transparent 60%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}.sp-proj:hover::after,.sp-proj:focus-visible::after{transform:translateX(120%)}.sp-proj:hover,.sp-proj:focus-visible{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 16px 34px rgba(0,0,0,.45),0 0 0 1px rgba(227,179,65,.55);background:#4a3018}
 .sp-banner{height:110px;display:flex;align-items:flex-end;padding:14px;font-family:var(--font-display);font-size:2.6rem;font-weight:700;color:#ffffff;text-shadow:0 2px 8px rgba(20,10,2,.65);line-height:1}
 .sp-banner.hk{background:linear-gradient(135deg,#8a5a33,#a67c52)}
 .sp-banner.sr{background:linear-gradient(135deg,#5b3a1e,#a67c52)}
@@ -115,7 +115,7 @@ button{font:inherit}
 .sp-footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
 .sp-footer a{color:#e8c79a;text-decoration:none}
 .sp-footer a:hover{color:var(--gold-light)}
-/* Guide tassel: gold cord + tassel charm at the right edge, never over text. Hidden below 1500px so it can never overlap the page content. */
+/* Guide tassel: gold cord + tassel charm at the right edge, never over text. Visible at every width; on narrow screens it docks at the bottom-right and can be dismissed. */
 .guide{position:fixed;top:120px;right:18px;z-index:30;display:flex;flex-direction:column;align-items:center;pointer-events:none;width:150px}
 .guide-cord{width:2px;height:64px;background:linear-gradient(var(--gold),var(--caramel))}
 .guide-tassel{font-size:1.7rem;line-height:1;color:var(--gold);text-shadow:0 2px 8px rgba(0,0,0,.5)}
@@ -156,7 +156,7 @@ button{font:inherit}
 <p>building real apps people actually use — with Clean Architecture. I ship offline-first Flutter apps, tested and documented, and the web experiences around them.</p>
 <p class="sp-meta">Sahiwal, Pakistan · B.S. Software Engineering, Riphah International University</p>
 <div class="sp-btns"><a class="sp-btn sp-btn--gold" href="#projects">See my projects</a><a class="sp-btn sp-btn--ghost" href="#contact">Get in touch</a></div><p class="sp-hero-hint">Psst — the gold tassel at the side is your guide. It changes its message as you scroll.</p>
-<div class="sp-proof"><div><b>138</b><span>tests passing in Hisaab Kitaab</span></div><div><b>190</b><span>commits on Hisaab Kitaab</span></div><div><b>11</b><span>projects on this page</span></div></div>
+<!-- Stats strip removed at the user's request; the figures stay only inside the Hisaab Kitaab case-study modal. -->
 </div>
 <figure class="portrait" id="portrait">
 <div class="portrait-frame" id="portraitFrame" title="Move your mouse over the portrait — click for a soft light">
@@ -232,15 +232,7 @@ button{font:inherit}
 <p class="sp-lead">Available for internships and freelance work. The fastest way to reach me is email — or find my code and profile on GitHub and LinkedIn.</p>
 <p><strong>Email:</strong> <a href="mailto:melicalyraza5@gmail.com">melicalyraza5@gmail.com</a><br><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/malikaliraza/" target="_blank" rel="noopener">linkedin.com/in/malikaliraza</a><br><strong>GitHub:</strong> <a href="https://github.com/malikaliiraza" target="_blank" rel="noopener">github.com/malikaliiraza</a><br><strong>Location:</strong> Sahiwal, Pakistan</p>
 </div>
-<form class="sp-card sp-form" id="demoForm">
-<h3 style="margin-top:0">Send a message</h3>
-<p class="sp-note" style="margin-top:0">Demo form — this does not send anything. Please use the email address on the left to reach Malik.</p>
-<label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name">
-<label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email">
-<label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4"></textarea>
-<button class="sp-btn sp-btn--gold" type="submit">Send (demo only)</button>
-<p class="sp-note" id="formNote" role="status"></p>
-</form>
+
 </div>
 </section>
 </main>
@@ -279,7 +271,7 @@ document.querySelectorAll('[data-modal]').forEach(function(b){b.addEventListener
 document.getElementById('modalClose').addEventListener('click',closeModal);
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
-var form=document.getElementById('demoForm');
+/* Demo form removed; no form handler needed. */
 if(form){form.addEventListener('submit',function(e){e.preventDefault();document.getElementById('formNote').textContent='Demo form — nothing was sent. Please email melicalyraza5@gmail.com instead.';});}
 })();
 </script>
