@@ -1,510 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Malik Ali Raza – Flutter & Web Developer</title>
-  <meta name="description" content="Portfolio of Malik Ali Raza – Flutter & Web Developer. Explore projects, skills, experience, certifications and contact.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="home-polish.css">
-  <link rel="stylesheet" href="door-luxury.css">
-  <script src="door-luxury.js" defer></script>
-  <style>
-  /* Door interior (index.html): a single centred Welcome while the door swings open —
-     a warm golden room, not a flat dark box. */
-  .door__interior {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background:
-      repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 240, 190, 0.05) 0deg 6deg, transparent 6deg 18deg),
-      radial-gradient(130% 95% at 50% 42%, #ffe9a3 0%, #f0c04a 22%, #c98f2e 42%, #7a5216 62%, #3a2408 82%, #160e03 100%);
-    box-shadow:
-      inset 0 0 0 2px rgba(245, 214, 123, 0.85),
-      inset 0 0 0 6px rgba(20, 12, 4, 0.55),
-      inset 0 0 0 7px rgba(212, 175, 55, 0.45),
-      inset 0 0 54px rgba(0, 0, 0, 0.7);
-  }
-  .door__welcome {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 0.75rem;
-    border-radius: 12px;
-    background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(10, 6, 2, 0.55) 0%, rgba(10, 6, 2, 0.28) 55%, transparent 78%);
-  }
-  .door__welcome-word {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(2.75rem, 6vw, 4rem);
-    line-height: 1.05;
-    letter-spacing: 0.02em;
-    color: var(--gold);
-    background: linear-gradient(135deg, #fff6cd 0%, var(--gold-light) 35%, var(--gold) 60%, #a5811f 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.45));
-  }
-  .door__welcome-divider {
-    position: relative;
-    display: block;
-    width: min(160px, 60%);
-    height: 9px;
-    margin-top: 1rem;
-  }
-  .door__welcome-divider::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 4px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  }
-  @keyframes door-welcome-in {
-    from { opacity: 0; transform: translateY(10px) scale(0.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .door[data-open="true"] .door__welcome { animation: door-welcome-in 700ms ease-out both; }
-  /* Richer door (Dec 2026): deeper walnut, stronger gold trim, brighter
-     brass with a soft glow, and a warm glow behind the frame. CSS only —
-     the leaf's swing (transform/transition) is untouched. */
-  .door { position: relative; z-index: 0; }
-  .hero .door::before {
-    content: "";
-    position: absolute;
-    inset: -32px -40px;
-    z-index: -1;
-    background: radial-gradient(ellipse 58% 48% at 50% 50%, rgba(212, 175, 55, 0.28) 0%, rgba(212, 175, 55, 0.10) 55%, transparent 75%);
-    pointer-events: none;
-  }
-  .door__frame {
-    width: min(340px, 82vw);
-    border: 2px solid var(--gold);
-    background: linear-gradient(160deg, #2e2113 0%, #1d1308 55%, #100a04 100%);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(245, 214, 123, 0.35), 0 0 44px rgba(212, 175, 55, 0.22);
-  }
-  .door__leaf {
-    background:
-      radial-gradient(120% 60% at 28% 12%, rgba(255, 205, 120, 0.22) 0%, rgba(255, 205, 120, 0) 55%),
-      repeating-linear-gradient(91deg, rgba(0, 0, 0, 0) 0 18px, rgba(0, 0, 0, 0.16) 18px 19px, rgba(255, 220, 150, 0.05) 19px 20px),
-      repeating-linear-gradient(89deg, rgba(0, 0, 0, 0) 0 44px, rgba(0, 0, 0, 0.10) 44px 45px),
-      linear-gradient(115deg, #6b3f22 0%, #542e15 30%, #42250f 58%, #5c3317 80%, #2e1808 100%);
-    box-shadow: 10px 0 24px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(245, 214, 123, 0.28), inset 8px 0 18px rgba(0, 0, 0, 0.35), 0 0 28px rgba(212, 175, 55, 0.14);
-  }
-  .door__panel {
-    min-height: 30px;
-    border: 1px solid rgba(212, 175, 55, 0.75);
-    background: linear-gradient(135deg, #5f3a1c 0%, #472712 55%, #33200d 100%);
-    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.5), inset 0 3px 8px rgba(0, 0, 0, 0.55), inset 0 -3px 6px rgba(255, 214, 140, 0.14), 0 1px 2px rgba(0, 0, 0, 0.5);
-  }
-  .door__hinge {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 10px rgba(212, 175, 55, 0.35);
-  }
-  .door__keyhole {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 14px rgba(212, 175, 55, 0.45);
-  }
-  .door__text {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.3em;
-    text-indent: 0.3em;
-    color: var(--gold-light);
-    background: linear-gradient(180deg, #2a1a09 0%, #140c04 100%);
-    border: 1px solid var(--gold);
-    border-radius: 4px;
-    padding: 5px 6px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 214, 123, 0.35);
-  }
-  .door__knob {
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 -2px 4px rgba(0, 0, 0, 0.45), 0 0 14px rgba(212, 175, 55, 0.4);
-  }
-  /* Hero with photo (Dec 2026): larger two-column hero, gold-framed portrait,
-     centred as one balanced block across the full width of the screen.
-     The theme makes .hero a two-column grid (1.1fr 1fr), which put the
-     hero in the left column and left the right column empty black space.
-     So the hero is a single-column block here, spanning the whole
-     viewport, with its inner wrapper centred and nothing clipped. */
-  .hero {
-    display: block !important;
-    width: 100vw !important;
-    max-width: none !important;
-    margin-left: 0;
-    margin-right: 0;
-    overflow: visible;
-  }
-  main .hero .hero__inner {
-    display: block;
-    width: min(1320px, 94vw) !important;
-    max-width: none !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding-left: clamp(20px, 3vw, 40px);
-    padding-right: clamp(20px, 3vw, 40px);
-  }
-  .hero-split {
-    display: grid;
-    grid-template-columns: minmax(300px, 440px) minmax(0, 1fr);
-    gap: clamp(3rem, 5vw, 5rem);
-    align-items: center;
-    margin: 1.5rem auto 2.5rem;
-  }
-  .hero-photo {
-    position: relative;
-    max-width: 440px;
-    width: 100%;
-    margin: 0 auto;
-  }
-  .hero-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 4px;
-  }
-  .hero-photo figcaption {
-    text-align: center;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-top: 0.75rem;
-  }
-  .hero-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-width: 0;
-  }
-  .hero-copy .hero__title {
-    margin-top: 0.25rem;
-    white-space: nowrap;
-    text-align: left;
-  }
-  .hero__meta {
-    margin-top: 0.5rem;
-    color: var(--muted);
-  }
-  .hero .door {
-    margin-top: 0;
-  }
-  .hero__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-    align-items: center;
-    margin-top: 1.5rem;
-  }
-  .hero-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    min-width: 200px;
-    padding: 1rem 1.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--gold);
-    background: transparent;
-    border: 1px solid var(--gold);
-    border-radius: 2px;
-    cursor: pointer;
-    transition: box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-  }
-  .hero-btn:hover,
-  .hero-btn:focus-visible {
-    background: rgba(212, 175, 55, 0.12);
-    color: #f5e9c8;
-    border-color: var(--gold-light);
-    box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
-    outline: none;
-  }
-  @media (max-width: 900px) {
-    .hero-split {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      text-align: center;
-    }
-    .hero-photo { max-width: 280px; margin: 0.5rem auto; }
-    .hero-copy { margin: 0 auto; text-align: center; }
-    .hero-copy .hero__title { text-align: center; }
-    .hero__cta { justify-content: center; }
-    .hero-btn { width: 100%; max-width: 340px; }
-  }
-  /* Photo reveal with pull string (Dec 2026): the portrait starts
-     covered by a dark gold-trimmed veil. Pulling the gold cord (click,
-     drag up, or keyboard) lifts the veil and reveals the photo. */
-  .photo-reveal {
-    position: relative;
-    overflow: hidden;
-    border-radius: 4px;
-  }
-  .photo-veil {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.9rem;
-    padding: 1.25rem 1rem;
-    text-align: center;
-    color: var(--gold);
-    background:
-      radial-gradient(120% 90% at 50% 30%, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0) 55%),
-      repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0 1px, transparent 1px 14px),
-      linear-gradient(160deg, #241a10 0%, #171007 55%, #0d0804 100%);
-    border: 1px solid rgba(212, 175, 55, 0.55);
-    border-radius: 4px;
-    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.45), inset 0 0 0 4px rgba(212, 175, 55, 0.22);
-    transform: translateY(0);
-    transform-origin: top center;
-    transition: transform 700ms cubic-bezier(0.22, 0.61, 0.21, 1), opacity 700ms ease;
-    pointer-events: none;
-  }
-  .photo-reveal[data-revealed="true"] .photo-veil {
-    transform: translateY(-102%);
-    opacity: 0;
-  }
-  
-  
-  
-  
-  
-  
-  .photo-veil__text {
-    margin: 0;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 600;
-    font-size: clamp(0.95rem, 2.4vw, 1.15rem);
-    letter-spacing: 0.04em;
-    color: var(--gold);
-  }
-  .photo-pull {
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 44px;
-    height: 176px;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    cursor: grab;
-    touch-action: none;
-    transition: opacity 400ms ease, visibility 400ms ease;
-  }
-  .photo-pull:active { cursor: grabbing; }
-  .photo-pull__cord {
-    width: 3px;
-    height: 136px;
-    background: linear-gradient(90deg, var(--gold-deep), #f9ecb8 45%, var(--gold) 75%, var(--gold-deep));
-    box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
-  }
-  .photo-pull__handle { position: relative; width: 26px; height: 56px; margin-top: -2px; background: repeating-linear-gradient(90deg, #f6e27a 0 2px, var(--gold) 2px 4px, var(--gold-deep) 4px 6px); clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 84% 88%, 76% 100%, 68% 88%, 60% 100%, 52% 88%, 44% 100%, 36% 88%, 28% 100%, 20% 88%, 12% 100%, 8% 88%, 0 100%); filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 10px rgba(212, 175, 55, 0.45)); } .photo-pull__handle::before { content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 30px; height: 15px; border-radius: 8px 8px 5px 5px; background: linear-gradient(180deg, #f9ecb8 0%, var(--gold) 55%, var(--gold-deep) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 3px rgba(0, 0, 0, 0.5); } .photo-pull__handle::after { content: ""; position: absolute; left: 50%; top: 15px; transform: translateX(-50%); width: 26px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--gold-deep), #f9ecb8, var(--gold-deep)); }
-  
-  .photo-reveal[data-revealed="true"] .photo-pull {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-  .photo-pull:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-  /* Lower home row (Dec 2026): the door and the "A portfolio built
-     like a good app." intro sit together in one balanced row — door
-     on one side, intro text and buttons on the other. On narrow
-     screens they stack, door first, then the text, centred. */
-  .home-lower {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(2.5rem, 5vw, 4.5rem);
-    align-items: center;
-    max-width: 1080px;
-    margin: 2.5rem auto 0;
-  }
-  .home-lower .door { margin-top: 0; }
-  .home-intro { padding: 0; }
-  .home-intro__inner { max-width: 560px; margin: 0; text-align: left; }
-  .home-intro__rule { margin-left: 0; margin-right: auto; }
-  .home-intro__links { display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: flex-start; margin-top: 1.5rem; }
-  @media (max-width: 900px) {
-    .photo-pull { right: 6px; }
-    .photo-veil { gap: 0.7rem; padding: 1rem 0.75rem; }
-    .home-lower { grid-template-columns: 1fr; justify-items: center; }
-    .home-intro__inner { margin: 0 auto; text-align: center; }
-    .home-intro__rule { margin-left: auto; margin-right: auto; }
-    .home-intro__links { flex-direction: column; align-items: center; justify-content: center; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .photo-veil, .photo-pull { transition: none; }
-  }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malik Ali Raza – Flutter &amp; Web Developer</title>
+<meta name="description" content="Portfolio of Malik Ali Raza – Flutter &amp; Web Developer from Sahiwal, Pakistan. Real apps, real tests, Clean Architecture. Hisaab Kitaab, SafeRide Campus, LearnLoop AI and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home-polish.css">
+<link rel="stylesheet" href="door-luxury.css">
+<script src="door-luxury.js" defer></script>
+<script src="script.js" defer></script>
+<style>
+:root{--bg:#261a0f;--card:#3a2a1a;--cream:#f4ede0;--caramel:#a67c52;--caramel2:#8a5a33;--tan:#c49a6c;--gold:#d4af37;--gold-light:#f5d67b;--font-display:'Playfair Display',Georgia,serif;--font-body:'IBM Plex Sans',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--font-body)}
+/* Door interior: single centred Welcome, warm golden room (kept from the original index). */
+.door__interior{display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,240,190,.05) 0deg 6deg,transparent 6deg 18deg),radial-gradient(130% 95% at 50% 42%,#ffe9a3 0%,#f0c04a 22%,#c98f2e 42%,#7a5216 62%,#3a2408 82%,#160e03 100%);box-shadow:inset 0 0 2px rgba(245,214,123,.85),inset 0 0 6px rgba(20,12,4,.55),inset 0 0 7px rgba(212,175,55,.45),inset 0 0 54px rgba(0,0,0,.7)}
+.door__welcome{display:flex;flex-direction:column;align-items:center;text-align:center;padding:.75rem;border-radius:12px;background:radial-gradient(ellipse 80% 70% at 50% 50%,rgba(10,6,2,.55) 0%,rgba(10,6,2,.28) 55%,transparent 100%)}
+.door__welcome-word{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(2.75rem,6vw,4rem);line-height:1.05;letter-spacing:.02em;color:var(--gold);background:linear-gradient(135deg,#fff6cd 0%,var(--gold-light) 35%,var(--gold) 60%,#a5811f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(212,175,55,.45))}
+.door__welcome-divider{display:block;width:min(160px,60%);height:9px;margin-top:1rem;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:99px}
+/* Single page is hidden until the door has opened (or #home is present). */
+body.single .sp-nav,body.single .sp-main,body.single .guide{display:none}
+body.single.door-done .sp-nav,body.single.door-done .sp-main,body.single.door-done .guide{display:block}
+body.single.door-done .guide{display:flex}
+.sp-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sp-nav{position:sticky;top:0;z-index:40;background:rgba(38,26,15,.96);border-bottom:1px solid rgba(196,154,108,.35)}
+.sp-nav-in{display:flex;align-items:center;gap:20px;max-width:1120px;margin:0 auto;padding:14px 24px}
+.sp-brand{font-family:var(--font-display);font-weight:700;font-size:1.25rem;color:var(--cream);text-decoration:none;white-space:nowrap}
+.sp-brand span{color:var(--tan)}
+.sp-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.sp-links a{color:var(--cream);text-decoration:none;font-size:.92rem;padding:8px 10px;border-radius:8px}
+.sp-links a:hover{background:var(--card);color:var(--gold-light)}
+.sp-section{padding:84px 0 40px;scroll-margin-top:70px}
+.sp-eyebrow{font-family:'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;color:var(--tan);margin:0 0 12px}
+.sp-title{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,2.9rem);line-height:1.12;margin:0 0 14px;color:var(--cream)}
+.sp-lead{font-size:1.08rem;line-height:1.7;color:#e6dcc8;max-width:62ch}
+.sp-rule{width:64px;height:2px;background:var(--caramel);border:0;margin:0 0 26px}
+.sp-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(196,154,108,.55);border-radius:999px;padding:7px 14px;font-size:.88rem;color:var(--gold-light);background:rgba(58,42,26,.6)}
+.sp-badge i{width:8px;height:8px;border-radius:50%;background:#7fb069;display:inline-block}
+.sp-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:72px 0 56px}
+.sp-hero h1{font-family:var(--font-display);font-size:clamp(2.9rem,6.2vw,4.6rem);line-height:1.02;margin:18px 0 10px}
+.sp-hero h1 em{font-style:normal;color:var(--tan)}
+.sp-role{font-family:var(--font-display);font-size:clamp(1.25rem,2.4vw,1.6rem);color:var(--tan);margin:0 0 16px}
+.sp-hero p{line-height:1.7;color:#e6dcc8}
+.sp-meta{color:var(--tan);font-size:.95rem}
+.sp-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.sp-btn{display:inline-block;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--caramel)}
+.sp-btn--gold{background:var(--caramel);color:#241608}
+.sp-btn--gold:hover{background:var(--tan)}
+.sp-btn--ghost{color:var(--cream);background:transparent}
+.sp-btn--ghost:hover{border-color:var(--tan);color:var(--gold-light)}
+.sp-proof{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(196,154,108,.35)}
+.sp-proof b{font-family:var(--font-display);font-size:1.5rem;display:block;color:var(--gold-light)}
+.sp-proof span{font-size:.86rem;color:var(--tan)}
+.portrait{position:relative;margin:0;justify-self:center;width:min(340px,100%)}
+.portrait-frame{position:relative;border:1px solid rgba(212,175,55,.55);border-radius:18px;padding:14px;background:var(--card);transform-style:preserve-3d;transition:transform .25s ease;will-change:transform}
+.portrait-frame.lit{box-shadow:0 0 0 1px rgba(245,214,123,.6),0 18px 44px rgba(0,0,0,.45)}
+.portrait img{display:block;width:100%;height:auto;border-radius:12px;aspect-ratio:4/5;object-fit:cover;object-position:top center}
+.portrait-veil{position:absolute;inset:14px;border-radius:12px;background:linear-gradient(180deg,rgba(38,26,15,.55),transparent 34%,transparent 72%,rgba(38,26,15,.55));pointer-events:none}
+.portrait-shine{position:absolute;inset:14px;border-radius:12px;background:linear-gradient(115deg,transparent 30%,rgba(255,246,205,.28) 48%,transparent 62%);opacity:0;pointer-events:none;transition:opacity .2s}
+.portrait-frame:hover .portrait-shine,.portrait-frame.lit .portrait-shine{opacity:1}
+.portrait-tassel{position:absolute;top:-26px;left:50%;transform:translateX(-50%);text-align:center;z-index:2}
+.portrait-tassel .cord{display:block;width:2px;height:26px;margin:0 auto;background:linear-gradient(var(--gold),var(--caramel))}
+.portrait-tassel .tassel{font-size:1.5rem;line-height:1;color:var(--gold)}
+.portrait figcaption{text-align:center;color:var(--tan);font-size:.88rem;margin-top:12px}
+.sp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.sp-card{background:var(--card);border:1px solid rgba(196,154,108,.35);border-radius:14px;padding:22px}
+.sp-card h3{font-family:var(--font-display);font-size:1.3rem;margin:0 0 12px}
+.sp-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sp-chips li{border:1px solid rgba(196,154,108,.5);border-radius:999px;padding:7px 13px;font-size:.92rem;background:rgba(38,26,15,.55)}
+.sp-projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sp-proj{background:var(--card);border:1px solid rgba(196,154,108,.35);border-radius:14px;overflow:hidden;text-align:left;color:var(--cream);font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column}
+.sp-proj:hover{border-color:var(--tan)}
+.sp-banner{height:110px;display:flex;align-items:flex-end;padding:14px;font-family:var(--font-display);font-size:2.6rem;font-weight:700;color:rgba(255,255,255,.95);line-height:1}
+.sp-banner.hk{background:linear-gradient(135deg,#8a5a33,#c49a6c)}
+.sp-banner.sr{background:linear-gradient(135deg,#5b3a1e,#a67c52)}
+.sp-banner.ll{background:linear-gradient(135deg,#7a5216,#d4af37)}
+.sp-banner.na{background:linear-gradient(135deg,#3a2a1a,#8a5a33)}
+.sp-banner.cv{background:linear-gradient(135deg,#6b4a2f,#c49a6c)}
+.sp-banner.pf{background:linear-gradient(135deg,#4a3220,#a67c52)}
+.sp-banner.bt{background:linear-gradient(135deg,#2e2113,#8a5a33)}
+.sp-banner.qq{background:linear-gradient(135deg,#7a5a33,#d4af37)}
+.sp-banner.ad{background:linear-gradient(135deg,#3f2a18,#c49a6c)}
+.sp-banner.rr{background:linear-gradient(135deg,#5b3a1e,#a67c52)}
+.sp-banner.ev{background:linear-gradient(135deg,#2e2113,#c49a6c)}
+.sp-proj-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sp-proj-body h3{font-family:var(--font-display);font-size:1.25rem;margin:0}
+.sp-proj-body p{margin:0;line-height:1.6;color:#e6dcc8;font-size:.96rem;flex:1}
+.sp-tag{font-size:.8rem;color:var(--tan);letter-spacing:.04em}
+.sp-more{color:var(--gold-light);font-weight:600;font-size:.92rem}
+.sp-timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid rgba(196,154,108,.45);display:grid;gap:28px}
+.sp-timeline li{position:relative;padding-left:14px}
+.sp-timeline li::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.sp-timeline h3{font-family:var(--font-display);font-size:1.3rem;margin:0 0 4px}
+.sp-when{color:var(--tan);font-size:.9rem;margin:0 0 8px}
+.sp-timeline p{margin:0;line-height:1.65;color:#e6dcc8}
+.sp-contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.sp-contact a{color:var(--gold-light)}
+.sp-form label{display:block;font-size:.9rem;margin:12px 0 5px;color:var(--tan)}
+.sp-form input,.sp-form textarea{width:100%;box-sizing:border-box;background:#241608;border:1px solid rgba(196,154,108,.5);border-radius:10px;color:var(--cream);padding:11px 12px;font:inherit}
+.sp-form button{margin-top:16px}
+.sp-note{font-size:.88rem;color:var(--tan);margin-top:12px}
+.sp-footer{border-top:1px solid rgba(196,154,108,.35);padding:36px 0 48px;margin-top:40px}
+.sp-footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.sp-footer a{color:var(--tan);text-decoration:none}
+.sp-footer a:hover{color:var(--gold-light)}
+/* Guide tassel: gold cord + tassel charm at the right edge, never over text. */
+.guide{position:fixed;top:120px;right:18px;z-index:30;display:flex;flex-direction:column;align-items:center;pointer-events:none;width:150px}
+.guide-cord{width:2px;height:64px;background:linear-gradient(var(--gold),var(--caramel))}
+.guide-tassel{font-size:1.7rem;line-height:1;color:var(--gold);text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.guide-bubble{margin-top:8px;background:var(--card);border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:10px 12px;font-size:.84rem;line-height:1.5;color:var(--cream);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.guide-bubble b{color:var(--gold-light);display:block;font-family:var(--font-display);font-size:.95rem;margin-bottom:2px}
+@media (max-width:1100px){.guide{display:none!important}}
+@media (max-width:900px){.sp-hero{grid-template-columns:1fr}.sp-projects{grid-template-columns:1fr 1fr}.sp-contact{grid-template-columns:1fr}}
+@media (max-width:600px){.sp-grid,.sp-projects{grid-template-columns:1fr}.sp-links{display:none}}
+/* Modal */
+.sp-modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,9,4,.78)}
+.sp-modal.open{display:flex}
+.sp-modal-box{background:var(--bg);border:1px solid rgba(212,175,55,.55);border-radius:16px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:28px;position:relative}
+.sp-modal-box h2{font-family:var(--font-display);font-size:1.9rem;margin:6px 0 4px}
+.sp-modal-box h3{font-family:var(--font-display);font-size:1.15rem;color:var(--tan);margin:20px 0 6px}
+.sp-modal-box p,.sp-modal-box li{line-height:1.65;color:#e6dcc8}
+.sp-modal-box ul{padding-left:20px;margin:6px 0}
+.sp-close{position:absolute;top:14px;right:14px;background:var(--card);color:var(--cream);border:1px solid rgba(196,154,108,.5);border-radius:8px;width:36px;height:36px;font-size:1.1rem;cursor:pointer}
+.sp-facts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.sp-facts span{border:1px solid rgba(196,154,108,.5);border-radius:10px;padding:8px 12px;font-size:.88rem;background:var(--card)}
+.sp-facts b{color:var(--gold-light)}
+</style>
+<script>if(location.hash==='#home'){document.documentElement.classList.add('door-done')}</script>
 </head>
-<body class="page-home">
-  <div class="gridfield" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
-  <nav class="nav">
-    <a href="index.html" class="nav__home" aria-current="page">Home</a>
-    <button class="nav__toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
-    <ul class="nav__links">
-      <li><a href="about.html" data-transition>About</a></li>
-      <li><a href="skills.html" data-transition>Skills</a></li>
-      <li><a href="projects.html" data-transition>Projects</a></li>
-      <li><a href="experience.html" data-transition>Experience</a></li>
-      <li><a href="certifications.html" data-transition>Certifications</a></li>
-      <li><a href="contact.html" data-transition>Contact</a></li>
-    </ul>
-  </nav>
-  <main>
-    <section class="hero" id="top" aria-labelledby="heroTitle">
-      <div class="hero__inner">
-        <div class="hero-split">
-          <figure class="hero-photo">
-            <div class="photo-reveal" data-revealed="false">
-              <img src="assets/profile.jpg" alt="Portrait of Malik Ali Raza" width="460" height="460" fetchpriority="high">
-              <div class="photo-veil" aria-hidden="true">
-                
-                
-                <p class="photo-veil__text">Pull to reveal</p>
-              </div>
-              <button class="photo-pull" type="button" aria-label="Reveal photo" title="Pull to reveal the photo">
-                <span class="photo-pull__cord" aria-hidden="true"></span>
-                <span class="photo-pull__handle" aria-hidden="true"></span>
-                
-              </button>
-            </div>
-            <figcaption>Malik Ali Raza — Sahiwal, Pakistan</figcaption>
-          </figure>
-          <div class="hero-copy">
-            <p class="hero__eyebrow">Portfolio</p>
-            <div class="hero__divider"></div>
-            <h1 class="hero__title" id="heroTitle">Malik Ali Raza</h1>
-            <p class="hero__role">Flutter &amp; Web Developer</p>
-            <p class="hero__sub">building real apps people actually use — with Clean Architecture</p>
-            <p class="hero__meta">Based in Sahiwal, Pakistan · B.S. Software Engineering, Riphah International University</p>
-            <p class="hero__badge">Open to internships &amp; freelance</p>
-            <div class="hero__cta">
-              <a class="hero-btn" href="projects.html">View Projects</a>
-              <a class="hero-btn" href="contact.html">Get in Touch</a>
-            </div>
-          </div>
-        </div>
-        <div class="home-lower">
-          <div class="door" id="door" data-door data-open="false" data-transition-target="menu.html" role="group" aria-label="Portfolio door. Press Enter to open.">
-            <div class="door__frame">
-              
-              <div class="door__interior" data-door-interior aria-hidden="true">
-                <div class="door__welcome">
-                  <span class="door__welcome-divider"></span>
-                </div>
-                <!-- Interior control removed. -->
-              </div>
-              <div class="door__leaf" data-door-leaf>
-                <div class="door__panel door__panel--outer"></div>
-                <div class="door__panel door__panel--inner"></div>
-                <span class="door__handle" data-door-handle>
-                  <span class="door__text" data-door-text>Enter</span>
-                  <span class="door__knob" aria-hidden="true"></span>
-                </span>
-                <span class="door__keyhole" aria-hidden="true"></span>
-                <span class="door__hinge door__hinge--top" aria-hidden="true"></span>
-                <span class="door__hinge door__hinge--bottom" aria-hidden="true"></span>
-              </div>
-              <div class="door__threshold"></div>
-            </div>
-            <p class="door__hint">Click the door — or press <kbd>Enter</kbd></p>
-          </div>
-          <section class="home-intro" aria-labelledby="homeIntroTitle">
-            <div class="home-intro__inner">
-              <div class="home-intro__rule"></div>
-              <h2 id="homeIntroTitle">A portfolio built like a good app.</h2>
-              <p>Every project here is a working product — designed to be used, not just shown. Flutter apps, clean architecture and web experiences, made with care in Sahiwal, Pakistan.</p>
-              <div class="home-intro__links">
-                <a class="hero-btn" href="projects.html">View Projects</a>
-                <a class="hero-btn" href="about.html">About Me</a>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="footer__inner">
-      <p class="footer__social">
-        <a href="https://www.linkedin.com/in/malikaliraza/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/malikaliiraza" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-      </p>
-      <p class="footer__credit">© 2026 Malik Ali Raza</p>
-    </div>
-  </footer>
-  <script src="script.js" defer></script>
-  <script>
-    // Photo reveal with pull string (Dec 2026): the veil lifts away when
-    // the cord is clicked or dragged up, then fades out with the cord.
-    (function () {
-      var reveal = document.querySelector('.photo-reveal');
-      var pull = document.querySelector('.photo-pull');
-      if (!reveal || !pull) return;
-      var dragging = false;
-      var startY = 0;
-      var startOffset = 0;
-      var offset = 0;
-      var veil = reveal.querySelector('.photo-veil');
-      var MAX_DRAG = 220;
-      function setDrag(y) {
-        offset = Math.max(-MAX_DRAG, Math.min(0, y));
-        if (veil) veil.style.transform = 'translateY(' + offset + 'px)'; pull.style.transform = 'translateY(' + offset + 'px)';
-      }
-      function show() {
-        reveal.setAttribute('data-revealed', 'true');
-        if (veil) veil.style.transform = ''; pull.style.transform = '';
-      }
-      function onPointerDown(e) {
-        if (reveal.getAttribute('data-revealed') === 'true') return;
-        dragging = true;
-        startY = e.clientY;
-        startOffset = offset;
-        pull.setPointerCapture(e.pointerId);
-      }
-      function onPointerMove(e) {
-        if (!dragging) return;
-        setDrag(startOffset + (e.clientY - startY));
-      }
-      function onPointerUp(e) {
-        if (!dragging) return;
-        dragging = false;
-        if (offset < -48) show();
-        else setDrag(0);
-      }
-      pull.addEventListener('pointerdown', onPointerDown);
-      pull.addEventListener('pointermove', onPointerMove);
-      pull.addEventListener('pointerup', onPointerUp);
-      pull.addEventListener('pointercancel', function () { dragging = false; setDrag(0); });
-      pull.addEventListener('click', function () {
-        if (reveal.getAttribute('data-revealed') !== 'true') show();
-      });
-    })();
-  </script>
+<body class="single">
+<!-- Luxury double-door entry (kept exactly as the site's signature entry). -->
+<section class="door" data-door aria-label="Luxury double-door entry">
+<div class="door__frame">
+<div class="door__interior"><div class="door__welcome"><p class="door__welcome-word">Welcome</p><span class="door__welcome-divider" aria-hidden="true"></span></div></div>
+<div class="door__leaf door__leaf--left" data-door-leaf="left"><span class="door__panel door__panel--left" aria-hidden="true"></span><span class="door__ring door__ring--left" aria-hidden="true"></span><span class="door__knob" aria-hidden="true"></span></div>
+<div class="door__leaf door__leaf--right" data-door-leaf="right"><span class="door__panel door__panel--right" aria-hidden="true"></span><span class="door__ring door__ring--right" aria-hidden="true"></span><span class="door__knob" aria-hidden="true"></span></div>
+<div class="door__cta"><p class="door__cta-line">Malik Ali Raza</p><p class="door__cta-sub">Flutter &amp; Web Developer</p><button class="door__cta-button" type="button" data-enter>Enter the Portfolio</button><p class="door__cta-hint">Tap the door or press Enter</p></div>
+</div>
+</section>
+<nav class="sp-nav" aria-label="Sections"><div class="sp-nav-in"><a class="sp-brand" href="#home">Malik Ali <span>Raza</span></a><div class="sp-links"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></div></nav>
+<main class="sp-main">
+<!-- HERO -->
+<section class="sp-wrap sp-hero" id="home" data-guide="Welcome" data-guide-text="This is Malik — a Flutter &amp; web developer from Sahiwal. Start here, then scroll through the proof.">
+<div>
+<p class="sp-badge"><i></i>Available for internships &amp; freelance</p>
+<h1>Malik Ali <em>Raza</em></h1>
+<p class="sp-role">Flutter &amp; Web Developer</p>
+<p>building real apps people actually use — with Clean Architecture. I ship offline-first Flutter apps, tested and documented, and the web experiences around them.</p>
+<p class="sp-meta">Sahiwal, Pakistan · B.S. Software Engineering, Riphah International University</p>
+<div class="sp-btns"><a class="sp-btn sp-btn--gold" href="#projects">See my projects</a><a class="sp-btn sp-btn--ghost" href="#contact">Get in touch</a></div>
+<div class="sp-proof"><div><b>138</b><span>tests passing in Hisaab Kitaab</span></div><div><b>190</b><span>commits on Hisaab Kitaab</span></div><div><b>11</b><span>projects on this page</span></div></div>
+</div>
+<figure class="portrait" id="portrait">
+<div class="portrait-frame" id="portraitFrame" title="Move your mouse over the portrait — click for a soft light">
+<div class="portrait-tassel" aria-hidden="true"><span class="cord"></span><span class="tassel">✦</span></div>
+<img src="assets/profile.jpg" alt="Portrait of Malik Ali Raza" width="640" height="800">
+<div class="portrait-veil" aria-hidden="true"></div>
+<div class="portrait-shine" aria-hidden="true"></div>
+</div>
+<figcaption>Malik Ali Raza — Sahiwal, Pakistan</figcaption>
+</figure>
+</section>
+<!-- ABOUT -->
+<section class="sp-wrap sp-section" id="about" data-guide="About" data-guide-text="A software engineering student who learns by shipping — every app here is built, tested and on GitHub.">
+<p class="sp-eyebrow">About</p>
+<h2 class="sp-title">A builder first, a student second.</h2>
+<hr class="sp-rule">
+<p class="sp-lead">I am Malik Ali Raza, a B.S. Software Engineering student at Riphah International University (Oct 2024 – Jul 2028) from Sahiwal, Pakistan. I build Flutter and web apps that solve problems I can see around me — keeping track of money, getting to campus safely, learning with spaced repetition, and making sense of space data.</p>
+<p class="sp-lead">My approach is proof-first: offline-first apps, Clean Architecture, unit tests, and a README that shows what the app actually does. I have completed a three-month Front Office internship at Hotel One, and I volunteer with Summer with Riphah.</p>
+<p class="sp-lead">Currently: second-year student, CGPA 3.17 / 4.00. Previously: FSc Pre-Engineering, 842 / 1200, Divisional Public College, Sahiwal (2024).</p>
+</section>
+<!-- SKILLS -->
+<section class="sp-wrap sp-section" id="skills" data-guide="Skills" data-guide-text="No bars, no percentages — just the tools he actually uses, grouped by what they are for.">
+<p class="sp-eyebrow">Skills</p>
+<h2 class="sp-title">What I work with</h2>
+<hr class="sp-rule">
+<div class="sp-grid">
+<div class="sp-card"><h3>Mobile</h3><ul class="sp-chips"><li>Flutter</li><li>Dart</li></ul></div>
+<div class="sp-card"><h3>Web</h3><ul class="sp-chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+<div class="sp-card"><h3>Backend &amp; Data</h3><ul class="sp-chips"><li>Supabase</li><li>MySQL</li><li>Firebase</li></ul></div>
+<div class="sp-card"><h3>Tools &amp; Craft</h3><ul class="sp-chips"><li>Git &amp; GitHub</li><li>Python</li><li>C++</li><li>Testing</li></ul></div>
+</div>
+</section>
+<!-- PROJECTS -->
+<section class="sp-wrap sp-section" id="projects" data-guide="Projects" data-guide-text="These are the apps he built — Hisaab Kitaab is the flagship. Tap any card for the full case study.">
+<p class="sp-eyebrow">Projects</p>
+<h2 class="sp-title">Proof, not promises</h2>
+<hr class="sp-rule">
+<p class="sp-lead">Every project below is a real repository on GitHub. Tap a card to read the problem, what was built, Malik's role, the stack — and the numbers that can be checked in the repo. There are no screenshots and no live demos claimed here, because none are published for these apps.</p>
+<div class="sp-projects" style="margin-top:28px">
+<button class="sp-proj" type="button" data-modal="hisaab"><span class="sp-banner hk">HK</span><span class="sp-proj-body"><span class="sp-tag">Flutter · v7.16 · Flagship</span><h3>Hisaab Kitaab</h3><p>Offline-first personal finance: multi-budget tracking, expenses, Loan Ledger, reminders and an AI cash-flow predictor — in English and Urdu.</p><span class="sp-more">Read the case study →</span></span></button>
+<button class="sp-proj" type="button" data-modal="saferide"><span class="sp-banner sr">SR</span><span class="sp-proj-body"><span class="sp-tag">Flutter · v0.7.0 · Flagship</span><h3>SafeRide Campus</h3><p>Safe university transport for Pakistan: live map tracking, driver mode, QR boarding, SOS, and an AI delay predictor.</p><span class="sp-more">Read the case study →</span></span></button>
+<button class="sp-proj" type="button" data-modal="learnloop"><span class="sp-banner ll">LL</span><span class="sp-proj-body"><span class="sp-tag">Flutter · v0.2.1</span><h3>LearnLoop AI</h3><p>Study app with spaced repetition (SM-2), notes, flashcards and a quiz — built for real revision, not just a demo.</p><span class="sp-more">Read the case study →</span></span></button>
+<button class="sp-proj" type="button" data-modal="nasa"><span class="sp-banner na">NE</span><span class="sp-proj-body"><span class="sp-tag">Flutter · v0.1.0</span><h3>NASA Explorer</h3><p>Explore NASA's open data: Astronomy Picture of the Day, near-Earth objects, Mars rovers and the image library.</p><span class="sp-more">Read the case study →</span></span></button>
+<button class="sp-proj" type="button" data-modal="cv"><span class="sp-banner cv">CV</span><span class="sp-proj-body"><span class="sp-tag">Flutter · v0.1.0</span><h3>CV Analyzer</h3><p>Paste a CV, get a 0–100 score and concrete fixes — role-aware, with sample CVs for six roles.</p><span class="sp-more">Read the case study →</span></span></button>
+<button class="sp-proj" type="button" data-modal="pfm"><span class="sp-banner pf">PF</span><span class="sp-proj-body"><span class="sp-tag">Flutter · Supabase</span><h3>Personal Finance Manager</h3><p>Income, expenses, bills and budgets in one Flutter app, with Supabase sign-in and sync.</p><span class="sp-more">Read the case study →</span></span></button>
+<button class="sp-proj" type="button" data-modal="bus"><span class="sp-banner bt">BT</span><span class="sp-proj-body"><span class="sp-tag">Flutter</span><h3>Bus Ticket Booking</h3><p>Choose a trip, pick seats and pay with JazzCash — everything in one flow.</p><span class="sp-more">Read the case study →</span></span></button>
+<button class="sp-proj" type="button" data-modal="quiz"><span class="sp-banner qq">QQ</span><span class="sp-proj-body"><span class="sp-tag">Flutter</span><h3>Quiz Quest</h3><p>A fast, game-show style quiz: rounds, lifelines, two-player mode and a 60-second timer.</p><span class="sp-more">Read the case study →</span></span></button>
+<button class="sp-proj" type="button" data-modal="apex"><span class="sp-banner ad">AD</span><span class="sp-proj-body"><span class="sp-tag">Flutter · Game</span><h3>Apex Dash</h3><p>A fast-paced Flutter runner built from scratch: smooth physics, power-ups and rising difficulty.</p><span class="sp-more">Read the case study →</span></span></button>
+<button class="sp-proj" type="button" data-modal="repair"><span class="sp-banner rr">RR</span><span class="sp-proj-body"><span class="sp-tag">Flutter · In development</span><h3>Repair-or-Recycle Hub</h3><p>A decision helper for broken devices: repair it, recycle it, or replace it — with cost and impact in view.</p><span class="sp-more">Read the case study →</span></span></button>
+<button class="sp-proj" type="button" data-modal="ev"><span class="sp-banner ev">EV</span><span class="sp-proj-body"><span class="sp-tag">Flutter · In development</span><h3>EV VoltTrack</h3><p>Track an electric vehicle's charging, range and service — with clear statuses for every job.</p><span class="sp-more">Read the case study →</span></span></button>
+</div>
+</section>
+<!-- EXPERIENCE -->
+<section class="sp-wrap sp-section" id="experience" data-guide="Experience" data-guide-text="Real experience, in order — a hotel internship, his degree, and the certificates that go with them.">
+<p class="sp-eyebrow">Experience</p>
+<h2 class="sp-title">Experience &amp; education</h2>
+<hr class="sp-rule">
+<ol class="sp-timeline">
+<li><h3>Software Engineering Student — Riphah International University</h3><p class="sp-when">Oct 2024 – Jul 2028 · Sahiwal, Pakistan</p><p>B.S. Software Engineering, currently in the second year. CGPA 3.17 / 4.00. The degree runs alongside the apps on this page — most of them were built while studying.</p></li>
+<li><h3>Front Office Intern — Hotel One</h3><p class="sp-when">Internship · 3 months</p><p>Front Office internship at Hotel One, learning how a real hospitality front desk works: guests, bookings and service under pressure.</p></li>
+<li><h3>Tech Connect 2026 — Certificate</h3><p class="sp-when">Certification · 2026</p><p>Certificate for Tech Connect 2026. See the certificate page for details: <a href="certificate-tech-connect-2026.html">certificate-tech-connect-2026.html</a>.</p></li>
+<li><h3>Summer with Riphah — Volunteer</h3><p class="sp-when">Volunteer work</p><p>Volunteer with Summer with Riphah. See the certificate page for details: <a href="certificate-summer-with-riphah.html">certificate-summer-with-riphah.html</a>.</p></li>
+<li><h3>FSc Pre-Engineering — Divisional Public College, Sahiwal</h3><p class="sp-when">2024 · 842 / 1200</p><p>FSc Pre-Engineering, completed in 2024 with 842 out of 1200 marks.</p></li>
+</ol>
+</section>
+<!-- CONTACT -->
+<section class="sp-wrap sp-section" id="contact" data-guide="Contact" data-guide-text="The door is open. Email is the fastest way to reach him — or find him on GitHub and LinkedIn.">
+<p class="sp-eyebrow">Contact</p>
+<h2 class="sp-title">Let's build something.</h2>
+<hr class="sp-rule">
+<div class="sp-contact">
+<div>
+<p class="sp-lead">Available for internships and freelance work. The fastest way to reach me is email — or find my code and profile on GitHub and LinkedIn.</p>
+<p><strong>Email:</strong> <a href="mailto:melicalyraza5@gmail.com">melicalyraza5@gmail.com</a><br><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/malikaliraza/" target="_blank" rel="noopener">linkedin.com/in/malikaliraza</a><br><strong>GitHub:</strong> <a href="https://github.com/malikaliiraza" target="_blank" rel="noopener">github.com/malikaliiraza</a><br><strong>Location:</strong> Sahiwal, Pakistan</p>
+</div>
+<form class="sp-card sp-form" id="demoForm">
+<h3 style="margin-top:0">Send a message</h3>
+<p class="sp-note" style="margin-top:0">Demo form — this does not send anything. Please use the email address on the left to reach Malik.</p>
+<label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name">
+<label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email">
+<label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4"></textarea>
+<button class="sp-btn sp-btn--gold" type="submit">Send (demo only)</button>
+<p class="sp-note" id="formNote" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+<footer class="sp-footer sp-wrap"><p>© 2026 Malik Ali Raza · Sahiwal, Pakistan · Built with Flutter, HTML, CSS and JavaScript.</p><nav aria-label="Classic pages"><span>Classic pages:</span><a href="menu.html">Menu</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="certifications.html">Certifications</a><a href="contact.html">Contact</a></nav></footer>
+<!-- Guide: gold tassel charm on a cord (not a person). -->
+<aside class="guide" id="guide" aria-hidden="true"><span class="guide-cord"></span><span class="guide-tassel">✦</span><div class="guide-bubble"><b id="guideTitle">Welcome</b><span id="guideText">This is Malik — a Flutter &amp; web developer from Sahiwal. Start here, then scroll through the proof.</span></div></aside>
+<!-- Case-study modal -->
+<div class="sp-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="sp-modal-box"><button class="sp-close" type="button" id="modalClose" aria-label="Close">✕</button><span class="sp-tag" id="modalTag"></span><h2 id="modalTitle"></h2><p id="modalIntro" style="margin-top:6px"></p><div class="sp-facts" id="modalFacts"></div><h3>The problem</h3><p id="modalProblem"></p><h3>What Malik built</h3><p id="modalBuilt"></p><h3>His role</h3><p id="modalRole"></p><h3>Stack</h3><p id="modalStack"></p><p style="margin-top:20px"><a class="sp-btn sp-btn--gold" id="modalRepo" href="#" target="_blank" rel="noopener">View on GitHub →</a></p><p class="sp-note">No live demo is published for this app, so none is linked here.</p></div></div>
+<script>
+(function(){
+if(location.hash==='#home'){var d=document.querySelector('[data-door]');if(d)d.remove();document.body.classList.add('door-done');}
+var frame=document.getElementById('portraitFrame');
+if(frame){frame.addEventListener('mousemove',function(e){var r=frame.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;frame.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)';});frame.addEventListener('mouseleave',function(){frame.style.transform='';});frame.addEventListener('click',function(){frame.classList.add('lit');setTimeout(function(){frame.classList.remove('lit');},1400);});}
+var guideTitle=document.getElementById('guideTitle'),guideText=document.getElementById('guideText');
+var sections=document.querySelectorAll('[data-guide]');
+if('IntersectionObserver' in window&&guideTitle){var ob=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){guideTitle.textContent=en.target.getAttribute('data-guide');guideText.textContent=en.target.getAttribute('data-guide-text');}});},{rootMargin:'-40% 0px -50% 0px'});sections.forEach(function(s){ob.observe(s);});}
+var DATA={
+hisaab:{tag:'Flutter · v7.16 · Flagship',title:'Hisaab Kitaab',intro:'Offline-first personal finance companion: multi-budget tracking, expenses, Loan Ledger, reminders and an AI cash-flow predictor — in English and Urdu.',facts:['<b>138</b> tests passing','<b>190</b> commits','<b>v7.16</b> · Nov 2026'],problem:'Keeping track of money in Pakistan often means paper notebooks or apps that need the internet and only speak English. Budgets, loans to friends and family, and reminders get lost.',built:'A full offline-first finance app with multiple budgets, expense tracking, a Loan Ledger, reminders, and an AI cash-flow predictor, in English and Urdu. It is tested: 138 tests pass, and the repo shows 190 commits of steady work.',role:'Sole developer — design, Flutter code, Clean Architecture, tests and documentation.',stack:'Flutter, Dart, Clean Architecture. Offline-first local storage.',repo:'https://github.com/malikaliiraza/Hisaab-Kitaab'},
+saferide:{tag:'Flutter · v0.7.0 · Flagship',title:'SafeRide Campus',intro:'Safe university transport for Pakistan: AI delay predictor, parent safe-arrival alerts and an offline QR ticket.',facts:['<b>v0.7.0</b> · Nov 2026','<b>98</b> commits','<b>5</b> SOS types'],problem:'Parents worry when a university bus is late, and students have no reliable way to prove they boarded or to call for help on the road.',built:'Live map tracking, driver mode, QR boarding, SOS with five types (Accident, Bus breakdown, Medical, Harassment, Other), an AI delay predictor and parent safe-arrival alerts. A pass is valid for 180 days; the sample fee in the README is Rs 12,000.',role:'Sole developer — Flutter app, maps, QR boarding, SOS flow and documentation.',stack:'Flutter, Dart, Clean Architecture, maps and QR.',repo:'https://github.com/malikaliiraza/SafeRide-Campus'},
+learnloop:{tag:'Flutter · v0.2.1',title:'LearnLoop AI',intro:'Study app with spaced repetition (SM-2), notes, flashcards and a quiz — built for real revision.',facts:['<b>v0.2.1</b> · Nov 2026','<b>27</b> commits','<b>SM-2</b> · 1 day, then 6 days'],problem:'Re-reading notes the night before an exam does not stick. Students need a system that brings material back at the right time.',built:'Notes with a built-in AI, flashcards with SM-2 spaced repetition (first interval 1 day, then 6 days), a quiz generated from a note, and two sample notes (Photosynthesis and the Water Cycle) so anyone can try it immediately.',role:'Sole developer — Flutter app, SM-2 scheduling, quiz generation and documentation.',stack:'Flutter, Dart, Clean Architecture.',repo:'https://github.com/malikaliiraza/LearnLoop-AI'},
+nasa:{tag:'Flutter · v0.1.0',title:'NASA Explorer',intro:"Explore NASA's open data: Astronomy Picture of the Day, near-Earth objects, Mars rovers and the image library.",facts:['<b>APOD</b> archive from 16 June 1995','<b>7</b> days max per NEO request','<b>2</b> rovers: Curiosity & Perseverance'],problem:"NASA publishes a huge amount of open data, but it is scattered across APIs and hard to browse from a phone.",built:'One Flutter app with four tabs — APOD (with an archive back to 16 June 1995), Near-Earth Objects (at most 7 days per request), Mars Rovers (Curiosity and Perseverance) and an image library. It uses the demo key (30 requests per hour) and a 15-second timeout, and works offline with cached content.',role:'Sole developer — Flutter app, NASA API integration and documentation.',stack:'Flutter, Dart, NASA Open APIs.',repo:'https://github.com/malikaliiraza/NASA-Explorer'},
+cv:{tag:'Flutter · v0.1.0',title:'CV Analyzer',intro:'Paste a CV, get a 0–100 score and concrete fixes — role-aware, with sample CVs for six roles.',facts:['<b>0–100</b> score','<b>6</b> roles','<b>2</b> sample CVs'],problem:'Job seekers do not know why a CV is ignored. Generic advice does not say what to fix first.',built:'An analyzer that scores a CV from 0 to 100 across six parts (contact, sections, skills, quantified achievements, action verbs and format), gives concrete fixes, and tailors its feedback to six roles: Software Engineer, Data Analyst, Designer, Marketing, Teacher and Doctor. It ships with two sample CVs (a strong one and a weak one) and checks CV length of 250–900 words.',role:'Sole developer — Flutter app, scoring engine and documentation.',stack:'Flutter, Dart.',repo:'https://github.com/malikaliiraza/CV-Analyzer'},
+pfm:{tag:'Flutter · Supabase',title:'Personal Finance Manager',intro:'Income, expenses, bills and budgets in one Flutter app, with Supabase sign-in and sync.',facts:['<b>116</b> commits','<b>10</b> modules built so far','<b>Flutter</b> + Supabase'],problem:'Personal money management needs more than a spreadsheet: sign-in, synced data, bills and budgets in one place.',built:'A Flutter finance app with ten modules built so far, Supabase authentication and sync, and income, expense, bill and budget tracking.',role:'Sole developer — Flutter app, Supabase integration and documentation.',stack:'Flutter, Dart, Supabase.',repo:'https://github.com/malikaliiraza/Personal-Finance-Manager'},
+bus:{tag:'Flutter',title:'Bus Ticket Booking',intro:'Choose a trip, pick seats and pay with JazzCash — everything in one flow.',facts:['<b>4</b> destinations: Lahore, Karachi, Islamabad, Murree','<b>1</b> flow: trip, seats, payment','<b>JazzCash</b> payment'],problem:'Booking a bus ticket should be one simple flow, not a series of confusing steps.',built:'A Flutter booking app covering Lahore, Karachi, Islamabad and Murree: choose a trip, pick seats and pay with JazzCash in one flow.',role:'Sole developer — Flutter app and booking flow.',stack:'Flutter, Dart.',repo:'https://github.com/malikaliiraza/Bus-Ticket-Booking-App'},
+quiz:{tag:'Flutter',title:'Quiz Quest',intro:'A fast, game-show style quiz: rounds, lifelines, two-player mode and a 60-second timer.',facts:['<b>16</b> questions','<b>3</b> rounds','<b>4</b> lifelines'],problem:'Quiz apps are often slow and lonely. A good quiz should feel like a game show.',built:'A Flutter quiz with 16 questions across 3 rounds, four lifelines, a two-player mode and a 60-second timer per question.',role:'Sole developer — Flutter game, questions and timer logic.',stack:'Flutter, Dart.',repo:'https://github.com/malikaliiraza/Quiz-Quest'},
+apex:{tag:'Flutter · Game',title:'Apex Dash',intro:'A fast-paced Flutter runner built from scratch: smooth physics, power-ups and rising difficulty.',facts:['<b>4</b> power-ups','<b>3</b> lives','<b>200 ms</b> power-up spawn interval'],problem:'Most tutorial games feel stiff. A runner needs smooth physics and difficulty that actually rises.',built:'A Flutter runner built from scratch with smooth physics, four power-ups, three lives, and difficulty that rises as you play.',role:'Sole developer — Flutter game, physics and design.',stack:'Flutter, Dart, Flame-style game loop.',repo:'https://github.com/malikaliiraza/Apex-Dash'},
+repair:{tag:'Flutter · In development',title:'Repair-or-Recycle Hub',intro:'A decision helper for broken devices: repair it, recycle it, or replace it — with cost and impact in view.',facts:['<b>In development</b>','<b>Flutter</b>','<b>Decision-first</b> design'],problem:'When a device breaks, it is hard to know whether repairing, recycling or replacing it is the sensible choice.',built:'A Flutter decision helper that weighs repair, recycling and replacement, with cost and environmental impact in view. In development.',role:'Sole developer — Flutter app and decision logic.',stack:'Flutter, Dart.',repo:'https://github.com/malikaliiraza/Repair-or-Recycle-Hub'},
+ev:{tag:'Flutter · In development',title:'EV VoltTrack',intro:"Track an electric vehicle's charging, range and service — with clear statuses for every job.",facts:['<b>In development</b>','<b>3</b> statuses: In repair, Awaiting parts, Complete','<b>Flutter</b>'],problem:'EV owners and workshops need one clear view of charging, range and service jobs.',built:'A Flutter tracker for EV charging, range and service, with three clear job statuses: In repair, Awaiting parts and Complete. In development.',role:'Sole developer — Flutter app and tracking design.',stack:'Flutter, Dart.',repo:'https://github.com/malikaliiraza/EV-VoltTrack'}
+};
+var modal=document.getElementById('modal');
+function openModal(key){var d=DATA[key];if(!d)return;document.getElementById('modalTag').textContent=d.tag;document.getElementById('modalTitle').textContent=d.title;document.getElementById('modalIntro').textContent=d.intro;document.getElementById('modalFacts').innerHTML=d.facts.map(function(f){return '<span>'+f+'</span>';}).join('');document.getElementById('modalProblem').textContent=d.problem;document.getElementById('modalBuilt').textContent=d.built;document.getElementById('modalRole').textContent=d.role;document.getElementById('modalStack').textContent=d.stack;document.getElementById('modalRepo').href=d.repo;modal.classList.add('open');document.getElementById('modalClose').focus();}
+function closeModal(){modal.classList.remove('open');}
+document.querySelectorAll('[data-modal]').forEach(function(b){b.addEventListener('click',function(){openModal(b.getAttribute('data-modal'));});});
+document.getElementById('modalClose').addEventListener('click',closeModal);
+modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+var form=document.getElementById('demoForm');
+if(form){form.addEventListener('submit',function(e){e.preventDefault();document.getElementById('formNote').textContent='Demo form — nothing was sent. Please email melicalyraza5@gmail.com instead.';});}
+})();
+</script>
 </body>
 </html>
