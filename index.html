@@ -104,10 +104,10 @@ button{font:inherit}
 .sp-timeline p{margin:0;line-height:1.65;color:#e6dcc8}
 .sp-timeline a{color:var(--gold-light)}
 .sp-timeline a:hover{color:#f5d67b}
-.sp-contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.sp-contact{display:block;max-width:720px}
 .sp-contact a{color:var(--gold-light)}
 .sp-contact a:hover{color:#f5d67b}
-.sp-form label{display:block;font-size:.9rem;font-weight:600;margin:12px 0 5px;color:#e8c79a}
+/* Demo form removed. */
 .sp-form input,.sp-form textarea{width:100%;box-sizing:border-box;background:#241608;border:1px solid rgba(196,154,108,.5);border-radius:10px;color:var(--cream);padding:11px 12px;font:inherit}
 .sp-form button{margin-top:16px}
 .sp-note{font-size:.88rem;color:#e8c79a;margin-top:12px}
@@ -272,7 +272,7 @@ document.getElementById('modalClose').addEventListener('click',closeModal);
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
 /* Demo form removed; no form handler needed. */
-if(form){form.addEventListener('submit',function(e){e.preventDefault();document.getElementById('formNote').textContent='Demo form — nothing was sent. Please email melicalyraza5@gmail.com instead.';});}
+/* Demo form handler removed. */
 })();
 </script>
 </body>
