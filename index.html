@@ -13,9 +13,9 @@
 /* This page is self-contained: it does NOT load style.css or home-polish.css, whose global !important rules (dark #2a2118 for every span, light card overrides) hid text on this dark page. Every colour below is a solid, high-contrast colour for its surface. Small text never uses the dim #c49a6c tan; it uses bright #e8c79a on dark brown, or dark #241608 on light surfaces. No gradient-clipped text anywhere. */
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
-:root{--bg:#261a0f;--card:#3a2a1a;--cream:#f4ede0;--caramel:#a67c52;--caramel2:#8a5a33;--tan:#c49a6c;--tan-bright:#e8c79a;--gold:#d4af37;--gold-light:#f5d67b;--ink:#241608;--font-display:'Playfair Display',Georgia,serif;--font-body:'IBM Plex Sans',system-ui,sans-serif}
+:root{--bg:#1d1208;--card:#402a15;--cream:#f7f0e2;--caramel:#b0814f;--caramel2:#8a5a33;--tan:#c49a6c;--tan-bright:#f0d49a;--gold:#e3b341;--gold-light:#f7dc7d;--ink:#241608;--font-display:'Playfair Display',Georgia,serif;--font-body:'IBM Plex Sans',system-ui,sans-serif}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--cream);font-family:var(--font-body);line-height:1.6}
+body{background:radial-gradient(1100px 520px at 50% -8%,#3d2712 0%,var(--bg) 58%),var(--bg);color:var(--cream);font-family:var(--font-body);line-height:1.65}
 a{color:inherit;text-decoration:none}
 img{max-width:100%}
 button{font:inherit}
@@ -36,11 +36,11 @@ button{font:inherit}
 .sp-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .sp-links a{color:var(--cream);text-decoration:none;font-size:.92rem;padding:8px 10px;border-radius:8px}
 .sp-links a:hover{background:var(--card);color:var(--gold-light)}
-.sp-section{padding:84px 0 40px;scroll-margin-top:70px}
+.sp-section{padding:96px 0 48px;scroll-margin-top:70px;border-top:1px solid rgba(227,179,65,.22)}
 .sp-eyebrow{font-family:'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;font-weight:500;color:#e8c79a;margin:0 0 12px}
 .sp-title{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,2.9rem);line-height:1.12;margin:0 0 14px;color:var(--cream)}
 .sp-lead{font-size:1.08rem;line-height:1.7;color:#e6dcc8;max-width:62ch}
-.sp-rule{width:64px;height:2px;background:var(--caramel);border:0;margin:0 0 26px}
+.sp-subtitle{font-family:var(--font-display);font-style:italic;font-size:1.25rem;color:var(--gold-light);margin:-6px 0 14px}.sp-rule{width:72px;height:3px;background:linear-gradient(90deg,var(--gold),var(--caramel));border:0;margin:0 0 26px;border-radius:2px}
 .sp-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(196,154,108,.55);border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:500;color:var(--gold-light);background:rgba(58,42,26,.6)}
 .sp-badge i{width:8px;height:8px;border-radius:50%;background:#7fb069;display:inline-block}
 .sp-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:72px 0 56px}
@@ -48,16 +48,16 @@ button{font:inherit}
 .sp-hero h1 em{font-style:normal;color:#e8c79a}
 .sp-role{font-family:var(--font-display);font-size:clamp(1.25rem,2.4vw,1.6rem);color:#e8c79a;margin:0 0 16px}
 .sp-hero p{line-height:1.7;color:#e6dcc8}
-.sp-meta{color:#e8c79a;font-size:.95rem}
+.sp-hero-hint{margin:18px 0 0;font-size:.92rem;color:var(--tan-bright)}.sp-meta{color:#e8c79a;font-size:.95rem}
 .sp-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .sp-btn{display:inline-block;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--caramel)}
-.sp-btn--gold{background:#c49a6c;color:#241608}
+.sp-btn--gold{background:linear-gradient(135deg,#f7dc7d,#e3b341 45%,#c9932b);color:#241608}
 .sp-btn--gold:hover{background:#d4af37;color:#241608}
 .sp-btn--ghost{color:var(--cream);background:transparent}
 .sp-btn--ghost:hover{border-color:#f5d67b;color:var(--gold-light);background:rgba(58,42,26,.9)}
-.sp-proof{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(196,154,108,.35)}
-.sp-proof b{font-family:var(--font-display);font-size:1.5rem;display:block;color:var(--gold-light)}
-.sp-proof span{font-size:.86rem;color:#e8c79a}
+/* Stats strip removed: no .sp-proof on the home page. */
+/* Stats strip removed. */
+/* Stats strip removed. */
 .portrait{position:relative;margin:0;justify-self:center;width:min(340px,100%);opacity:1}
 .portrait-frame{position:relative;border:1px solid rgba(212,175,55,.55);border-radius:18px;padding:14px;background:var(--card);transform-style:preserve-3d;transition:transform .25s ease;will-change:transform;opacity:1}
 .portrait-frame.lit{box-shadow:0 0 0 1px rgba(245,214,123,.6),0 18px 44px rgba(0,0,0,.45)}
@@ -121,7 +121,7 @@ button{font:inherit}
 .guide-tassel{font-size:1.7rem;line-height:1;color:var(--gold);text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .guide-bubble{margin-top:8px;background:var(--card);border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:10px 12px;font-size:.84rem;line-height:1.5;color:var(--cream);box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .guide-bubble b{color:var(--gold-light);display:block;font-family:var(--font-display);font-size:.95rem;margin-bottom:2px}
-@media (max-width:1500px){.guide{display:none!important}}
+.guide-close{pointer-events:auto;position:absolute;top:2px;right:4px;border:0;background:transparent;color:var(--tan-bright);font-size:1.05rem;line-height:1;cursor:pointer;padding:4px}.guide.hidden{display:none}@media (max-width:1100px){.guide{width:132px;right:10px;top:104px}.guide-cord{height:40px}.guide-tassel{font-size:1.4rem}.guide-bubble{font-size:.8rem;padding:8px 10px}}@media (max-width:700px){.guide{top:auto;bottom:12px;right:10px;width:150px;align-items:flex-end}.guide-cord{display:none}.guide-tassel{font-size:1.15rem}.guide-bubble{font-size:.78rem;padding:8px 10px;margin-top:4px}}
 @media (max-width:900px){.sp-hero{grid-template-columns:1fr}.sp-projects{grid-template-columns:1fr 1fr}.sp-contact{grid-template-columns:1fr}}
 @media (max-width:600px){.sp-grid,.sp-projects{grid-template-columns:1fr}.sp-links{display:none}}
 /* Modal */
@@ -155,7 +155,7 @@ button{font:inherit}
 <p class="sp-role">Flutter &amp; Web Developer</p>
 <p>building real apps people actually use — with Clean Architecture. I ship offline-first Flutter apps, tested and documented, and the web experiences around them.</p>
 <p class="sp-meta">Sahiwal, Pakistan · B.S. Software Engineering, Riphah International University</p>
-<div class="sp-btns"><a class="sp-btn sp-btn--gold" href="#projects">See my projects</a><a class="sp-btn sp-btn--ghost" href="#contact">Get in touch</a></div>
+<div class="sp-btns"><a class="sp-btn sp-btn--gold" href="#projects">See my projects</a><a class="sp-btn sp-btn--ghost" href="#contact">Get in touch</a></div><p class="sp-hero-hint">Psst — the gold tassel at the side is your guide. It changes its message as you scroll.</p>
 <div class="sp-proof"><div><b>138</b><span>tests passing in Hisaab Kitaab</span></div><div><b>190</b><span>commits on Hisaab Kitaab</span></div><div><b>11</b><span>projects on this page</span></div></div>
 </div>
 <figure class="portrait" id="portrait">
@@ -171,7 +171,7 @@ button{font:inherit}
 <!-- ABOUT -->
 <section class="sp-wrap sp-section" id="about" data-guide="About" data-guide-text="A software engineering student who learns by shipping — every app here is built, tested and on GitHub.">
 <p class="sp-eyebrow">About</p>
-<h2 class="sp-title">A builder first, a student second.</h2>
+<h2 class="sp-title">About Malik</h2>
 <hr class="sp-rule">
 <p class="sp-lead">I am Malik Ali Raza, a B.S. Software Engineering student at Riphah International University (Oct 2024 – Jul 2028) from Sahiwal, Pakistan. I build Flutter and web apps that solve problems I can see around me — keeping track of money, getting to campus safely, learning with spaced repetition, and making sense of space data.</p>
 <p class="sp-lead">My approach is proof-first: offline-first apps, Clean Architecture, unit tests, and a README that shows what the app actually does. I have completed a three-month Front Office internship at Hotel One, and I volunteer with Summer with Riphah.</p>
@@ -180,7 +180,7 @@ button{font:inherit}
 <!-- SKILLS -->
 <section class="sp-wrap sp-section" id="skills" data-guide="Skills" data-guide-text="No bars, no percentages — just the tools he actually uses, grouped by what they are for.">
 <p class="sp-eyebrow">Skills</p>
-<h2 class="sp-title">What I work with</h2>
+<h2 class="sp-title">Skills &amp; Tools</h2>
 <hr class="sp-rule">
 <div class="sp-grid">
 <div class="sp-card"><h3>Mobile</h3><ul class="sp-chips"><li>Flutter</li><li>Dart</li></ul></div>
@@ -192,7 +192,7 @@ button{font:inherit}
 <!-- PROJECTS -->
 <section class="sp-wrap sp-section" id="projects" data-guide="Projects" data-guide-text="These are the apps he built — Hisaab Kitaab is the flagship. Tap any card for the full case study.">
 <p class="sp-eyebrow">Projects</p>
-<h2 class="sp-title">Proof, not promises</h2>
+<h2 class="sp-title">My Projects</h2><p class="sp-subtitle">Proof, not promises.</p>
 <hr class="sp-rule">
 <p class="sp-lead">Every project below is a real repository on GitHub. Tap a card to read the problem, what was built, Malik's role, the stack — and the numbers that can be checked in the repo. There are no screenshots and no live demos claimed here, because none are published for these apps.</p>
 <div class="sp-projects" style="margin-top:28px">
@@ -212,7 +212,7 @@ button{font:inherit}
 <!-- EXPERIENCE -->
 <section class="sp-wrap sp-section" id="experience" data-guide="Experience" data-guide-text="Real experience, in order — a hotel internship, his degree, and the certificates that go with them.">
 <p class="sp-eyebrow">Experience</p>
-<h2 class="sp-title">Experience &amp; education</h2>
+<h2 class="sp-title">Experience and Education</h2>
 <hr class="sp-rule">
 <ol class="sp-timeline">
 <li><h3>Software Engineering Student — Riphah International University</h3><p class="sp-when">Oct 2024 – Jul 2028 · Sahiwal, Pakistan</p><p>B.S. Software Engineering, currently in the second year. CGPA 3.17 / 4.00. The degree runs alongside the apps on this page — most of them were built while studying.</p></li>
@@ -246,7 +246,7 @@ button{font:inherit}
 </main>
 <footer class="sp-footer sp-wrap"><p>© 2026 Malik Ali Raza · Sahiwal, Pakistan · Built with Flutter, HTML, CSS and JavaScript.</p><nav aria-label="Classic pages"><span>Classic pages:</span><a href="menu.html">Menu</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="certifications.html">Certifications</a><a href="contact.html">Contact</a></nav></footer>
 <!-- Guide: gold tassel charm on a cord (not a person). -->
-<aside class="guide" id="guide" aria-hidden="true"><span class="guide-cord"></span><span class="guide-tassel">✦</span><div class="guide-bubble"><b id="guideTitle">Welcome</b><span id="guideText">This is Malik — a Flutter &amp; web developer from Sahiwal. Start here, then scroll through the proof.</span></div></aside>
+<aside class="guide" id="guide" aria-label="Page guide"><button class="guide-close" id="guideClose" type="button" aria-label="Hide guide">×</button><span class="guide-cord"></span><span class="guide-tassel">✦</span><div class="guide-bubble"><b id="guideTitle">Welcome</b><span id="guideText">This is Malik — a Flutter &amp; web developer from Sahiwal. Start here, then scroll through the proof.</span></div></aside>
 <!-- Case-study modal -->
 <div class="sp-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="sp-modal-box"><button class="sp-close" type="button" id="modalClose" aria-label="Close">✕</button><span class="sp-tag" id="modalTag"></span><h2 id="modalTitle"></h2><p id="modalIntro" style="margin-top:6px"></p><div class="sp-facts" id="modalFacts"></div><h3>The problem</h3><p id="modalProblem"></p><h3>What Malik built</h3><p id="modalBuilt"></p><h3>His role</h3><p id="modalRole"></p><h3>Stack</h3><p id="modalStack"></p><p style="margin-top:20px"><a class="sp-btn sp-btn--gold" id="modalRepo" href="#" target="_blank" rel="noopener">View on GitHub →</a></p><p class="sp-note">No live demo is published for this app, so none is linked here.</p></div></div>
 <script>
@@ -256,7 +256,7 @@ function dismissIntro(){if(!intro||intro.classList.contains('hide'))return;intro
 if(intro){intro.addEventListener('click',dismissIntro);document.addEventListener('keydown',function(e){if(e.key==='Enter')dismissIntro();});setTimeout(dismissIntro,3800);setTimeout(function(){if(intro)intro.remove();intro=null;},5500);}
 var frame=document.getElementById('portraitFrame');
 if(frame){frame.addEventListener('mousemove',function(e){var r=frame.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;frame.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)';});frame.addEventListener('mouseleave',function(){frame.style.transform='';});frame.addEventListener('click',function(){frame.classList.add('lit');frame.classList.add('revealed');setTimeout(function(){frame.classList.remove('lit');},1400);});if('IntersectionObserver' in window){var po=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){setTimeout(function(){frame.classList.add('revealed');},900);po.disconnect();}});},{threshold:.4});po.observe(frame);}}
-var guideTitle=document.getElementById('guideTitle'),guideText=document.getElementById('guideText');
+var guideTitle=document.getElementById('guideTitle'),guideText=document.getElementById('guideText');var guideClose=document.getElementById('guideClose');if(guideClose){guideClose.addEventListener('click',function(){document.getElementById('guide').classList.add('hidden');});}
 var sections=document.querySelectorAll('[data-guide]');
 if('IntersectionObserver' in window&&guideTitle){var ob=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){guideTitle.textContent=en.target.getAttribute('data-guide');guideText.textContent=en.target.getAttribute('data-guide-text');}});},{rootMargin:'-40% 0px -50% 0px'});sections.forEach(function(s){ob.observe(s);});}
 var DATA={
