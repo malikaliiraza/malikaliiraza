@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var MENU_URL = 'menu.html';
+  var MENU_URL = 'index.html#home';
   var opened = false;
   var navigated = false; var pendingTimers = []; function later(fn, ms) { var id = window.setTimeout(fn, ms); pendingTimers.push(id); return id; } function clearPendingTimers() { pendingTimers.forEach(function (id) { window.clearTimeout(id); }); pendingTimers = []; }    /* Back to home: a page restored from the back-forward cache keeps      the in-memory flags and the open / zoom / Welcome state, so reset      the door to its closed resting state on every pageshow. */   function resetDoor() { clearPendingTimers(); opened = false;     navigated = false;     var door = document.querySelector('[data-door]');     if (door) {       door.setAttribute('data-open', 'false');       door.classList.remove('lux-zoom');       door.style.transform = '';       var plate = door.querySelector('[data-door-text]');       if (plate) plate.textContent = 'ENTER';     }     document.body.classList.remove('lux-entering', 'page-leave', 'page-enter');     document.querySelectorAll('.lux-welcome').forEach(function (el) { el.remove(); });   }   window.addEventListener('pageshow', resetDoor);
 
