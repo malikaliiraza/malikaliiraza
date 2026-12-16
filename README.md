@@ -23,7 +23,7 @@
 | **Strongest base** | OOP and problem solving — real projects in C++ and Python, not just tutorials |
 | **Current focus** | Flutter, Clean Architecture, REST APIs, Firebase — industry-ready mobile development |
 | **Best built project** | Personal Finance Manager — abstract classes, polymorphism, reports, 116 commits |
-| **Next level** | Hisaab Kitaab v7.17, Humrah (ہمراہ) v0.14.4, LearnLoop AI v0.3.0, NASA Explorer v0.1.1 and CV Analyzer v0.3.0 in progress, one future project
+| **Next level** | Hisaab Kitaab v7.17, Humrah (ہمراہ) v0.14.5, LearnLoop AI v0.3.0, NASA Explorer v0.1.1, CV Analyzer v0.3.0 and CropDoctor Offline v0.1.0 in progress, two future projects below
 | **Contact** | Portfolio and LinkedIn above |
 
 Focus: uncommon projects, or common projects with a future feature that makes them different.
@@ -51,10 +51,10 @@ Focus: uncommon projects, or common projects with a future feature that makes th
 
 | | |
 |---|---|
-| **Public repositories** | 10 |
-| **Contributions (last year)** | 1,281 — as of 15 Dec 2026 |
+| **Public repositories** | 11 |
+| **Contributions (last year)** | 1,319 — as of 16 Dec 2026 |
 | **Main languages** | C++, Python, CSS |
-| **Built projects** | Hisaab Kitaab, Humrah (ہمراہ), LearnLoop AI, NASA Explorer, CV Analyzer, Personal Finance Manager, Bus Ticket Reservation, Quiz Quest, Apex Dash, Portfolio Website |
+| **Built projects** | Hisaab Kitaab, Humrah (ہمراہ), LearnLoop AI, NASA Explorer, CV Analyzer, CropDoctor Offline, Personal Finance Manager, Bus Ticket Reservation, Quiz Quest, Apex Dash, Portfolio Website |
 
 ---
 
@@ -75,10 +75,11 @@ Focus: uncommon projects, or common projects with a future feature that makes th
 | Project | What it is | Stack | Status |
 |---|---|---|---|
 | **Hisaab Kitaab** | Flutter finance coach — offline expenses, cash-flow predictor, Loan Ledger, named budgets, custom reminders, recurring bills, Backup & Export, savings goals, monthly report, PIN lock, Continue with Google, 6-month spending trend, month-over-month comparison, per-category monthly caps, yearly overview, duplicate expense, expense search, filter and sort, custom expense categories, pause/resume recurring bills, next posting date, budget rollover (carry unspent balance into the next budget), expense notes, daily spending chart, caps at a glance, CSV import, Zakat Calculator (gold/silver nisab, English/Urdu), Interim warm cream/bronze theme, wallet + phone logo and welcome, English/Urdu, Rs. amounts | Flutter · Dart | v7.17 — [Repo](https://github.com/malikaliiraza/Hisaab-Kitaab) |
-| **Humrah (ہمراہ)** | University bus safety — AI delay predictor, parent safe-arrival alerts, offline QR ticket, for Pakistani universities | Flutter · Dart | v0.14.4 — cross-device trip codes (Admin issues a code, it redeems on the person's own phone via Firestore), admin-issued verification codes open each role portion, unique digital tickets with rotating QR, teacher one-tap verify, custom routes defined by the transport office (add, edit and delete its own routes with departure times, saved on the device, shown everywhere sample routes are), Urdu + English across the whole app (language switcher on the home screen, choice remembered), configurable university branding: name, tagline and brand colour set in-app (any university can rebrand, ships as Riphah International University, Sahiwal Campus), shown on home, admin dashboard, bus pass and report CSVs; admin reports: attendance & delays per route, shareable CSV, announcements & delay alerts from the transport office (unread counts), live map tracking (own-phone GPS, live trail, follow-me), SOS emergency button (reason, route, GPS location), driver mode + QR boarding attendance, transport-office admin dashboard (buses, drivers, students), semester bus fee + digital bus pass, Android platform support, custom launcher icon + web icons, live GPS tracking, delay prediction from recorded trips, QR scan + validation, parent alerts via local notifications — [Repo](https://github.com/malikaliiraza/Humraah) |
+| **Humrah (ہمراہ)** | University bus safety — AI delay predictor, parent safe-arrival alerts, offline QR ticket, for Pakistani universities | Flutter · Dart | v0.14.5 — mobile Google sign-in fixed (redirect-first), cross-device trip codes (Admin issues a code, it redeems on the person's own phone via Firestore), admin-issued verification codes open each role portion, unique digital tickets with rotating QR, teacher one-tap verify, custom routes defined by the transport office (add, edit and delete its own routes with departure times, saved on the device, shown everywhere sample routes are), Urdu + English across the whole app (language switcher on the home screen, choice remembered), configurable university branding: name, tagline and brand colour set in-app (any university can rebrand, ships as Riphah International University, Sahiwal Campus), shown on home, admin dashboard, bus pass and report CSVs; admin reports: attendance & delays per route, shareable CSV, announcements & delay alerts from the transport office (unread counts), live map tracking (own-phone GPS, live trail, follow-me), SOS emergency button (reason, route, GPS location), driver mode + QR boarding attendance, transport-office admin dashboard (buses, drivers, students), semester bus fee + digital bus pass, Android platform support, custom launcher icon + web icons, live GPS tracking, delay prediction from recorded trips, QR scan + validation, parent alerts via local notifications — [Repo](https://github.com/malikaliiraza/Humraah) |
 | **LearnLoop AI** | Quizzes from your own notes — AI tutor re-explains wrong answers in simple Urdu or English, spaced repetition (SM-2) | Flutter · Dart | v0.3.0 — weak-topic analytics (every answer recorded per topic, weakest first, accuracy, Weak/Mastered flags, one-tap practice), Android platform support, custom launcher icon + web icons, real PDF/.txt import, fill-in-the-blank questions, tutor names your wrong pick, SM-2 schedule saved on device — [Repo](https://github.com/malikaliiraza/LearnLoop-AI) |
 | **NASA Explorer** | Daily space picture (APOD), Mars rover photos and asteroid tracker — NASA Open APIs, Clean Architecture, dark space theme, 77 tests | Flutter · Dart | v0.1.1 — [Repo](https://github.com/malikaliiraza/nasa-explorer) |
 | **CV Analyzer** | Build, check and improve your CV — free ATS CV builder with templates, ATS score, job-description match, cover letter, Make my CV best auto-fixes, PDF/TXT export, offline and private | Flutter · Dart | v0.3.0 — [Repo](https://github.com/malikaliiraza/CV-Analyzer) |
+| **CropDoctor Offline** | Offline crop help for Pakistani farmers in English and Urdu — leaf colour check from a photo (green/yellowing/brown/dark ratios, 0–100 score, sample leaves built in), symptom checker for wheat, cotton, rice, maize, tomato and potato, and a mandi price diary with a 7-day trend estimate from your own entries. Rule-based and honest about it: no AI model, no diagnosis claim, no invented prices, no internet or account needed | Flutter · Dart | v0.1.0 — [Repo](https://github.com/malikaliiraza/CropDoctor-Offline) · [Live demo](https://cropdoctor-offline.web.app) |
 | **Personal Finance Manager** | OOP finance app — balance, categories, reminders, reports | C++ | Complete — [Repo](https://github.com/malikaliiraza/Personal-Finance-Manager-System) |
 | **Bus Ticket Reservation** | Admin + booking, live seat map, role-based discounts | C++ | Complete — [Repo](https://github.com/malikaliiraza/Bus-Ticket-Reservation-System-) |
 | **Quiz Quest** | Terminal trivia — 16 questions, 3 rounds, lifelines | Python | Complete — [Repo](https://github.com/malikaliiraza/Quiz-Quest) |
@@ -106,11 +107,15 @@ Focus: uncommon projects, or common projects with a future feature that makes th
 ---
 
 ## Future Projects — Roadmap
-### 1. CropDoctor Offline — On-Device AI for Farmers
-**Not just an information app.**
-- Phone camera detects crop disease — offline, with on-device AI
-- Urdu voice guidance: what the problem is, and what to do about it
-- **Mandi Price Predictor:** Shows price trends so a farmer can sell at the right time
+### 1. DawaiAI — Prescription Reader and Medicine Reminders
+- Scan a prescription (OCR) and turn it into a clear dosage schedule
+- Medicine reminders so doses are not missed
+- Plain-language explanation of what each medicine is for
+
+### 2. QanoonAI — Pakistani Law in Plain Urdu
+- Ask legal questions and get answers in simple Urdu
+- Document explainer for notices and agreements
+- Built for people who cannot afford a lawyer for a first answer
 
 **Backend for all of the above:** Django + MySQL REST API with JWT authentication — so these are real full-stack products, not UI only.
 
