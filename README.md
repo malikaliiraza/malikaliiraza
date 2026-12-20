@@ -23,7 +23,7 @@
 | **Strongest base** | OOP and problem solving — real projects in C++ and Python, not just tutorials |
 | **Current focus** | Flutter, Clean Architecture, REST APIs, Firebase — industry-ready mobile development |
 | **Best built project** | Personal Finance Manager — abstract classes, polymorphism, reports, 116 commits |
-| **Next level** | Hisaab Kitaab v7.17, Humrah (ہمراہ) v0.14.5, LearnLoop AI v0.3.0, NASA Explorer v0.1.1, CV Analyzer v0.3.0 and CropDoctor Offline v0.2.0, DawaiAI v0.1.0 and QanoonAI v0.1.0 in progress |
+| **Next level** | Hisaab Kitaab v7.17, Humrah (ہمراہ) v0.14.5, LearnLoop AI v0.3.0, NASA Explorer v0.1.1, CV Analyzer v0.3.0 and CropDoctor Offline v0.2.0, DawaiAI v0.2.0 and QanoonAI v0.1.0 in progress |
 | **Contact** | Portfolio and LinkedIn above |
 
 Focus: uncommon projects, or common projects with a future feature that makes them different.
@@ -52,7 +52,7 @@ Focus: uncommon projects, or common projects with a future feature that makes th
 | | |
 |---|---|
 | **Public repositories** | 13 |
-| **Contributions (last year)** | 1,400 as of 19 Dec 2026 |
+| **Contributions (last year)** | 1,410 as of 20 Dec 2026 |
 | **Main languages** | C++, Python, CSS |
 | **Built projects** | Hisaab Kitaab, Humrah (ہمراہ), LearnLoop AI, NASA Explorer, CV Analyzer, CropDoctor Offline, DawaiAI, QanoonAI, Personal Finance Manager, Bus Ticket Reservation, Quiz Quest, Apex Dash, Portfolio Website |
 
@@ -80,7 +80,7 @@ Focus: uncommon projects, or common projects with a future feature that makes th
 | **NASA Explorer** | Daily space picture (APOD), Mars rover photos and asteroid tracker — NASA Open APIs, Clean Architecture, dark space theme, 77 tests | Flutter · Dart | v0.1.1 — [Repo](https://github.com/malikaliiraza/nasa-explorer) |
 | **CV Analyzer** | Build, check and improve your CV — free ATS CV builder with templates, ATS score, job-description match, cover letter, Make my CV best auto-fixes, PDF/TXT export, offline and private | Flutter · Dart | v0.3.0 — [Repo](https://github.com/malikaliiraza/CV-Analyzer) |
 | **CropDoctor Offline** | Offline crop help for Pakistani farmers in English and Urdu — leaf colour check from a photo (green/yellowing/brown/dark ratios, 0–100 score, sample leaves built in), symptom checker for eight crops (wheat, cotton, rice, maize, tomato, potato, sugarcane and onion) with crop specific rules such as sugarcane red rot and onion purple blotch checks, and a mandi price diary with a 7-day trend estimate from your own entries. Rule-based and honest about it: no AI model, no diagnosis claim, no invented prices, no internet or account needed | Flutter · Dart | v0.2.0 — [Repo](https://github.com/malikaliiraza/CropDoctor-Offline) · [Live demo](https://cropdoctor-offline.web.app) |
-| **DawaiAI** | Pakistan-first prescription timetable organiser in English and Urdu — paste prescription lines exactly as written (1-0-1, BD, TDS, for 5 days) and get a dated dose timetable, today doses to tick, and adherence tracking, fully offline. Rule-based and honest: no OCR, no AI model, no medical advice | Flutter · Dart | v0.1.0 — [Repo](https://github.com/malikaliiraza/DawaiAI) |
+| **DawaiAI** | Pakistan-first prescription timetable organiser in English and Urdu — paste prescription lines exactly as written (1-0-1, BD, TDS, for 5 days) and get a dated dose timetable, today doses to tick, adherence tracking, and a copyable course summary for doctor follow up visits, fully offline. Rule-based and honest: no OCR, no AI model, no medical advice | Flutter · Dart | v0.2.0 — [Repo](https://github.com/malikaliiraza/DawaiAI) |
 | **QanoonAI** | Pakistani law in plain Urdu and English — ask a question in English, Roman Urdu or Urdu and get matched to one of 12 plain-language guides (FIR, rent, cheque, consumer, salary, family, traffic, online fraud and more), plus a document explainer that highlights dates, amounts, deadlines and clauses in a notice or agreement, fully offline. Rule-based and honest: no AI model, general information only, not legal advice | Flutter · Dart | v0.1.0 — [Repo](https://github.com/malikaliiraza/QanoonAI) |
 | **Personal Finance Manager** | OOP finance app — balance, categories, reminders, reports | C++ | Complete — [Repo](https://github.com/malikaliiraza/Personal-Finance-Manager-System) |
 | **Bus Ticket Reservation** | Admin + booking, live seat map, role-based discounts | C++ | Complete — [Repo](https://github.com/malikaliiraza/Bus-Ticket-Reservation-System-) |
