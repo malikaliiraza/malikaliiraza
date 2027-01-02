@@ -4,6 +4,8 @@
 
 [![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=20&pause=1000&color=00B4D8&center=true&vCenter=true&width=480&lines=Aspiring+Software+Engineer;Flutter+%7C+Dart+%7C+Clean+Architecture;I+build+apps+people+actually+use)](https://git.io/typing-svg)
 
+I am Malik Ali Raza (Ali Raza), a Flutter & Web Developer from Sahiwal, Pakistan, studying BS Software Engineering at Riphah International University.
+
 **Software Engineering Undergraduate · Riphah International University · Sahiwal, Pakistan**
 
 [![Open to Work](https://img.shields.io/badge/Open_to-Internships_and_Freelance-brightgreen?style=for-the-badge)](https://www.linkedin.com/in/malikaliiraza/)
