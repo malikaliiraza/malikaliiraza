@@ -72,39 +72,35 @@ Focus: uncommon projects, or common projects with a future feature that makes th
 
 ## Built Projects
 
-| Project | What it is | Stack | Status |
-|---|---|---|---|
-| **Hisaab Kitaab** | Flutter finance coach — offline expenses, cash-flow predictor, Loan Ledger, named budgets, custom reminders, recurring bills, Backup & Export, savings goals, monthly report, PIN lock, Continue with Google, 6-month spending trend, month-over-month comparison, per-category monthly caps, yearly overview, duplicate expense, expense search, filter and sort, custom expense categories, pause/resume recurring bills, next posting date, budget rollover (carry unspent balance into the next budget), expense notes, daily spending chart, caps at a glance, CSV import, Zakat Calculator (gold/silver nisab, English/Urdu), Interim warm cream/bronze theme, wallet + phone logo and welcome, English/Urdu, Rs. amounts | Flutter · Dart | v7.17 — [Repo](https://github.com/malikaliiraza/Hisaab-Kitaab) |
-| **Humrah (ہمراہ)** | University bus safety — AI delay predictor, parent safe-arrival alerts, offline QR ticket, for Pakistani universities | Flutter · Dart | v0.14.5 — mobile Google sign-in fixed (redirect-first), cross-device trip codes (Admin issues a code, it redeems on the person's own phone via Firestore), admin-issued verification codes open each role portion, unique digital tickets with rotating QR, teacher one-tap verify, custom routes defined by the transport office (add, edit and delete its own routes with departure times, saved on the device, shown everywhere sample routes are), Urdu + English across the whole app (language switcher on the home screen, choice remembered), configurable university branding: name, tagline and brand colour set in-app (any university can rebrand, ships as Riphah International University, Sahiwal Campus), shown on home, admin dashboard, bus pass and report CSVs; admin reports: attendance & delays per route, shareable CSV, announcements & delay alerts from the transport office (unread counts), live map tracking (own-phone GPS, live trail, follow-me), SOS emergency button (reason, route, GPS location), driver mode + QR boarding attendance, transport-office admin dashboard (buses, drivers, students), semester bus fee + digital bus pass, Android platform support, custom launcher icon + web icons, live GPS tracking, delay prediction from recorded trips, QR scan + validation, parent alerts via local notifications — [Repo](https://github.com/malikaliiraza/Humraah) |
-| **LearnLoop AI** | Quizzes from your own notes — AI tutor re-explains wrong answers in simple Urdu or English, spaced repetition (SM-2) | Flutter · Dart | v0.3.0 — weak-topic analytics (every answer recorded per topic, weakest first, accuracy, Weak/Mastered flags, one-tap practice), Android platform support, custom launcher icon + web icons, real PDF/.txt import, fill-in-the-blank questions, tutor names your wrong pick, SM-2 schedule saved on device — [Repo](https://github.com/malikaliiraza/LearnLoop-AI) |
-| **NASA Explorer** | Daily space picture (APOD), Mars rover photos and asteroid tracker — NASA Open APIs, Clean Architecture, dark space theme, 77 tests | Flutter · Dart | v0.1.1 — [Repo](https://github.com/malikaliiraza/nasa-explorer) |
-| **CV Analyzer** | Build, check and improve your CV — free ATS CV builder with templates, ATS score, job-description match, cover letter, Make my CV best auto-fixes, PDF/TXT export, offline and private | Flutter · Dart | v0.3.0 — [Repo](https://github.com/malikaliiraza/CV-Analyzer) |
-| **CropDoctor Offline** | Offline crop help for Pakistani farmers in English and Urdu — leaf colour check from a photo (green/yellowing/brown/dark ratios, 0–100 score, sample leaves built in), symptom checker for ten crops (wheat, cotton, rice, maize, tomato, potato, sugarcane, onion, mustard and gram) with crop specific rules such as mustard white rust and gram wilt checks, a mandi price diary with a 7-day trend estimate from your own entries, a field log to record watering, fertilizer, spray and other field work with its cost, total cost per crop and days since last recorded watering, harvest sales to record quantity and price received per maund with totals, average price and a recorded balance against field log costs, and a season planner to record each plot, its crop and sowing date with your own expected harvest date and day counts from those dates. Rule-based and honest about it: no AI model, no diagnosis claim, no invented prices, no internet or account needed | Flutter · Dart | v0.6.0 — [Repo](https://github.com/malikaliiraza/CropDoctor-Offline) · [Live demo](https://cropdoctor-offline.web.app) |
-| **DawaiAI** | Pakistan-first prescription timetable organiser in English and Urdu — paste prescription lines exactly as written (1-0-1, BD, TDS, for 5 days) and get a dated dose timetable, today doses to tick, adherence tracking, family profiles that keep each person's medicines separate on one phone, a last 7 days history of ticked and not ticked doses, medicine stock and refill tracking (record how many tablets you have and see days left, run out date and low stock warning), an as needed (SOS / PRN) log to record when an as-needed dose was taken with today and last 7 days counts, and a copyable course summary for doctor follow up visits, fully offline. Rule-based and honest: no OCR, no AI model, no medical advice | Flutter · Dart | v0.6.0 — [Repo](https://github.com/malikaliiraza/DawaiAI) |
-| **QanoonAI** | Pakistani law in plain Urdu and English — ask a question in English, Roman Urdu or Urdu and get matched to one of 15 plain-language guides (FIR, rent, cheque, consumer, salary, family, traffic, online fraud, inheritance, CNIC/NADRA correction, utility bill disputes and more), plus a document explainer that highlights dates, amounts, deadlines and clauses in a notice or agreement, province selection (Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Gilgit-Baltistan, Azad Jammu and Kashmir, Islamabad) so every guide carries a note for your province, a preparation checklist to tick off each guide step done and document gathered with progress saved on the device, important dates to write down your own court or reply dates with a plain days count, and a visit and call log to record where you went, who you met or spoke to, what was said and your next step, fully offline. Rule-based and honest: no AI model, general information only, not legal advice | Flutter · Dart | v0.6.0: [Repo](https://github.com/malikaliiraza/QanoonAI) |
-| **Personal Finance Manager** | OOP finance app — balance, categories, reminders, reports | C++ | Complete — [Repo](https://github.com/malikaliiraza/Personal-Finance-Manager-System) |
-| **Bus Ticket Reservation** | Admin + booking, live seat map, role-based discounts | C++ | Complete — [Repo](https://github.com/malikaliiraza/Bus-Ticket-Reservation-System-) |
-| **Quiz Quest** | Terminal trivia — 16 questions, 3 rounds, lifelines | Python | Complete — [Repo](https://github.com/malikaliiraza/Quiz-Quest) |
-| **Apex Dash** | Rhythm obstacle game — auto-scroll, collision, score | Scratch 3.0 | Complete — [Repo](https://github.com/malikaliiraza/Apex-Dash) |
-| **Portfolio Website** | My personal portfolio site | HTML · CSS · JS | Live — [Site](https://malikaliiraza.web.app/) |
+Real apps and websites, built end to end and kept up to date. Flagship products first, then the rest of the work.
 
----
+### Flagship Products
 
-## Project Screenshots
+| Project | What it does | Stack | Version | Links |
+|:--|:--|:--|:--:|:--:|
+| **[Humrah (ہمراہ)](https://github.com/malikaliiraza/Humraah)** | University transport for Riphah Sahiwal: role based sign in, admin issued trip codes, rotating QR tickets, live bus tracking, SOS alerts, Urdu and English | Flutter · Firebase | `v0.14.5` | [Repo](https://github.com/malikaliiraza/Humraah) · [Live](https://hum-raah.web.app) |
+| **[Hisaab Kitaab](https://github.com/malikaliiraza/Hisaab-Kitaab)** | Personal finance in English and Urdu: offline expenses, budgets, loan ledger, Zakat calculator, monthly reports and Google sign in | Flutter · Dart | `v7.17` | [Repo](https://github.com/malikaliiraza/Hisaab-Kitaab) · [Live](https://hisaabkitaab-pk.web.app) |
 
-### Personal Finance Manager — Sample Run
+### More Flutter Apps and Websites
 
-<img src="https://raw.githubusercontent.com/malikaliiraza/Personal-Finance-Manager-System/main/Sample%20Run.png" alt="Personal Finance Manager sample run" width="600">
+| Project | What it does | Stack | Version | Links |
+|:--|:--|:--|:--:|:--:|
+| **[LearnLoop AI](https://github.com/malikaliiraza/LearnLoop-AI)** | Turns your own notes and PDFs into quizzes, with a tutor for wrong answers, spaced repetition and weak topic analytics | Flutter · Dart | `v0.3.0` | [Repo](https://github.com/malikaliiraza/LearnLoop-AI) · [Live](https://learnloopai-pk.web.app) |
+| **[CV Analyzer](https://github.com/malikaliiraza/CV-Analyzer)** | ATS CV builder and checker with templates, job description match, cover letter and PDF export, fully offline | Flutter · Dart | `v0.3.0` | [Repo](https://github.com/malikaliiraza/CV-Analyzer) · [Live](https://cvanalyzer-pk.web.app) |
+| **[NASA Explorer](https://github.com/malikaliiraza/nasa-explorer)** | Astronomy Picture of the Day, Mars rover photos and asteroid tracking from NASA open data | Flutter · Dart | `v0.1.1` | [Repo](https://github.com/malikaliiraza/nasa-explorer) · [Live](https://nasaexplorer-pk.web.app) |
+| **[CropDoctor Offline](https://github.com/malikaliiraza/CropDoctor-Offline)** | Offline crop help for Pakistani farmers in English and Urdu: leaf colour check, symptom checker for ten crops, mandi diary, field log, harvest sales and season planner | Flutter · Dart | `v0.6.0` | [Repo](https://github.com/malikaliiraza/CropDoctor-Offline) · [Live](https://cropdoctor-offline.web.app) |
+| **[DawaiAI](https://github.com/malikaliiraza/DawaiAI)** | Prescription timetable organiser in English and Urdu: dated dose timetable, stock and refill tracking, family profiles and a course summary for doctor visits | Flutter · Dart | `v0.6.0` | [Repo](https://github.com/malikaliiraza/DawaiAI) |
+| **[QanoonAI](https://github.com/malikaliiraza/QanoonAI)** | Pakistani law in plain Urdu and English: 15 guides, document explainer, preparation checklists, important dates and a visit and call log, fully offline | Flutter · Dart | `v0.6.0` | [Repo](https://github.com/malikaliiraza/QanoonAI) |
+| **[Portfolio Website](https://malikaliiraza.web.app/)** | My personal portfolio with projects, certificates and contact links | HTML · CSS · JS | `Live` | [Site](https://malikaliiraza.web.app/) |
 
-### Bus Ticket Reservation System — Sample Run
+### Earlier Projects
 
-<img src="https://raw.githubusercontent.com/malikaliiraza/Bus-Ticket-Reservation-System-/main/Sample%20Run.png" alt="Bus Ticket Reservation System sample run" width="600">
-
-### Apex Dash — Gameplay and Menu
-
-<img src="https://raw.githubusercontent.com/malikaliiraza/Apex-Dash/main/Screenshots/Gameplay.PNG" alt="Apex Dash gameplay" width="600">
-
-<img src="https://raw.githubusercontent.com/malikaliiraza/Apex-Dash/main/Screenshots/Menu.PNG" alt="Apex Dash menu" width="600">
+| Project | What it does | Stack | Links |
+|:--|:--|:--|:--:|
+| **[Personal Finance Manager](https://github.com/malikaliiraza/Personal-Finance-Manager-System)** | OOP finance app with balance, categories, reminders and reports | C++ | [Repo](https://github.com/malikaliiraza/Personal-Finance-Manager-System) · [Live](https://personal-finance-manager-pk.web.app) |
+| **[Bus Ticket Reservation](https://github.com/malikaliiraza/Bus-Ticket-Reservation-System-)** | Admin and booking system with a live seat map and role based discounts | C++ | [Repo](https://github.com/malikaliiraza/Bus-Ticket-Reservation-System-) · [Live](https://bus-ticket-reservation-pk.web.app) |
+| **[Quiz Quest](https://github.com/malikaliiraza/Quiz-Quest)** | Trivia game with rounds, lifelines and a points system | Python | [Repo](https://github.com/malikaliiraza/Quiz-Quest) · [Live](https://quiz-quest-pk.web.app) |
+| **[Apex Dash](https://github.com/malikaliiraza/Apex-Dash)** | Rhythm obstacle game with auto scroll, collision and scoring | Scratch 3.0 | [Repo](https://github.com/malikaliiraza/Apex-Dash) |
 
 ---
 
@@ -113,7 +109,7 @@ New projects are picked one at a time: uncommon, Pakistan-first problems, or com
 
 **Backend direction:** Django + MySQL REST API with JWT authentication — so these become real full-stack products, not UI only.
 
-**Every new project will include:** README + screenshots / demo GIF + setup guide + clean architecture + tests where they make sense.
+**Every new project will include:** README + setup guide + clean architecture + tests where they make sense.
 
 ---
 
